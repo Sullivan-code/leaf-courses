@@ -4,15 +4,12 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 
-type SectionKey = 'exposure' | 'dialogue' | 'questions' | 'grammar' | 'situations' | 'conversation' | 'production' | 'assessment';
+type SectionKey = 'pinpoint' | 'assessment';
 
-// Hook para gerenciamento de salvamento
+// Hook para gerenciamento de salvamento (Mantido e otimizado)
 const useReviewSave = (lessonKey: string, initialRatings: number[]) => {
   const [ratings, setRatings] = useState<number[]>(initialRatings);
-  const [writingAnswers, setWritingAnswers] = useState<Record<string, string>>({});
-  const [conversationAnswers, setConversationAnswers] = useState<Record<number, string>>({});
 
-  // Carregar dados salvos
   useEffect(() => {
     const savedData = localStorage.getItem(lessonKey);
     if (savedData) {
@@ -21,24 +18,15 @@ const useReviewSave = (lessonKey: string, initialRatings: number[]) => {
         if (data.ratings && Array.isArray(data.ratings)) {
           setRatings(data.ratings);
         }
-        if (data.writingAnswers) {
-          setWritingAnswers(data.writingAnswers);
-        }
-        if (data.conversationAnswers) {
-          setConversationAnswers(data.conversationAnswers);
-        }
       } catch (error) {
         console.error("Error loading saved data:", error);
       }
     }
   }, [lessonKey]);
 
-  // Salvar todos os dados
   const saveProgress = () => {
     const data = {
       ratings,
-      writingAnswers,
-      conversationAnswers,
       lastSaved: new Date().toISOString(),
       progress: calculateProgress(ratings)
     };
@@ -46,15 +34,11 @@ const useReviewSave = (lessonKey: string, initialRatings: number[]) => {
     return data;
   };
 
-  // Limpar todos os dados
   const clearProgress = () => {
     localStorage.removeItem(lessonKey);
     setRatings(initialRatings);
-    setWritingAnswers({});
-    setConversationAnswers({});
   };
 
-  // Atualizar rating específico
   const updateRating = (index: number, rating: number) => {
     const newRatings = [...ratings];
     newRatings[index] = rating;
@@ -62,8 +46,6 @@ const useReviewSave = (lessonKey: string, initialRatings: number[]) => {
     
     const data = {
       ratings: newRatings,
-      writingAnswers,
-      conversationAnswers,
       lastSaved: new Date().toISOString(),
       progress: calculateProgress(newRatings)
     };
@@ -72,45 +54,13 @@ const useReviewSave = (lessonKey: string, initialRatings: number[]) => {
     return newRatings;
   };
 
-  // Atualizar escrita
-  const updateWritingAnswer = (key: string, value: string) => {
-    const newAnswers = { ...writingAnswers, [key]: value };
-    setWritingAnswers(newAnswers);
-    
-    const data = {
-      ratings,
-      writingAnswers: newAnswers,
-      conversationAnswers,
-      lastSaved: new Date().toISOString(),
-      progress: calculateProgress(ratings)
-    };
-    localStorage.setItem(lessonKey, JSON.stringify(data));
-  };
-
-  // Atualizar conversation
-  const updateConversationAnswer = (index: number, value: string) => {
-    const newAnswers = { ...conversationAnswers, [index]: value };
-    setConversationAnswers(newAnswers);
-    
-    const data = {
-      ratings,
-      writingAnswers,
-      conversationAnswers: newAnswers,
-      lastSaved: new Date().toISOString(),
-      progress: calculateProgress(ratings)
-    };
-    localStorage.setItem(lessonKey, JSON.stringify(data));
-  };
-
-  // Calcular progresso baseado nas avaliações
   const calculateProgress = (currentRatings: number[]) => {
     if (currentRatings.length === 0) return 0;
     const total = currentRatings.reduce((sum, rating) => sum + rating, 0);
-    const maxPossible = currentRatings.length * 3;
+    const maxPossible = currentRatings.length * 3; 
     return Math.round((total / maxPossible) * 100);
   };
 
-  // Obter nível de domínio
   const getMasteryLevel = () => {
     const progress = calculateProgress(ratings);
     if (progress >= 90) return "Advanced";
@@ -121,11 +71,8 @@ const useReviewSave = (lessonKey: string, initialRatings: number[]) => {
 
   return {
     ratings,
-    writingAnswers,
-    conversationAnswers,
+    setRatings,
     updateRating,
-    updateWritingAnswer,
-    updateConversationAnswer,
     saveProgress,
     clearProgress,
     progress: calculateProgress(ratings),
@@ -133,30 +80,39 @@ const useReviewSave = (lessonKey: string, initialRatings: number[]) => {
   };
 };
 
-export default function Review9GoingShopping() {
+export default function ReviewLessonClothesShopping() {
   const router = useRouter();
-  const [activeSection, setActiveSection] = useState<SectionKey>('exposure');
+  const [activeSection, setActiveSection] = useState<SectionKey>('pinpoint');
   
+  // Hook de salvamento com nova chave para a Review 9
   const {
     ratings,
-    writingAnswers,
-    conversationAnswers,
     updateRating,
-    updateWritingAnswer,
-    updateConversationAnswer,
     saveProgress,
     clearProgress,
     progress,
     masteryLevel
-  } = useReviewSave("review9GoingShopping", [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]);
+  } = useReviewSave("review9ClothesShopping", [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]);
 
-  const playAudio = (text: string) => {
-    console.log("Playing audio for:", text);
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-US';
-    utterance.rate = 0.9;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utterance);
+  const playAudio = (word: string) => {
+    console.log("Tentando reproduzir áudio para:", word);
+    
+    // Mapeamento de áudios (simulado, você pode adicionar as URLs reais depois)
+    const audioMap: { [key: string]: string } = {
+      // Exemplo: "I was looking for a blue shirt.": "https://...",
+    };
+
+    const audioUrl = audioMap[word];
+    
+    if (audioUrl) {
+      const uniqueUrl = audioUrl + '?t=' + Date.now();
+      const audio = new Audio(uniqueUrl);
+      audio.play().catch(e => console.error("Erro ao reproduzir áudio:", e));
+      return;
+    }
+
+    // Fallback para TTS ou arquivo padrão (aqui apenas loga, pois não temos os arquivos)
+    console.log("Áudio não encontrado para:", word);
   };
 
   const handleRatingClick = (index: number, rating: number) => {
@@ -174,164 +130,107 @@ export default function Review9GoingShopping() {
 
   const handleSaveProgress = () => {
     const savedData = saveProgress();
-    alert(`✅ Progress saved successfully!\n\n📊 Progress: ${savedData.progress}%\n⭐ Mastery Level: ${masteryLevel}\n📅 Last saved: ${new Date(savedData.lastSaved).toLocaleString()}`);
+    alert(`Progress saved successfully!\n\nProgress: ${savedData.progress}%\nMastery Level: ${masteryLevel}\nLast saved: ${new Date(savedData.lastSaved).toLocaleString()}`);
   };
 
   const handleClearProgress = () => {
-    if (confirm("⚠️ Are you sure you want to clear ALL your progress? This action cannot be undone.")) {
+    if (confirm("Are you sure you want to clear all your progress? This action cannot be undone.")) {
       clearProgress();
-      alert("🗑️ All progress has been cleared!");
+      alert("All progress has been cleared!");
     }
   };
 
+  // CONTEÚDO TUNADO PARA A2+/B1 (Contexto: Roupas, Compras, Tamanhos, Passado, Could, Wanna, Gonna)
   const sections = {
-    exposure: {
-      title: "📖 EXPOSURE - Natural Input",
+    pinpoint: {
+      title: "📖 PINPOINT - Shopping & Clothes",
       content: [
-        { english: "I am wearing a white T-shirt today, but I have been thinking about changing things up a bit.", portuguese: "Estou usando uma camiseta branca hoje, mas tenho pensado em mudar um pouco as coisas." },
-        { english: "She is looking for a new outfit because it turned out that her old clothes are not her thing anymore.", portuguese: "Ela está procurando uma roupa nova porque descobriu que suas roupas velhas não são mais a sua praia." },
-        { english: "Right now, I am trying to figure out what to buy.", portuguese: "No momento, estou tentando descobrir o que comprar." },
-        { english: "I have looked into some options, but I still need to come up with a better plan.", portuguese: "Eu pesquisei algumas opções, mas ainda preciso criar um plano melhor." },
-        { english: "Yesterday, I ran into an old friend at the mall, and we went over some ideas together.", portuguese: "Ontem, encontrei um velho amigo no shopping, e nós revisamos algumas ideias juntos." },
-        { english: "He pointed out that there are a ton of discounts in that store.", portuguese: "Ele destacou que há muitas promoções naquela loja." },
-        { english: "Some items are on sale — they're 50% off. That's like killing two birds with one stone: saving money and buying good clothes.", portuguese: "Alguns itens estão em promoção — estão com 50% de desconto. É como matar dois coelhos com uma cajadada só: economizar dinheiro e comprar roupas boas." },
-        { english: "I have been checking prices all week, and I think I will buy a pair of sneakers.", portuguese: "Tenho verificado os preços a semana toda, e acho que comprarei um par de tênis." },
-        { english: "I will look into the quality before I decide.", portuguese: "Vou investigar a qualidade antes de decidir." },
-        { english: "The cashier brought up the return policy, which was helpful.", portuguese: "O caixa mencionou a política de devolução, o que foi útil." },
-        { english: "I'm tired, but I'll keep on looking until I find something perfect.", portuguese: "Estou cansado, mas continuarei procurando até encontrar algo perfeito." }
-      ]
-    },
-    dialogue: {
-      title: "💬 DIALOGUE - Shopping Conversation",
-      content: [
-        { speaker: "A", text: "What are you doing right now?", portuguese: "O que você está fazendo agora?" },
-        { speaker: "B", text: "I'm shopping. I have been looking for a jacket.", portuguese: "Estou fazendo compras. Tenho procurado uma jaqueta." },
-        { speaker: "A", text: "Did you find anything?", portuguese: "Você encontrou alguma coisa?" },
-        { speaker: "B", text: "Not yet. I'm still trying to figure out what fits me best.", portuguese: "Ainda não. Ainda estou tentando descobrir o que me cai melhor." },
-        { speaker: "A", text: "What size are you?", portuguese: "Qual é o seu tamanho?" },
-        { speaker: "B", text: "I'm a large.", portuguese: "Sou tamanho grande." },
-        { speaker: "A", text: "These items are on sale.", portuguese: "Estes itens estão em promoção." },
-        { speaker: "B", text: "Really? That turned out to be a great surprise.", portuguese: "Sério? Isso acabou sendo uma ótima surpresa." },
-        { speaker: "A", text: "How much is that jacket?", portuguese: "Quanto custa aquela jaqueta?" },
-        { speaker: "B", text: "It's $60, but I think I will wait for a better discount.", portuguese: "Custa $60, mas acho que esperarei por um desconto melhor." },
-        { speaker: "A", text: "Good idea.", portuguese: "Boa ideia." },
-        { speaker: "B", text: "Yeah, I have been learning to save money.", portuguese: "Sim, tenho aprendido a economizar dinheiro." }
-      ]
-    },
-    questions: {
-      title: "❓ NATURAL QUESTIONS",
-      content: [
-        "What are you wearing today?",
-        "Are you looking for anything right now?",
-        "Why are you changing your outfit?",
-        "Have you ever bought something on sale?",
-        "Have you been looking for new clothes recently?",
-        "What will you buy next time you go shopping?",
-        "Do you usually run into people at the mall?",
-        "How do you figure out your style?"
-      ]
-    },
-    grammar: {
-      title: "🧩 GRAMMAR STRUCTURES",
-      structures: [
-        { name: "Present Continuous", pattern: "am/is/are + verb-ing", examples: ["I am looking for a new shirt.", "She is wearing a beautiful dress."] },
-        { name: "Present Perfect", pattern: "have/has + past participle", examples: ["I have bought new shoes.", "She has changed her style."] },
-        { name: "Have Been (Present Perfect Continuous)", pattern: "have/has been + verb-ing", examples: ["I have been studying prices.", "They have been working all day."] },
-        { name: "Future (Will)", pattern: "will + verb", examples: ["I will buy new sneakers.", "We will go shopping tomorrow."] }
-      ]
-    },
-    situations: {
-      title: "🛍️ REAL SITUATIONS",
-      content: [
-        { english: "Do you have change for 100?", portuguese: "Você tem troco para 100?" },
-        { english: "I have $10 in change.", portuguese: "Tenho $10 em troco." },
-        { english: "Where is the ATM?", portuguese: "Onde fica o caixa eletrônico?" },
-        { english: "It is between the coffee shop and the bank.", portuguese: "Fica entre a cafeteria e o banco." },
-        { english: "Do you prefer to pay in cash or card?", portuguese: "Você prefere pagar em dinheiro ou cartão?" },
-        { english: "I don't do much on weekends, but today I'm shopping.", portuguese: "Não faço muita coisa nos fins de semana, mas hoje estou fazendo compras." }
-      ]
-    },
-    conversation: {
-      title: "🗣️ CONVERSATION PRACTICE",
-      questions: [
-        "Where is your bag?",
-        "What are you wearing right now?",
-        "What are you doing at this moment?",
-        "Have you ever bought something on sale?",
-        "Have you been looking for new clothes recently?",
-        "What will you buy next time you go shopping?",
-        "Have you ever run into someone at the mall?",
-        "How do you figure out your style?",
-        "Do you prefer to pay in cash or card?",
-        "Do you need the receipt?"
-      ]
-    },
-    production: {
-      title: "✍️ GUIDED PRODUCTION",
-      prompts: [
-        { key: "wearing", prompt: "I am wearing __________", placeholder: "a blue jacket and black jeans" },
-        { key: "bought", prompt: "I have bought __________", placeholder: "a new pair of sneakers last week" },
-        { key: "looking", prompt: "I have been looking for __________", placeholder: "a winter coat for two weeks" },
-        { key: "willBuy", prompt: "I will buy __________", placeholder: "a new phone next month" },
-        { key: "ranInto", prompt: "Yesterday, I ran into __________", placeholder: "my cousin at the supermarket" },
-        { key: "figureOut", prompt: "I need to figure out __________", placeholder: "what size fits me best" },
-        { key: "lookInto", prompt: "I will look into __________", placeholder: "the return policy before buying" }
+        // Frases originais tunadas com passado, could, future
+        { english: "I was looking for a blue shirt, but I couldn't find my size.", portuguese: "Eu estava procurando uma camisa azul, mas não consegui encontrar meu tamanho." },
+        { english: "Did you try on those shoes before you bought them?", portuguese: "Você experimentou aqueles sapatos antes de comprá-los?" },
+        { english: "She wanted to buy a dress, but it was too expensive.", portuguese: "Ela queria comprar um vestido, mas era muito caro." },
+        { english: "We were at the mall yesterday, and there was a huge sale.", portuguese: "Nós estávamos no shopping ontem, e havia uma liquidação enorme." },
+        { english: "How much did you pay for that jacket?", portuguese: "Quanto você pagou por aquela jaqueta?" },
+        { english: "I wanna go to the store because I need some new sneakers.", portuguese: "Eu quero ir à loja porque preciso de tênis novos." },
+        { english: "Are you gonna buy that coat? It looks great on you.", portuguese: "Você vai comprar aquele casaco? Fica ótimo em você." },
+        { english: "There were many people at the shopping center, it was crowded.", portuguese: "Havia muitas pessoas no shopping, estava lotado." },
+        { english: "Could you help me find a smaller size for this t-shirt?", portuguese: "Você poderia me ajudar a encontrar um tamanho menor para esta camiseta?" },
+        { english: "I didn't like the color of those pants, so I didn't buy them.", portuguese: "Eu não gostei da cor daquelas calças, então não as comprei." },
+        { english: "He said he was going to the gym, but he went shopping instead.", portuguese: "Ele disse que ia para a academia, mas foi fazer compras em vez disso." },
+        { english: "What time did the mall close last night?", portuguese: "Que horas o shopping fechou ontem à noite?" },
+        { english: "We couldn't find any parking spots near the entrance.", portuguese: "Nós não conseguimos encontrar nenhuma vaga de estacionamento perto da entrada." },
+        { english: "She was trying on a pair of boots when I called her.", portuguese: "Ela estava experimentando um par de botas quando eu liguei para ela." },
+        { english: "I wanna try these jeans on, but there is no fitting room available.", portuguese: "Eu quero experimentar estas calças jeans, mas não há provador disponível." },
+        { english: "Did she pay for the clothes with cash or credit card?", portuguese: "Ela pagou pelas roupas em dinheiro ou cartão de crédito?" },
+        { english: "There is a new store downtown that sells cheap shoes.", portuguese: "Há uma loja nova no centro que vende sapatos baratos." },
+        { english: "I was going to buy that hat, but it was too small.", portuguese: "Eu ia comprar aquele chapéu, mas era muito pequeno." },
+        { english: "Could you show me that bag in the window, please?", portuguese: "Você poderia me mostrar aquela bolsa na vitrine, por favor?" },
+        { english: "We were walking around the mall when we saw the sale.", portuguese: "Nós estávamos andando pelo shopping quando vimos a promoção." },
+        { english: "They didn't have the sneakers I wanted, so I left.", portuguese: "Eles não tinham os tênis que eu queria, então eu fui embora." },
+        { english: "I'm gonna need a bigger size for this jacket.", portuguese: "Eu vou precisar de um tamanho maior para esta jaqueta." },
+        { english: "Was there a discount on those shoes you bought?", portuguese: "Havia um desconto naqueles sapatos que você comprou?" },
+        { english: "He couldn't decide between the red shirt and the blue one.", portuguese: "Ele não conseguia decidir entre a camisa vermelha e a azul." },
+        { english: "I wanna know if this dress is on sale.", portuguese: "Eu quero saber se este vestido está em promoção." },
+        { english: "Did you go to the shopping center last weekend?", portuguese: "Você foi ao shopping no fim de semana passado?" },
+        { english: "There were no fitting rooms open on the second floor.", portuguese: "Não havia provadores abertos no segundo andar." },
+        { english: "She was looking for a gift for her brother at the mall.", portuguese: "Ela estava procurando um presente para o irmão dela no shopping." },
+        { english: "I could buy it now, but I wanna wait for the sale.", portuguese: "Eu poderia comprar agora, mas quero esperar pela promoção." }
       ]
     },
     assessment: {
-      title: "📊 SELF-ASSESSMENT",
+      title: "📊 Self-assessment",
       content: [
-        "I can use Present Continuous to talk about actions happening now.",
-        "I can use Present Perfect to talk about past experiences.",
-        "I can use 'have been' to talk about ongoing actions.",
-        "I can use 'will' to talk about future plans.",
-        "I can understand and use shopping vocabulary.",
-        "I can use natural expressions like 'figure out', 'run into', 'look into'.",
-        "I can use idioms like 'killing two birds with one stone'.",
-        "I can ask and answer questions about clothing and shopping.",
-        "I can have a basic conversation about buying things.",
-        "I can understand phrasal verbs used in shopping contexts.",
-        "I can talk about discounts and prices naturally.",
-        "I can express preferences when shopping for clothes."
+        "I can talk about clothes, shoes, and sizes using the past tense (was/were).",
+        "I can use 'could' to ask for help or make polite requests in a store.",
+        "I can use 'wanna' and 'gonna' in informal conversations about shopping.",
+        "I can ask questions using 'did' about past shopping experiences.",
+        "I can describe a shopping trip using 'there was' and 'there were'.",
+        "I can talk about prices and ask how much things cost in the past.",
+        "I can use verbs like 'try on', 'buy', 'pay', and 'look for' correctly.",
+        "I can understand and use vocabulary related to shopping centers and stores.",
+        "I can talk about what I was doing when something else happened.",
+        "I can express preferences and decisions about clothes and prices.",
+        "I can understand the difference between present and past shopping situations.",
+        "I can have a simple conversation about shopping, clothes, and daily routines."
       ]
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50 py-8 px-4">
-      <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-50 py-8 px-4">
+      <div className="max-w-6xl mx-auto">
         
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="bg-white rounded-3xl p-8 shadow-2xl border-4 border-indigo-400 mb-6">
+          <div className="bg-white rounded-3xl p-8 shadow-2xl border-4 border-orange-400 mb-6 transition-all duration-300 hover:shadow-orange-200/50">
             <h1 className="text-5xl font-bold text-gray-800 mb-4">
-              🛍️ REVIEW 9 – GOING SHOPPING
+              📘 REVIEW 9 – Full Lesson (Shopping & Clothes)
             </h1>
             <p className="text-2xl text-gray-600 mb-6">
-              Practice Present Continuous, Present Perfect, Future with will, and shopping vocabulary!
+              Practice and reinforce what you've learned about clothes, sizes, shopping, and past experiences!
             </p>
-            <div className="w-48 h-48 mx-auto relative">
+            <div className="w-48 h-48 mx-auto relative group">
               <Image
-                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop"
-                alt="Going Shopping Review"
+                src="https://i.ibb.co/k2V9LcM/eating-out-review.jpg" // Substitua pela imagem de compras se tiver
+                alt="Shopping Review"
                 fill
-                className="rounded-2xl object-cover shadow-lg"
+                className="rounded-2xl object-cover shadow-lg transition-transform duration-500 group-hover:scale-105"
                 unoptimized
               />
             </div>
           </div>
         </div>
 
-        {/* Navigation Tabs - Scrollable */}
-        <div className="flex overflow-x-auto gap-2 mb-8 pb-2 justify-center flex-wrap">
+        {/* Navigation Tabs */}
+        <div className="grid grid-cols-2 gap-4 mb-8">
           {Object.entries(sections).map(([key, section]) => (
             <button
               key={key}
               onClick={() => setActiveSection(key as SectionKey)}
-              className={`py-3 px-4 rounded-2xl font-bold text-sm md:text-base transition-all duration-300 whitespace-nowrap ${
+              className={`py-4 px-2 rounded-2xl font-bold text-lg transition-all duration-300 transform hover:-translate-y-1 ${
                 activeSection === key
-                  ? 'bg-indigo-500 text-white shadow-lg transform scale-105'
-                  : 'bg-white text-gray-700 hover:bg-gray-100'
+                  ? 'bg-orange-500 text-white shadow-lg scale-105'
+                  : 'bg-white text-gray-700 hover:bg-gray-100 shadow-md'
               }`}
             >
               {section.title}
@@ -340,30 +239,33 @@ export default function Review9GoingShopping() {
         </div>
 
         {/* Main Content */}
-        <div className="bg-white rounded-3xl shadow-2xl p-8 mb-8 border-4 border-indigo-200">
+        <div className="bg-white rounded-3xl shadow-2xl p-8 mb-8 border-4 border-orange-200">
           
-          {/* EXPOSURE Section */}
-          {activeSection === 'exposure' && (
-            <div className="space-y-6">
-              <h2 className="text-3xl font-bold text-indigo-600 mb-6 text-center">
-                📖 Natural Input - Read & Observe
+          {/* PINPOINT Section */}
+          {activeSection === 'pinpoint' && (
+            <div className="space-y-6 animate-fadeIn">
+              <h2 className="text-3xl font-bold text-orange-600 mb-6 text-center">
+                📖 Sentences and Examples
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {sections.exposure.content.map((item, index) => (
-                  <div key={index} className="bg-gradient-to-br from-blue-100 to-indigo-100 p-6 rounded-2xl shadow-lg border-2 border-indigo-200">
+                {sections.pinpoint.content.map((item, index) => (
+                  <div 
+                    key={index} 
+                    className="bg-gradient-to-br from-amber-100 to-orange-100 p-6 rounded-2xl shadow-lg border-2 border-orange-200 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group"
+                  >
                     <div className="flex items-start space-x-4">
                       <button 
                         onClick={() => playAudio(item.english)}
-                        className="flex-shrink-0 text-indigo-600 hover:text-indigo-800 transition-colors mt-1"
+                        className="flex-shrink-0 text-orange-600 hover:text-orange-800 transition-colors mt-1 transform group-hover:scale-110"
                         aria-label="Play audio"
                       >
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
                         </svg>
                       </button>
-                      <div className="flex-1">
-                        <div className="text-lg font-bold text-indigo-700 mb-2">{item.english}</div>
-                        <div className="text-md text-gray-600">{item.portuguese}</div>
+                      <div>
+                        <div className="text-xl font-bold text-orange-700 mb-2 group-hover:text-orange-800 transition-colors">{item.english}</div>
+                        <div className="text-lg text-gray-600">{item.portuguese}</div>
                       </div>
                     </div>
                   </div>
@@ -372,166 +274,11 @@ export default function Review9GoingShopping() {
             </div>
           )}
 
-          {/* DIALOGUE Section */}
-          {activeSection === 'dialogue' && (
-            <div className="space-y-6">
-              <h2 className="text-3xl font-bold text-indigo-600 mb-6 text-center">
-                💬 Shopping Dialogue
-              </h2>
-              <div className="bg-gradient-to-br from-green-100 to-teal-100 rounded-2xl p-6 border-2 border-green-300">
-                {sections.dialogue.content.map((item, index) => (
-                  <div key={index} className={`p-3 rounded-lg ${item.speaker === 'A' ? 'bg-blue-100 ml-0 mr-8' : 'bg-green-100 ml-8 mr-0'} mb-3`}>
-                    <div className="flex items-start gap-3">
-                      <div className={`font-bold w-8 h-8 rounded-full flex items-center justify-center ${item.speaker === 'A' ? 'bg-blue-500 text-white' : 'bg-green-500 text-white'}`}>
-                        {item.speaker}
-                      </div>
-                      <div className="flex-1">
-                        <p className="text-gray-800 font-medium">{item.text}</p>
-                        <p className="text-gray-500 text-sm mt-1">{item.portuguese}</p>
-                      </div>
-                      <button onClick={() => playAudio(item.text)} className="text-gray-500 hover:text-gray-700">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                        </svg>
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* QUESTIONS Section */}
-          {activeSection === 'questions' && (
-            <div className="space-y-6">
-              <h2 className="text-3xl font-bold text-indigo-600 mb-6 text-center">
-                ❓ Natural Questions
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {sections.questions.content.map((question, index) => (
-                  <div key={index} className="bg-gradient-to-br from-yellow-100 to-orange-100 p-5 rounded-2xl border-2 border-yellow-300 flex items-center gap-3">
-                    <div className="text-2xl">❓</div>
-                    <div className="flex-1">
-                      <p className="text-gray-800 font-medium">{question}</p>
-                    </div>
-                    <button onClick={() => playAudio(question)} className="text-gray-500 hover:text-gray-700">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                      </svg>
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* GRAMMAR Section */}
-          {activeSection === 'grammar' && (
-            <div className="space-y-6">
-              <h2 className="text-3xl font-bold text-indigo-600 mb-6 text-center">
-                🧩 Grammar Structures
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {sections.grammar.structures.map((struct, index) => (
-                  <div key={index} className="bg-gradient-to-br from-purple-100 to-pink-100 p-6 rounded-2xl border-2 border-purple-300">
-                    <h3 className="text-xl font-bold text-purple-700 mb-2">{struct.name}</h3>
-                    <p className="text-sm text-gray-600 mb-3">{struct.pattern}</p>
-                    <div className="space-y-1">
-                      {struct.examples.map((ex, idx) => (
-                        <div key={idx} className="flex items-center gap-2">
-                          <span className="text-purple-500">→</span>
-                          <span className="text-gray-700">{ex}</span>
-                          <button onClick={() => playAudio(ex)} className="ml-auto text-gray-400 hover:text-gray-600">
-                            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                            </svg>
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* REAL SITUATIONS Section */}
-          {activeSection === 'situations' && (
-            <div className="space-y-6">
-              <h2 className="text-3xl font-bold text-indigo-600 mb-6 text-center">
-                🛍️ Real Shopping Situations
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {sections.situations.content.map((item, index) => (
-                  <div key={index} className="bg-gradient-to-br from-cyan-100 to-blue-100 p-5 rounded-2xl border-2 border-cyan-300">
-                    <div className="flex items-start gap-3">
-                      <div className="text-2xl">🛒</div>
-                      <div className="flex-1">
-                        <p className="text-gray-800 font-medium">{item.english}</p>
-                        <p className="text-gray-500 text-sm mt-1">{item.portuguese}</p>
-                      </div>
-                      <button onClick={() => playAudio(item.english)} className="text-gray-500 hover:text-gray-700">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                        </svg>
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* CONVERSATION PRACTICE Section */}
-          {activeSection === 'conversation' && (
-            <div className="space-y-6">
-              <h2 className="text-3xl font-bold text-indigo-600 mb-6 text-center">
-                🗣️ Conversation Practice - Answer in English
-              </h2>
-              <div className="space-y-4">
-                {sections.conversation.questions.map((question, index) => (
-                  <div key={index} className="bg-gradient-to-br from-amber-100 to-yellow-100 p-5 rounded-2xl border-2 border-amber-300">
-                    <p className="text-lg font-bold text-amber-700 mb-3">❓ {question}</p>
-                    <textarea
-                      value={conversationAnswers[index] || ""}
-                      onChange={(e) => updateConversationAnswer(index, e.target.value)}
-                      placeholder="Write your answer in English here..."
-                      className="w-full p-4 border-2 border-amber-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 resize-none h-24 bg-white"
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* GUIDED PRODUCTION Section */}
-          {activeSection === 'production' && (
-            <div className="space-y-6">
-              <h2 className="text-3xl font-bold text-indigo-600 mb-6 text-center">
-                ✍️ Complete with your own ideas
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {sections.production.prompts.map((prompt) => (
-                  <div key={prompt.key} className="bg-gradient-to-br from-green-100 to-emerald-100 p-5 rounded-2xl border-2 border-green-300">
-                    <p className="text-lg font-bold text-green-700 mb-3">{prompt.prompt}</p>
-                    <input
-                      type="text"
-                      value={writingAnswers[prompt.key] || ""}
-                      onChange={(e) => updateWritingAnswer(prompt.key, e.target.value)}
-                      placeholder={`Example: ${prompt.placeholder}`}
-                      className="w-full p-3 border-2 border-green-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 bg-white"
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* ASSESSMENT Section */}
+          {/* Assessment Section */}
           {activeSection === 'assessment' && (
-            <div className="space-y-6">
+            <div className="space-y-6 animate-fadeIn">
               <h2 className="text-3xl font-bold text-purple-600 mb-6 text-center">
-                📊 Self-Assessment
+                📊 Self-assessment
               </h2>
               
               <div className="bg-purple-50 rounded-2xl p-6 border-2 border-purple-200">
@@ -539,14 +286,14 @@ export default function Review9GoingShopping() {
                   <p className="text-lg text-purple-700">
                     <strong>I can... (Eu consigo...)</strong>
                   </p>
-                  <div className="text-sm text-purple-600 bg-purple-100 px-3 py-1 rounded-full">
+                  <div className="text-sm text-purple-600 bg-purple-100 px-3 py-1 rounded-full animate-pulse">
                     Auto-save enabled
                   </div>
                 </div>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {sections.assessment.content.map((item, index) => (
-                    <div key={index} className="bg-white p-6 rounded-xl border-2 border-purple-100 shadow-sm">
+                    <div key={index} className="bg-white p-6 rounded-xl border-2 border-purple-100 shadow-sm transition-all duration-300 hover:shadow-md">
                       <div className="flex flex-col space-y-4">
                         <div className="flex items-center space-x-3">
                           <div className="flex-shrink-0 w-8 h-8 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold">
@@ -561,16 +308,16 @@ export default function Review9GoingShopping() {
                               <button
                                 key={rating}
                                 onClick={() => handleRatingClick(index, rating)}
-                                className={`w-10 h-10 rounded-full transition-all duration-200 ${
+                                className={`w-8 h-8 rounded-full transition-all duration-200 transform hover:scale-110 ${
                                   ratings[index] === rating 
-                                    ? getRatingColor(rating) + ' transform scale-110 shadow-md'
+                                    ? getRatingColor(rating) + ' scale-110 shadow-md'
                                     : 'bg-gray-200 hover:bg-gray-300'
                                 }`}
-                                aria-label={`Rate ${rating}`}
+                                aria-label={`Rate ${rating} for "${item}"`}
                               >
                                 {ratings[index] === rating && (
                                   <div className="w-full h-full flex items-center justify-center text-white font-bold">
-                                    {rating === 1 ? '🔴' : rating === 2 ? '🟡' : '🟢'}
+                                    {rating === 1 ? 'N' : rating === 2 ? 'G' : 'E'}
                                   </div>
                                 )}
                               </button>
@@ -595,16 +342,16 @@ export default function Review9GoingShopping() {
                     </p>
                   </div>
                   <div className="grid grid-cols-3 gap-4 text-center">
-                    <div className="bg-red-100 border border-red-300 rounded-lg p-3">
-                      <div className="text-2xl mb-1">🔴</div>
+                    <div className="bg-red-100 border border-red-300 rounded-lg p-3 transition-transform hover:scale-105">
+                      <div className="w-4 h-4 bg-red-400 rounded-full mx-auto mb-2"></div>
                       <span className="text-red-700 font-medium text-sm">Needs Practice</span>
                     </div>
-                    <div className="bg-yellow-100 border border-yellow-300 rounded-lg p-3">
-                      <div className="text-2xl mb-1">🟡</div>
+                    <div className="bg-yellow-100 border border-yellow-300 rounded-lg p-3 transition-transform hover:scale-105">
+                      <div className="w-4 h-4 bg-yellow-400 rounded-full mx-auto mb-2"></div>
                       <span className="text-yellow-700 font-medium text-sm">Good</span>
                     </div>
-                    <div className="bg-green-100 border border-green-300 rounded-lg p-3">
-                      <div className="text-2xl mb-1">🟢</div>
+                    <div className="bg-green-100 border border-green-300 rounded-lg p-3 transition-transform hover:scale-105">
+                      <div className="w-4 h-4 bg-green-400 rounded-full mx-auto mb-2"></div>
                       <span className="text-green-700 font-medium text-sm">Excellent</span>
                     </div>
                   </div>
@@ -616,106 +363,106 @@ export default function Review9GoingShopping() {
 
         {/* Progress Section */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-white rounded-3xl p-6 shadow-lg border-4 border-indigo-300 text-center">
+          <div className="bg-white rounded-3xl p-6 shadow-lg border-4 border-orange-300 text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
             <div className="text-4xl mb-2">📊</div>
             <h3 className="text-xl font-bold text-gray-800 mb-2">Progress</h3>
-            <div className="w-full bg-gray-200 rounded-full h-4 mb-2">
+            <div className="w-full bg-gray-200 rounded-full h-4 mb-2 overflow-hidden">
               <div 
-                className="bg-green-500 h-4 rounded-full transition-all duration-500" 
+                className="bg-green-500 h-4 rounded-full transition-all duration-1000 ease-out" 
                 style={{ width: `${progress}%` }}
               ></div>
             </div>
             <p className="text-gray-600">{progress}% Complete</p>
           </div>
 
-          <div className="bg-white rounded-3xl p-6 shadow-lg border-4 border-cyan-300 text-center">
+          <div className="bg-white rounded-3xl p-6 shadow-lg border-4 border-cyan-300 text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
             <div className="text-4xl mb-2">⭐</div>
             <h3 className="text-xl font-bold text-gray-800 mb-2">Mastery Level</h3>
             <div className="text-3xl font-bold text-cyan-600">{masteryLevel}</div>
-            <p className="text-gray-600">Keep practicing!</p>
+            <p className="text-gray-600">Excellent progress!</p>
           </div>
 
-          <div className="bg-white rounded-3xl p-6 shadow-lg border-4 border-green-300 text-center">
+          <div className="bg-white rounded-3xl p-6 shadow-lg border-4 border-green-300 text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
             <div className="text-4xl mb-2">🎯</div>
             <h3 className="text-xl font-bold text-gray-800 mb-2">Next Steps</h3>
-            <p className="text-gray-600">Practice shopping conversations & present perfect</p>
+            <p className="text-gray-600">Practice talking about past shopping trips and clothes you bought</p>
           </div>
         </div>
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
           <button
-            onClick={() => router.push("/cursos/lesson55")}
-            className="bg-gray-500 hover:bg-gray-600 text-white font-bold py-4 px-8 rounded-2xl transition-colors text-lg"
+            onClick={() => router.push("/cursos/lesson8")}
+            className="bg-gray-500 hover:bg-gray-600 text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 text-lg shadow-md"
           >
-            ↞ Back to Lesson 55
+            ↞ Back to Lesson 8
           </button>
           <button
-            onClick={() => router.push("/cursos/lesson57")}
-            className="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-4 px-8 rounded-2xl transition-colors text-lg"
+            onClick={() => router.push("/cursos/lesson10")} // Ajustado para próxima lição
+            className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 text-lg shadow-md"
           >
             Next Lesson ↠
           </button>
           <div className="flex flex-col sm:flex-row gap-2">
             <button 
               onClick={handleSaveProgress}
-              className="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-8 rounded-2xl transition-colors text-lg"
+              className="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 text-lg shadow-md"
             >
-              💾 Save Progress
+              Save Progress 💾
             </button>
             <button 
               onClick={handleClearProgress}
-              className="bg-red-500 hover:bg-red-600 text-white font-bold py-4 px-4 rounded-2xl transition-colors text-sm"
+              className="bg-red-500 hover:bg-red-600 text-white font-bold py-4 px-4 rounded-2xl transition-all duration-300 transform hover:scale-105 text-sm shadow-md"
             >
-              🗑️ Clear All
+              Clear All
             </button>
           </div>
         </div>
 
         {/* Celebration Message */}
         <div className="text-center">
-          <div className="bg-gradient-to-r from-blue-100 to-indigo-100 border-4 border-indigo-400 rounded-3xl p-6 inline-block">
-            <p className="text-2xl font-bold text-indigo-700">
-              🛍️ Great job! You're getting fluent in shopping conversations! 👕
+          <div className="bg-gradient-to-r from-amber-100 to-orange-100 border-4 border-orange-400 rounded-3xl p-6 inline-block transition-all duration-500 hover:scale-105 shadow-lg">
+            <p className="text-2xl font-bold text-orange-700">
+              🛍️ Great job! You're getting fluent in Shopping and Clothes conversations! 👕
             </p>
             <p className="text-lg text-gray-600 mt-2">
-              Keep practicing Present Continuous, Present Perfect, and natural shopping expressions!
+              Keep practicing to master past tense, polite requests with 'could', and talking about sizes and prices!
             </p>
-            <div className="mt-4 text-sm text-indigo-600">
+            <div className="mt-4 text-sm text-orange-600">
               <p>Your progress is automatically saved. You can continue anytime!</p>
             </div>
           </div>
         </div>
 
-        {/* Key Vocabulary Review */}
-        <div className="mt-8 bg-white rounded-3xl shadow-lg p-8 border-4 border-blue-300">
-          <h2 className="text-3xl font-bold text-blue-600 mb-6 text-center">
-            📝 Key Vocabulary & Expressions
+        {/* Vocabulary Review */}
+        <div className="mt-8 bg-white rounded-3xl shadow-lg p-8 border-4 border-yellow-300 transition-all duration-300 hover:shadow-xl">
+          <h2 className="text-3xl font-bold text-yellow-600 mb-6 text-center">
+            📝 Key Vocabulary & Phrases
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-blue-50 p-4 rounded-xl text-center">
-              <span className="font-bold text-blue-700">Phrasal Verbs:</span>
-              <p className="text-gray-600">figure out, run into, look into, bring up, keep on</p>
+            <div className="bg-yellow-50 p-4 rounded-xl text-center transition-transform hover:scale-105">
+              <span className="font-bold text-yellow-700">Past Actions:</span>
+              <p className="text-gray-600">was/were, did, bought, tried on</p>
             </div>
-            <div className="bg-green-50 p-4 rounded-xl text-center">
-              <span className="font-bold text-green-700">Shopping Terms:</span>
-              <p className="text-gray-600">on sale, discount, return policy, cash, card, receipt</p>
+            <div className="bg-blue-50 p-4 rounded-xl text-center transition-transform hover:scale-105">
+              <span className="font-bold text-blue-700">Polite Requests:</span>
+              <p className="text-gray-600">Could you...?, I was wondering...</p>
             </div>
-            <div className="bg-yellow-50 p-4 rounded-xl text-center">
-              <span className="font-bold text-yellow-700">Idioms:</span>
-              <p className="text-gray-600">killing two birds with one stone, a ton of</p>
+            <div className="bg-green-50 p-4 rounded-xl text-center transition-transform hover:scale-105">
+              <span className="font-bold text-green-700">Informal Future:</span>
+              <p className="text-gray-600">wanna (want to), gonna (going to)</p>
             </div>
-            <div className="bg-purple-50 p-4 rounded-xl text-center">
-              <span className="font-bold text-purple-700">Grammar Tenses:</span>
-              <p className="text-gray-600">Present Continuous, Present Perfect, Have been, Will</p>
+            <div className="bg-purple-50 p-4 rounded-xl text-center transition-transform hover:scale-105">
+              <span className="font-bold text-purple-700">Shopping Words:</span>
+              <p className="text-gray-600">size, fitting room, sale, discount, mall</p>
             </div>
           </div>
         </div>
 
         {/* Saved Data Info */}
         <div className="mt-6 text-center text-sm text-gray-500">
-          <p>💾 Your ratings and written answers are automatically saved in your browser's local storage.</p>
-          <p>📚 You can continue your review anytime by coming back to this page.</p>
+          <p>Your ratings are automatically saved in your browser's local storage.</p>
+          <p>You can continue your review anytime by coming back to this page.</p>
         </div>
       </div>
     </div>

@@ -86,92 +86,92 @@ const fluencyImages = [
 ];
 
 // ============================================
-// SUBSTITUTION PRACTICE I - WITH TRANSLATIONS
+// SUBSTITUTION PRACTICE I - WITH TRANSLATIONS (levemente expandido - B1)
 // ============================================
 const substitutionPractice1 = [
-  { key: "sub1-1", original: "Ele está tocando violão com o irmão dele.", base: "He is playing the {0} with his brother.", options: ["guitar", "flute", "piano"], currentIndex: 0 },
-  { key: "sub1-2", original: "Elas estão jogando vôlei no parque.", base: "They are playing {0} at the park.", options: ["volleyball", "soccer", "basketball"], currentIndex: 0 },
-  { key: "sub1-3", original: "Nós não corremos de manhã.", base: "We don't run in the {0}.", options: ["morning", "evening", "afternoon"], currentIndex: 0 },
-  { key: "sub1-4", original: "Ela toca flauta e piano.", base: "She plays the {0} and the {1}.", options: [["flute", "piano"], ["drums", "keyboard"], ["violin", "guitar"]], currentIndex: 0, isMulti: true },
-  { key: "sub1-5", original: "Ele pode jogar vôlei na escola.", base: "He can play volleyball {0}.", options: ["at school", "at the park", "on the street"], currentIndex: 0 }
+  { key: "sub1-1", original: "Ele está tocando violão com o irmão dele.", base: "He is playing the {0} with his older brother.", options: ["guitar", "flute", "piano"], currentIndex: 0 },
+  { key: "sub1-2", original: "Elas estão jogando vôlei no parque.", base: "They are playing {0} at the park this afternoon.", options: ["volleyball", "soccer", "basketball"], currentIndex: 0 },
+  { key: "sub1-3", original: "Nós não corremos de manhã.", base: "We don't usually run in the {0}.", options: ["morning", "evening", "afternoon"], currentIndex: 0 },
+  { key: "sub1-4", original: "Ela toca flauta e piano.", base: "She plays the {0} and the {1} quite well.", options: [["flute", "piano"], ["drums", "keyboard"], ["violin", "guitar"]], currentIndex: 0, isMulti: true },
+  { key: "sub1-5", original: "Ele pode jogar vôlei na escola.", base: "He can play volleyball {0} after class.", options: ["at school", "at the park", "on the street"], currentIndex: 0 }
 ];
 
 // ============================================
-// SUBSTITUTION PRACTICE II - WITH MODALS (CAN / CAN'T / WOULD)
+// SUBSTITUTION PRACTICE II - WITH MODALS (CAN / CAN'T / WOULD) - levemente expandido
 // ============================================
 const substitutionPractice2 = [
-  { key: "sub2-1", original: "Nós podemos vender algumas roupas na venda de garagem.", base: "We can sell some {0} at the garage sale.", options: ["clothes", "shoes", "items"], currentIndex: 0 },
-  { key: "sub2-2", original: "Ela não pode limpar a casa na sexta-feira.", base: "She can't clean the house on {0}.", options: ["Friday", "Saturday", "Sunday"], currentIndex: 0 },
-  { key: "sub2-3", original: "Elas não conseguem correr juntas.", base: "They can't {0} together.", options: ["run", "swim", "ride a bike"], currentIndex: 0 },
-  { key: "sub2-4", original: "Eu não consigo jogar este jogo.", base: "I can't {0}.", options: ["play this game", "play this instrument", "do yoga"], currentIndex: 0 },
-  { key: "sub2-5", original: "Eu prefiro conversar sobre política.", base: "I prefer to talk about {0}.", options: ["politics", "music", "sports"], currentIndex: 0 }
+  { key: "sub2-1", original: "Nós podemos vender algumas roupas na venda de garagem.", base: "We can sell some {0} at the garage sale this weekend.", options: ["clothes", "shoes", "items"], currentIndex: 0 },
+  { key: "sub2-2", original: "Ela não pode limpar a casa na sexta-feira.", base: "She can't clean the house on {0} because she works late.", options: ["Friday", "Saturday", "Sunday"], currentIndex: 0 },
+  { key: "sub2-3", original: "Elas não conseguem correr juntas.", base: "They can't {0} together very often.", options: ["run", "swim", "ride a bike"], currentIndex: 0 },
+  { key: "sub2-4", original: "Eu não consigo jogar este jogo.", base: "I can't {0} without help.", options: ["play this game", "play this instrument", "do yoga"], currentIndex: 0 },
+  { key: "sub2-5", original: "Eu prefiro conversar sobre política.", base: "I prefer to talk about {0} with my friends.", options: ["politics", "music", "sports"], currentIndex: 0 }
 ];
 
 // ============================================
-// CHANGE INTO NEGATIVE (Present Continuous)
+// CHANGE INTO NEGATIVE (Present Continuous) - levemente expandido B1
 // ============================================
 const negativeExercises = [
-  { key: "neg-1", sentence: "He's speaking Spanish with his father.", answer: "He isn't speaking Spanish with his father." },
-  { key: "neg-2", sentence: "We're studying French at school.", answer: "We aren't studying French at school." },
-  { key: "neg-3", sentence: "They're playing the keyboard.", answer: "They aren't playing the keyboard." },
-  { key: "neg-4", sentence: "She's reading a great story.", answer: "She isn't reading a great story." },
-  { key: "neg-5", sentence: "I'm sending you the message now.", answer: "I'm not sending you the message now." },
-  { key: "neg-6", sentence: "He's talking to his teacher about his hobbies.", answer: "He isn't talking to his teacher about his hobbies." }
+  { key: "neg-1", sentence: "He's speaking Spanish with his father at the moment.", answer: "He isn't speaking Spanish with his father at the moment." },
+  { key: "neg-2", sentence: "We're studying French at school this semester.", answer: "We aren't studying French at school this semester." },
+  { key: "neg-3", sentence: "They're playing the keyboard during the concert.", answer: "They aren't playing the keyboard during the concert." },
+  { key: "neg-4", sentence: "She's reading a great story to her children.", answer: "She isn't reading a great story to her children." },
+  { key: "neg-5", sentence: "I'm sending you the message right now.", answer: "I'm not sending you the message right now." },
+  { key: "neg-6", sentence: "He's talking to his teacher about his new hobbies.", answer: "He isn't talking to his teacher about his new hobbies." }
 ];
 
 // ============================================
-// CHANGE INTO INTERROGATIVE
+// CHANGE INTO INTERROGATIVE - levemente expandido B1
 // ============================================
 const interrogativeExercises = [
-  { key: "int-1", sentence: "Tom is learning how to play the guitar.", answer: "Is Tom learning how to play the guitar?" },
-  { key: "int-2", sentence: "Your friend is playing soccer at the park.", answer: "Is your friend playing soccer at the park?" },
-  { key: "int-3", sentence: "Her husband is cleaning the car.", answer: "Is her husband cleaning the car?" },
-  { key: "int-4", sentence: "Our parents are talking about religion.", answer: "Are our parents talking about religion?" },
-  { key: "int-5", sentence: "They are cooking healthy food for lunch.", answer: "Are they cooking healthy food for lunch?" },
-  { key: "int-6", sentence: "The children are making cookies.", answer: "Are the children making cookies?" }
+  { key: "int-1", sentence: "Tom is learning how to play the guitar these days.", answer: "Is Tom learning how to play the guitar these days?" },
+  { key: "int-2", sentence: "Your friend is playing soccer at the park with his cousins.", answer: "Is your friend playing soccer at the park with his cousins?" },
+  { key: "int-3", sentence: "Her husband is cleaning the car in the garage.", answer: "Is her husband cleaning the car in the garage?" },
+  { key: "int-4", sentence: "Our parents are talking about religion and culture.", answer: "Are our parents talking about religion and culture?" },
+  { key: "int-5", sentence: "They are cooking healthy food for lunch today.", answer: "Are they cooking healthy food for lunch today?" },
+  { key: "int-6", sentence: "The children are making cookies for the school party.", answer: "Are the children making cookies for the school party?" }
 ];
 
 // ============================================
-// CHANGE INTO AFFIRMATIVE (CAN / CAN'T)
+// CHANGE INTO AFFIRMATIVE (CAN / CAN'T) - levemente expandido B1
 // ============================================
 const affirmativeExercises = [
-  { key: "aff-1", sentence: "My friend can't run a marathon this year.", answer: "My friend can run a marathon this year." },
-  { key: "aff-2", sentence: "Our brother can't ride a bike to work.", answer: "Our brother can ride a bike to work." },
-  { key: "aff-3", sentence: "You can't run on this treadmill.", answer: "You can run on this treadmill." },
-  { key: "aff-4", sentence: "She doesn't have a lot of fun with her friends.", answer: "She has a lot of fun with her friends." },
+  { key: "aff-1", sentence: "My friend can't run a marathon this year because of his knee.", answer: "My friend can run a marathon this year because of his knee." },
+  { key: "aff-2", sentence: "Our brother can't ride a bike to work on rainy days.", answer: "Our brother can ride a bike to work on rainy days." },
+  { key: "aff-3", sentence: "You can't run on this treadmill for more than ten minutes.", answer: "You can run on this treadmill for more than ten minutes." },
+  { key: "aff-4", sentence: "She doesn't have a lot of fun with her friends on weekends.", answer: "She has a lot of fun with her friends on weekends." },
   { key: "aff-5", sentence: "Their teacher doesn't have any free time on weekends.", answer: "Their teacher has some free time on weekends." },
-  { key: "aff-6", sentence: "He doesn't play basketball very well.", answer: "He plays basketball very well." }
+  { key: "aff-6", sentence: "He doesn't play basketball very well at the moment.", answer: "He plays basketball very well at the moment." }
 ];
 
 // ============================================
-// IMPROVE YOUR PRONUNCIATION
+// IMPROVE YOUR PRONUNCIATION - frases levemente expandidas B1
 // ============================================
 const pronunciationItems = [
-  { word: "skirt", phrase: "She's wearing a blue skirt." },
-  { word: "store", phrase: "Is that store on this street?" },
-  { word: "sports", phrase: "What sports do you like to play?" },
-  { word: "sleep", phrase: "How many hours do you sleep every night?" },
-  { word: "smart", phrase: "He is very smart." },
-  { word: "close", phrase: "I have to close the bottle." },
-  { word: "visit", phrase: "They want to visit me tomorrow." },
-  { word: "busy", phrase: "Are you busy today?" },
-  { word: "please", phrase: "Open it for me, please." }
+  { word: "skirt", phrase: "She's wearing a beautiful blue skirt today." },
+  { word: "store", phrase: "Is that store on this street still open?" },
+  { word: "sports", phrase: "What sports do you like to play in your free time?" },
+  { word: "sleep", phrase: "How many hours do you usually sleep every night?" },
+  { word: "smart", phrase: "He is very smart and extremely hardworking." },
+  { word: "close", phrase: "I have to close the bottle before it spills." },
+  { word: "visit", phrase: "They want to visit me tomorrow afternoon." },
+  { word: "busy", phrase: "Are you busy today or do you have some free time?" },
+  { word: "please", phrase: "Open it for me, please, if you don't mind." }
 ];
 
 // ============================================
-// EXTRA B1 EXERCISES (Future, Does/Doesn't, Would)
+// EXTRA B1 EXERCISES (Future, Does/Doesn't, Would) - levemente expandido
 // ============================================
 const b1ExtraExercises = {
   doesDoesnt: [
     { key: "b1-1", question: "What __________ your sister like to do on weekends?", options: ["do", "does"], correct: "does", answer: "What does your sister like to do on weekends?" },
-    { key: "b1-2", question: "She __________ eat breakfast before 9 AM.", options: ["don't", "doesn't"], correct: "doesn't", answer: "She doesn't eat breakfast before 9 AM." },
-    { key: "b1-3", question: "__________ your parents speak English at home?", options: ["Do", "Does"], correct: "Do", answer: "Do your parents speak English at home?" }
+    { key: "b1-2", question: "She __________ eat breakfast before 9 AM on weekdays.", options: ["don't", "doesn't"], correct: "doesn't", answer: "She doesn't eat breakfast before 9 AM on weekdays." },
+    { key: "b1-3", question: "__________ your parents speak English at home every day?", options: ["Do", "Does"], correct: "Do", answer: "Do your parents speak English at home every day?" }
   ],
   would: [
-    { key: "b1-4", prompt: "Would you like to go to the cinema?", answer: "Yes, I would love to go to the cinema.", type: "affirmative" },
-    { key: "b1-5", prompt: "Would you like to try some Italian food?", answer: "No, I would prefer to eat something else.", type: "negative" },
-    { key: "b1-6", prompt: "What would you do if you won the lottery?", answer: "I would travel around the world.", type: "hypothetical" },
-    { key: "b1-7", prompt: "Make a polite offer using 'would'", answer: "Would you like me to help you with that?" }
+    { key: "b1-4", prompt: "Would you like to go to the cinema this evening?", answer: "Yes, I would love to go to the cinema this evening.", type: "affirmative" },
+    { key: "b1-5", prompt: "Would you like to try some Italian food tonight?", answer: "No, I would prefer to eat something else tonight.", type: "negative" },
+    { key: "b1-6", prompt: "What would you do if you won the lottery?", answer: "I would travel around the world with my family.", type: "hypothetical" },
+    { key: "b1-7", prompt: "Make a polite offer using 'would'", answer: "Would you like me to help you with that project?" }
   ],
   future: [
     { key: "b1-8", sentence: "I (to go) to the beach next summer.", correct: "I will go to the beach next summer.", answer: "I will go to the beach next summer." },
@@ -203,13 +203,13 @@ const tuneInYourEarsVideo = {
     { english: "speech", portuguese: "fala" }
   ],
   questions: [
-    { id: 1, question: "How do people react when someone is polite to them?", instructions: "Listen for examples of reactions to polite behavior.", correctAnswer: "People usually smile and respond kindly when someone is polite to them." },
-    { id: 2, question: "What are common greetings mentioned in the video?", instructions: "Pay attention to different ways of greeting people.", correctAnswer: "Common greetings include 'Hello', 'Good morning', 'Hi', and 'How are you?'" },
-    { id: 3, question: "Why is politeness important in daily conversations?", instructions: "Listen for the reasons politeness matters.", correctAnswer: "Politeness shows respect and makes other people feel comfortable and valued." },
-    { id: 4, question: "What do people consider rude behavior?", instructions: "Listen for examples of impolite actions mentioned.", correctAnswer: "Interrupting someone while they are speaking is considered rude behavior." },
+    { id: 1, question: "How do people usually react when someone is polite to them?", instructions: "Listen for examples of reactions to polite behavior.", correctAnswer: "People usually smile and respond kindly when someone is polite to them." },
+    { id: 2, question: "What are the most common greetings mentioned in the video?", instructions: "Pay attention to different ways of greeting people.", correctAnswer: "Common greetings include 'Hello', 'Good morning', 'Hi', and 'How are you?'" },
+    { id: 3, question: "Why is politeness so important in daily conversations?", instructions: "Listen for the reasons politeness matters.", correctAnswer: "Politeness shows respect and makes other people feel comfortable and valued." },
+    { id: 4, question: "What do most people consider rude behavior in public?", instructions: "Listen for examples of impolite actions mentioned.", correctAnswer: "Interrupting someone while they are speaking is considered rude behavior." },
     { id: 5, question: "How can you make a polite request in English?", instructions: "Listen for polite request phrases.", correctAnswer: "You can say 'Could you please help me?' or 'Would you mind opening the door?'" },
-    { id: 6, question: "What is the difference between a request and a warning?", instructions: "Listen for the distinction between these speech acts.", correctAnswer: "A request asks someone to do something politely, while a warning tells someone about possible danger." },
-    { id: 7, question: "How do people show they are grateful for a kind action?", instructions: "Listen for expressions of gratitude.", correctAnswer: "People say 'Thank you', 'I appreciate it', or 'That's very kind of you'." },
+    { id: 6, question: "What is the main difference between a request and a warning?", instructions: "Listen for the distinction between these speech acts.", correctAnswer: "A request asks someone to do something politely, while a warning tells someone about possible danger." },
+    { id: 7, question: "How do people usually show they are grateful for a kind action?", instructions: "Listen for expressions of gratitude.", correctAnswer: "People say 'Thank you', 'I appreciate it', or 'That's very kind of you'." },
     { id: 8, question: "What does the video say about greetings in different situations?", instructions: "Pay attention to formal vs informal greetings.", correctAnswer: "Formal greetings are used in professional settings, while informal greetings are used with friends and family." }
   ],
   discussionQuestions: [
@@ -527,7 +527,12 @@ export default function Lesson56Abilities() {
   };
 
   return (
-    <div className="min-h-screen py-16 px-6 bg-cover bg-fixed" style={{ backgroundImage: `url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop')` }}>
+    <div
+      className="min-h-screen py-16 px-6 bg-cover bg-fixed bg-center"
+      style={{
+        backgroundImage: `url('https://raw.githubusercontent.com/Sullivan-code/english-audios/main/batch10-background.png')`,
+      }}
+    >
       <div className="max-w-7xl mx-auto bg-white bg-opacity-95 rounded-[40px] p-10 shadow-2xl border border-gray-200">
         
         {/* HEADER */}
@@ -573,12 +578,12 @@ export default function Lesson56Abilities() {
         </div>
 
         {/* ======================================== */}
-        {/* PART 1 – FLUENCY GALLERY (15 IMAGES) */}
+        {/* FLUENCY GALLERY (15 IMAGES) */}
         {/* ======================================== */}
         <div className="bg-pink-50 border-2 border-pink-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
           <div className="bg-pink-500 text-white py-4 px-8 flex items-center justify-between">
             <div className="flex items-center">
-              <h2 className="text-2xl font-bold">🖼️ PART 1 – FLUENCY GALLERY</h2>
+              <h2 className="text-2xl font-bold">🖼️ FLUENCY GALLERY</h2>
               <button onClick={() => toggleSection('fluency')} className="ml-4 p-2 rounded-full hover:bg-pink-600 transition">
                 {sections.fluency ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
               </button>
@@ -607,11 +612,11 @@ export default function Lesson56Abilities() {
         </div>
 
         {/* ======================================== */}
-        {/* PART 2 – SUBSTITUTION PRACTICE I */}
+        {/* SUBSTITUTION PRACTICE I */}
         {/* ======================================== */}
         <div className="bg-purple-50 border-2 border-purple-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
           <div className="bg-purple-600 text-white py-4 px-8 flex items-center justify-between">
-            <h2 className="text-2xl font-bold">🟡 PART 2 – SUBSTITUTION PRACTICE I</h2>
+            <h2 className="text-2xl font-bold">🟡 SUBSTITUTION PRACTICE I</h2>
             <button onClick={() => toggleSection('substitution1')} className="p-2 rounded-full hover:bg-purple-700">
               {sections.substitution1 ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
             </button>
@@ -651,11 +656,11 @@ export default function Lesson56Abilities() {
         </div>
 
         {/* ======================================== */}
-        {/* PART 3 – SUBSTITUTION PRACTICE II */}
+        {/* SUBSTITUTION PRACTICE II */}
         {/* ======================================== */}
         <div className="bg-indigo-50 border-2 border-indigo-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
           <div className="bg-indigo-600 text-white py-4 px-8 flex items-center justify-between">
-            <h2 className="text-2xl font-bold">🟢 PART 3 – SUBSTITUTION PRACTICE II (Can / Can't / Would)</h2>
+            <h2 className="text-2xl font-bold">🟢 SUBSTITUTION PRACTICE II (Can / Can't / Would)</h2>
             <button onClick={() => toggleSection('substitution2')} className="p-2 rounded-full hover:bg-indigo-700">
               {sections.substitution2 ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
             </button>
@@ -685,11 +690,11 @@ export default function Lesson56Abilities() {
         </div>
 
         {/* ======================================== */}
-        {/* PART 4 – CHANGE INTO NEGATIVE */}
+        {/* CHANGE INTO NEGATIVE */}
         {/* ======================================== */}
         <div className="bg-red-50 border-2 border-red-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
           <div className="bg-red-500 text-white py-4 px-8 flex items-center justify-between">
-            <h2 className="text-2xl font-bold">🔴 PART 4 – CHANGE INTO NEGATIVE</h2>
+            <h2 className="text-2xl font-bold">🔴 CHANGE INTO NEGATIVE</h2>
             <button onClick={() => toggleSection('negative')} className="p-2 rounded-full hover:bg-red-600">
               {sections.negative ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
             </button>
@@ -714,11 +719,11 @@ export default function Lesson56Abilities() {
         </div>
 
         {/* ======================================== */}
-        {/* PART 5 – CHANGE INTO INTERROGATIVE */}
+        {/* CHANGE INTO INTERROGATIVE */}
         {/* ======================================== */}
         <div className="bg-yellow-50 border-2 border-yellow-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
           <div className="bg-yellow-600 text-white py-4 px-8 flex items-center justify-between">
-            <h2 className="text-2xl font-bold">🟠 PART 5 – CHANGE INTO INTERROGATIVE</h2>
+            <h2 className="text-2xl font-bold">🟠 CHANGE INTO INTERROGATIVE</h2>
             <button onClick={() => toggleSection('interrogative')} className="p-2 rounded-full hover:bg-yellow-700">
               {sections.interrogative ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
             </button>
@@ -743,11 +748,11 @@ export default function Lesson56Abilities() {
         </div>
 
         {/* ======================================== */}
-        {/* PART 6 – CHANGE INTO AFFIRMATIVE */}
+        {/* CHANGE INTO AFFIRMATIVE */}
         {/* ======================================== */}
         <div className="bg-green-50 border-2 border-green-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
           <div className="bg-green-500 text-white py-4 px-8 flex items-center justify-between">
-            <h2 className="text-2xl font-bold">🔵 PART 6 – CHANGE INTO AFFIRMATIVE</h2>
+            <h2 className="text-2xl font-bold">🔵 CHANGE INTO AFFIRMATIVE</h2>
             <button onClick={() => toggleSection('affirmative')} className="p-2 rounded-full hover:bg-green-600">
               {sections.affirmative ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
             </button>
@@ -772,11 +777,11 @@ export default function Lesson56Abilities() {
         </div>
 
         {/* ======================================== */}
-        {/* PART 7 – IMPROVE YOUR PRONUNCIATION */}
+        {/* IMPROVE YOUR PRONUNCIATION */}
         {/* ======================================== */}
         <div className="bg-teal-50 border-2 border-teal-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
           <div className="bg-teal-600 text-white py-4 px-8 flex items-center justify-between">
-            <h2 className="text-2xl font-bold">🔊 PART 7 – IMPROVE YOUR PRONUNCIATION</h2>
+            <h2 className="text-2xl font-bold">🔊 IMPROVE YOUR PRONUNCIATION</h2>
             <button onClick={() => toggleSection('pronunciation')} className="p-2 rounded-full hover:bg-teal-700">
               {sections.pronunciation ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
             </button>
@@ -799,11 +804,11 @@ export default function Lesson56Abilities() {
         </div>
 
         {/* ======================================== */}
-        {/* PART 8 – B1 EXTRA (Does/Doesn't / Would / Future) */}
+        {/* B1 EXTRA (Does/Doesn't / Would / Future) */}
         {/* ======================================== */}
         <div className="bg-cyan-50 border-2 border-cyan-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
           <div className="bg-cyan-600 text-white py-4 px-8 flex items-center justify-between">
-            <h2 className="text-2xl font-bold">⭐ PART 8 – B1 EXTRA (DOES/DOESN'T / WOULD / WILL)</h2>
+            <h2 className="text-2xl font-bold">⭐ B1 EXTRA (DOES/DOESN'T / WOULD / WILL)</h2>
             <button onClick={() => toggleSection('b1Extra')} className="p-2 rounded-full hover:bg-cyan-700">
               {sections.b1Extra ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
             </button>
@@ -862,11 +867,11 @@ export default function Lesson56Abilities() {
         </div>
 
         {/* ======================================== */}
-        {/* PART 9 – TUNE IN YOUR EARS (Greetings & Politeness Video) */}
+        {/* TUNE IN YOUR EARS (Greetings & Politeness Video) */}
         {/* ======================================== */}
         <div className="bg-gradient-to-br from-yellow-50 to-orange-50 border-2 border-yellow-200 rounded-3xl shadow-lg mb-10 overflow-hidden">
           <div className="py-5 px-8 bg-gradient-to-r from-yellow-500 to-orange-500 flex items-center justify-between">
-            <h2 className="text-2xl font-bold text-white flex items-center gap-2">🎧 PART 9 – TUNE IN YOUR EARS</h2>
+            <h2 className="text-2xl font-bold text-white flex items-center gap-2">🎧 TUNE IN YOUR EARS</h2>
             <button onClick={() => toggleSection('tuneInYourEars')} className="p-2 rounded-full hover:bg-white/20">
               {sections.tuneInYourEars ? <ChevronUp size={24} className="text-white" /> : <ChevronDown size={24} className="text-white" />}
             </button>

@@ -1,92 +1,27 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import { useEffect, useState, useRef } from "react";
-import { Pause, Play, RotateCcw, Volume2, ChevronDown, ChevronUp, Check, XCircle, ArrowLeft, ArrowRight, Send } from "lucide-react";
+import { Pause, Play, RotateCcw, Volume2, ChevronDown, ChevronUp, Check, XCircle, X } from "lucide-react";
 
 // ============================================
-// LESSON 56 - ABILITIES & COMPARISONS (CAN / CAN'T / DOES / DOESN'T / WOULD)
-// Theme: Expressing abilities, preferences, and hypothetical situations
-// Level: B1 - Intermediate
+// LESSON 56 – FLUENCY (CAN / CAN'T)
 // ============================================
 
-// ============================================
-// KEY VOCABULARY
-// ============================================
-const keyVocabulary = [
-  { english: "Ability", portuguese: "habilidade" },
-  { english: "Skill", portuguese: "competência" },
-  { english: "Talent", portuguese: "talento" },
-  { english: "To be able to", portuguese: "ser capaz de" },
-  { english: "Preference", portuguese: "preferência" },
-  { english: "Hypothetical situation", portuguese: "situação hipotética" },
-  { english: "Polite offer", portuguese: "oferta educada" },
-  { english: "Routine", portuguese: "rotina" },
-  { english: "Habit", portuguese: "hábito" },
-  { english: "Comparison", portuguese: "comparação" },
-  { english: "Cuisine", portuguese: "culinária" },
-  { english: "Instrument", portuguese: "instrumento" },
-  { english: "Outdoor activity", portuguese: "atividade ao ar livre" },
-  { english: "Barista", portuguese: "barista" },
-  { english: "Culture", portuguese: "cultura" },
-  { english: "polite", portuguese: "educado(a)" },
-  { english: "Please, leave", portuguese: "Por favor, saia" },
-  { english: "beginning", portuguese: "começo" },
-  { english: "request", portuguese: "solicitação" },
-  { english: "warning", portuguese: "aviso" },
-  { english: "hallway", portuguese: "corredor" },
-  { english: "Greetings", portuguese: "saudações" },
-  { english: "Politeness", portuguese: "educação" },
-  { english: "reply", portuguese: "comentário" },
-  { english: "grateful", portuguese: "grato(a)" },
-  { english: "kind action", portuguese: "ação gentil" },
-  { english: "speech", portuguese: "fala" }
-];
+// Fluency image URLs
+const FLUENCY_EXAMPLE_IMAGE =
+  "https://raw.githubusercontent.com/Sullivan-code/english-audios/main/L56-fluency-example.png";
+const getFluencyImage = (id: number) =>
+  `https://raw.githubusercontent.com/Sullivan-code/english-audios/main/L56-fluency${id}.png`;
+
+interface FluencyCard {
+  id: number;
+  status: "can" | "cant" | null;
+  sentence: string;
+}
 
 // ============================================
-// GRAMMAR EXPLANATION - Can / Can't / Does / Doesn't / Would
-// ============================================
-const grammarExplanation = {
-  title: "Expressing Abilities, Preferences & Hypothetical Situations",
-  explanation: "Use CAN/CAN'T to talk about abilities, DOES/DOESN'T for third-person routines, and WOULD for polite offers and hypothetical situations.",
-  structures: [
-    { name: "Ability (Present)", pattern: "Subject + can/can't + verb", example: "She can cook Italian food." },
-    { name: "Third Person Routine", pattern: "Subject + does/doesn't + verb", example: "He doesn't play basketball on Sundays." },
-    { name: "Hypothetical / Polite", pattern: "Would you like to...? / I would + verb", example: "Would you like to go for a walk?" }
-  ],
-  examples: [
-    "I can swim, but I can't play the guitar.",
-    "She doesn't eat meat on Fridays.",
-    "He does his homework every evening.",
-    "Would you like to join us for dinner?",
-    "I would travel more if I had time."
-  ]
-};
-
-// ============================================
-// FLUENCY IMAGES - 15 IMAGES WITH DESCRIPTIONS
-// ============================================
-const fluencyImages = [
-  { id: 1, prompt: "cook / swim", image: "https://images.unsplash.com/photo-1556910104-6d2b6a8c9a5a?q=80&w=2070&auto=format&fit=crop", alt: "Person cooking food", keyword: "cooking", action: "cook", contrast: "swim" },
-  { id: 2, prompt: "play basketball / ride bike", image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=2090&auto=format&fit=crop", alt: "Person playing basketball", keyword: "basketball", action: "play basketball", contrast: "ride a bike" },
-  { id: 3, prompt: "eat sushi / cook it", image: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=2070&auto=format&fit=crop", alt: "Sushi on plate", keyword: "sushi", action: "eat sushi", contrast: "cook it" },
-  { id: 4, prompt: "run / play guitar", image: "https://images.unsplash.com/photo-1486218119243-13883505764c?q=80&w=2072&auto=format&fit=crop", alt: "Person running", keyword: "running", action: "run", contrast: "play the guitar" },
-  { id: 5, prompt: "speak Italian / speak Spanish", image: "https://images.unsplash.com/photo-1524230572898-12dfef0b9786?q=80&w=1974&auto=format&fit=crop", alt: "Italian flag", keyword: "Italian", action: "speak Italian", contrast: "speak Spanish" },
-  { id: 6, prompt: "play drums / play guitar", image: "https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?q=80&w=2070&auto=format&fit=crop", alt: "Person playing drums", keyword: "drums", action: "play the drums", contrast: "play the guitar" },
-  { id: 7, prompt: "make coffee / make tea", image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1974&auto=format&fit=crop", alt: "Barista making coffee", keyword: "coffee", action: "make coffee", contrast: "make tea" },
-  { id: 8, prompt: "swim / play soccer", image: "https://images.unsplash.com/photo-1438029071396-1e831a7fa6d8?q=80&w=2073&auto=format&fit=crop", alt: "Person swimming", keyword: "swimming", action: "swim", contrast: "play soccer" },
-  { id: 9, prompt: "eat hamburger / eat salad", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1899&auto=format&fit=crop", alt: "Hamburger and fries", keyword: "hamburger", action: "eat hamburgers", contrast: "eat salad" },
-  { id: 10, prompt: "walk in nature / run in city", image: "https://images.unsplash.com/photo-1445308394109-4ec2920981b1?q=80&w=1974&auto=format&fit=crop", alt: "Person walking in nature", keyword: "walking", action: "walk in nature", contrast: "run in the city" },
-  { id: 11, prompt: "play guitar / sing", image: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=2070&auto=format&fit=crop", alt: "Person playing guitar", keyword: "guitar", action: "play the guitar", contrast: "sing" },
-  { id: 12, prompt: "hang out with friends / stay home", image: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=2069&auto=format&fit=crop", alt: "Friends outdoor activity", keyword: "friends", action: "hang out with friends", contrast: "stay at home" },
-  { id: 13, prompt: "cook pasta / cook rice", image: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=2065&auto=format&fit=crop", alt: "Table with food", keyword: "cooking", action: "cook pasta", contrast: "cook rice" },
-  { id: 14, prompt: "speak Spanish / speak French", image: "https://images.unsplash.com/photo-1520962922320-2038eebab146?q=80&w=2076&auto=format&fit=crop", alt: "Spanish flag", keyword: "Spanish", action: "speak Spanish", contrast: "speak French" },
-  { id: 15, prompt: "play tennis / play volleyball", image: "https://images.unsplash.com/photo-1622279458906-4050f6c6b2e9?q=80&w=1974&auto=format&fit=crop", alt: "People playing tennis", keyword: "tennis", action: "play tennis", contrast: "play volleyball" }
-];
-
-// ============================================
-// SUBSTITUTION PRACTICE I - WITH TRANSLATIONS (levemente expandido - B1)
+// SUBSTITUTION PRACTICE I
 // ============================================
 const substitutionPractice1 = [
   { key: "sub1-1", original: "Ele está tocando violão com o irmão dele.", base: "He is playing the {0} with his older brother.", options: ["guitar", "flute", "piano"], currentIndex: 0 },
@@ -97,7 +32,7 @@ const substitutionPractice1 = [
 ];
 
 // ============================================
-// SUBSTITUTION PRACTICE II - WITH MODALS (CAN / CAN'T / WOULD) - levemente expandido
+// SUBSTITUTION PRACTICE II
 // ============================================
 const substitutionPractice2 = [
   { key: "sub2-1", original: "Nós podemos vender algumas roupas na venda de garagem.", base: "We can sell some {0} at the garage sale this weekend.", options: ["clothes", "shoes", "items"], currentIndex: 0 },
@@ -108,7 +43,7 @@ const substitutionPractice2 = [
 ];
 
 // ============================================
-// CHANGE INTO NEGATIVE (Present Continuous) - levemente expandido B1
+// CHANGE INTO NEGATIVE
 // ============================================
 const negativeExercises = [
   { key: "neg-1", sentence: "He's speaking Spanish with his father at the moment.", answer: "He isn't speaking Spanish with his father at the moment." },
@@ -120,7 +55,7 @@ const negativeExercises = [
 ];
 
 // ============================================
-// CHANGE INTO INTERROGATIVE - levemente expandido B1
+// CHANGE INTO INTERROGATIVE
 // ============================================
 const interrogativeExercises = [
   { key: "int-1", sentence: "Tom is learning how to play the guitar these days.", answer: "Is Tom learning how to play the guitar these days?" },
@@ -132,7 +67,7 @@ const interrogativeExercises = [
 ];
 
 // ============================================
-// CHANGE INTO AFFIRMATIVE (CAN / CAN'T) - levemente expandido B1
+// CHANGE INTO AFFIRMATIVE
 // ============================================
 const affirmativeExercises = [
   { key: "aff-1", sentence: "My friend can't run a marathon this year because of his knee.", answer: "My friend can run a marathon this year because of his knee." },
@@ -144,7 +79,7 @@ const affirmativeExercises = [
 ];
 
 // ============================================
-// IMPROVE YOUR PRONUNCIATION - frases levemente expandidas B1
+// PRONUNCIATION
 // ============================================
 const pronunciationItems = [
   { word: "skirt", phrase: "She's wearing a beautiful blue skirt today." },
@@ -159,7 +94,7 @@ const pronunciationItems = [
 ];
 
 // ============================================
-// EXTRA B1 EXERCISES (Future, Does/Doesn't, Would) - levemente expandido
+// B1 EXTRA
 // ============================================
 const b1ExtraExercises = {
   doesDoesnt: [
@@ -168,24 +103,23 @@ const b1ExtraExercises = {
     { key: "b1-3", question: "__________ your parents speak English at home every day?", options: ["Do", "Does"], correct: "Do", answer: "Do your parents speak English at home every day?" }
   ],
   would: [
-    { key: "b1-4", prompt: "Would you like to go to the cinema this evening?", answer: "Yes, I would love to go to the cinema this evening.", type: "affirmative" },
-    { key: "b1-5", prompt: "Would you like to try some Italian food tonight?", answer: "No, I would prefer to eat something else tonight.", type: "negative" },
-    { key: "b1-6", prompt: "What would you do if you won the lottery?", answer: "I would travel around the world with my family.", type: "hypothetical" },
+    { key: "b1-4", prompt: "Would you like to go to the cinema this evening?", answer: "Yes, I would love to go to the cinema this evening." },
+    { key: "b1-5", prompt: "Would you like to try some Italian food tonight?", answer: "No, I would prefer to eat something else tonight." },
+    { key: "b1-6", prompt: "What would you do if you won the lottery?", answer: "I would travel around the world with my family." },
     { key: "b1-7", prompt: "Make a polite offer using 'would'", answer: "Would you like me to help you with that project?" }
   ],
   future: [
-    { key: "b1-8", sentence: "I (to go) to the beach next summer.", correct: "I will go to the beach next summer.", answer: "I will go to the beach next summer." },
-    { key: "b1-9", sentence: "She (to start / not) her new job until Monday.", correct: "She won't start her new job until Monday.", answer: "She won't start her new job until Monday." },
-    { key: "b1-10", sentence: "__________ you __________ (to call) me tomorrow?", correct: "Will you call me tomorrow?", answer: "Will you call me tomorrow?" }
+    { key: "b1-8", sentence: "I (to go) to the beach next summer.", correct: "I will go to the beach next summer." },
+    { key: "b1-9", sentence: "She (to start / not) her new job until Monday.", correct: "She won't start her new job until Monday." },
+    { key: "b1-10", sentence: "__________ you __________ (to call) me tomorrow?", correct: "Will you call me tomorrow?" }
   ]
 };
 
 // ============================================
-// TUNE IN YOUR EARS - VIDEO DATA (Greetings & Politeness)
+// TUNE IN YOUR EARS
 // ============================================
 const tuneInYourEarsVideo = {
   youtubeId: "Nsxxw9_vTnY",
-  playlistIndex: 12,
   title: "Greetings, Politeness & Questions Explained Simply",
   description: "Watch this video about greetings, politeness, and how people react to polite behavior in everyday situations.",
   keyVocabulary: [
@@ -225,11 +159,11 @@ const tuneInYourEarsVideo = {
 };
 
 // ============================================
-// UTILITY FUNCTIONS
+// UTILITY
 // ============================================
 const checkAnswer = (userAnswer: string, correctAnswer: string): boolean => {
   const normalize = (text: string) =>
-    text.toLowerCase().trim().replace(/[.,?!]/g, '').replace(/\s+/g, ' ');
+    text.toLowerCase().trim().replace(/[.,?!]/g, "").replace(/\s+/g, " ");
   return normalize(userAnswer) === normalize(correctAnswer);
 };
 
@@ -317,68 +251,108 @@ const AnswerResult = ({ isCorrect, correctAnswer }: { isCorrect: boolean; correc
 };
 
 // ============================================
-// FLUENCY CARD COMPONENT (With I can / I can't structure)
+// FLUENCY SECTION COMPONENT
 // ============================================
-interface FluencySentence {
-  id: number;
-  userSentence: string;
-  checked: boolean;
-  isValid: boolean;
-}
-
-const FluencyGallery = ({ images, onSentencesChange }: { images: typeof fluencyImages; onSentencesChange: (sentences: FluencySentence[]) => void }) => {
-  const [sentences, setSentences] = useState<FluencySentence[]>(
-    images.map((img) => ({ id: img.id, userSentence: "", checked: false, isValid: false }))
-  );
-
-  const updateSentence = (id: number, value: string) => {
-    const newSentences = sentences.map(s => s.id === id ? { ...s, userSentence: value, checked: false, isValid: false } : s);
-    setSentences(newSentences);
-    onSentencesChange(newSentences);
-  };
-
-  const checkSentence = (id: number, sentence: string, prompt: string) => {
-    const pattern = /I can\s+\w+\s*,\s*but\s+I can't\s+\w+/i;
-    const isValid = pattern.test(sentence);
-    const newSentences = sentences.map(s => s.id === id ? { ...s, checked: true, isValid } : s);
-    setSentences(newSentences);
-    onSentencesChange(newSentences);
-  };
-
+const FluencySection = ({
+  cards,
+  onStatusChange,
+  onOpenModal
+}: {
+  cards: FluencyCard[];
+  onStatusChange: (id: number, status: "can" | "cant") => void;
+  onOpenModal: (id: number) => void;
+}) => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {images.map((img) => (
-        <div key={img.id} className="bg-white rounded-xl shadow-lg overflow-hidden border-2 border-pink-200">
-          <div className="relative h-48 w-full">
-            <Image src={img.image} alt={img.alt} fill className="object-cover" />
-            <div className="absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded-full">
-              {img.prompt}
+    <div>
+      {/* EXAMPLE CARD */}
+      <div className="bg-white rounded-2xl shadow-lg p-6 mb-8 flex flex-col md:flex-row items-center gap-6 border-l-4 border-pink-500">
+        <img
+          src={FLUENCY_EXAMPLE_IMAGE}
+          alt="Example: I can speak English but I can't speak French"
+          className="w-full md:w-60 h-44 object-cover rounded-xl shadow-md"
+        />
+        <div className="flex-1">
+          <span className="inline-block bg-pink-500 text-white text-xs font-bold uppercase px-3 py-1 rounded-full mb-2">
+            Example
+          </span>
+          <p className="text-xl font-bold text-gray-800 mb-2">
+            I <span className="text-green-600">can</span> speak English, but I{" "}
+            <span className="text-red-600">can&apos;t</span> speak French.
+          </p>
+          <p className="text-sm text-gray-600 leading-relaxed">
+            <span className="font-semibold text-pink-600">Follow this pattern.</span>{" "}
+            Click ✔ (can) for things you are able to do, or ✘ (can&apos;t) for things you are not able to do.
+            Then click the image to write your own sentence using <em>I can ___, but I can&apos;t ___</em>.
+          </p>
+        </div>
+      </div>
+
+      {/* GRID OF 15 IMAGES */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+        {cards.map((card) => (
+          <div
+            key={card.id}
+            className="bg-white rounded-xl shadow-md overflow-hidden border-2 border-pink-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-200"
+          >
+            {/* clickable image */}
+            <div
+              className="relative cursor-pointer group"
+              onClick={() => onOpenModal(card.id)}
+              title="Click to write your sentence"
+            >
+              <img
+                src={getFluencyImage(card.id)}
+                alt={`Fluency image ${card.id}`}
+                className="w-full h-40 object-cover"
+                loading="lazy"
+              />
+              {card.status && (
+                <div
+                  className={`absolute top-2 left-2 w-8 h-8 rounded-full flex items-center justify-center text-white shadow-lg ${
+                    card.status === "can" ? "bg-green-500" : "bg-red-500"
+                  }`}
+                >
+                  {card.status === "can" ? <Check size={18} /> : <X size={18} />}
+                </div>
+              )}
+              <div className="absolute bottom-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded-full opacity-0 group-hover:opacity-100 transition">
+                ✎ Write
+              </div>
             </div>
-          </div>
-          <div className="p-4">
-            <p className="text-sm text-gray-500 mb-2">📝 Write: I can ___, but I can't ___</p>
-            <textarea
-              value={sentences.find(s => s.id === img.id)?.userSentence || ""}
-              onChange={(e) => updateSentence(img.id, e.target.value)}
-              placeholder={`Example: I can ${img.action}, but I can't ${img.contrast}.`}
-              className="w-full h-24 p-2 border border-pink-300 rounded-md text-sm focus:ring-2 focus:ring-pink-500 resize-none"
-            />
-            <div className="flex justify-between items-center mt-2">
-              <button
-                onClick={() => checkSentence(img.id, sentences.find(s => s.id === img.id)?.userSentence || "", img.prompt)}
-                className="bg-pink-500 text-white px-4 py-1 rounded-md text-sm hover:bg-pink-600 transition"
-              >
-                Check
-              </button>
-              {sentences.find(s => s.id === img.id)?.checked && (
-                <span className={`text-sm ${sentences.find(s => s.id === img.id)?.isValid ? 'text-green-600' : 'text-red-600'}`}>
-                  {sentences.find(s => s.id === img.id)?.isValid ? "✓ Valid sentence!" : "✗ Use: I can X, but I can't Y"}
-                </span>
+
+            {/* action buttons + saved sentence */}
+            <div className="p-3">
+              <div className="flex gap-2">
+                <button
+                  onClick={() => onStatusChange(card.id, "can")}
+                  className={`flex-1 flex items-center justify-center gap-1 py-2 rounded-lg text-sm font-bold transition ${
+                    card.status === "can"
+                      ? "bg-green-500 text-white shadow"
+                      : "bg-gray-100 text-gray-600 hover:bg-green-100 hover:text-green-700"
+                  }`}
+                >
+                  <Check size={14} /> can
+                </button>
+                <button
+                  onClick={() => onStatusChange(card.id, "cant")}
+                  className={`flex-1 flex items-center justify-center gap-1 py-2 rounded-lg text-sm font-bold transition ${
+                    card.status === "cant"
+                      ? "bg-red-500 text-white shadow"
+                      : "bg-gray-100 text-gray-600 hover:bg-red-100 hover:text-red-700"
+                  }`}
+                >
+                  <X size={14} /> can&apos;t
+                </button>
+              </div>
+              {card.sentence && (
+                <p className="mt-2 text-xs text-gray-700 bg-pink-50 p-2 rounded border-l-2 border-pink-400 break-words">
+                  {card.sentence}
+                </p>
               )}
             </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 };
@@ -388,9 +362,8 @@ const FluencyGallery = ({ images, onSentencesChange }: { images: typeof fluencyI
 // ============================================
 export default function Lesson56Abilities() {
   const router = useRouter();
-  
+
   const [sections, setSections] = useState({
-    grammar: true,
     fluency: true,
     substitution1: true,
     substitution2: true,
@@ -410,8 +383,14 @@ export default function Lesson56Abilities() {
   const [showAnswerResults, setShowAnswerResults] = useState<Record<string, boolean>>({});
   const [b1Answers, setB1Answers] = useState<Record<string, string>>({});
   const [b1Results, setB1Results] = useState<Record<string, boolean>>({});
-  const [fluencySentences, setFluencySentences] = useState<FluencySentence[]>([]);
-  
+
+  // Fluency state
+  const [fluencyCards, setFluencyCards] = useState<FluencyCard[]>(
+    Array.from({ length: 15 }, (_, i) => ({ id: i + 1, status: null, sentence: "" }))
+  );
+  const [activeFluencyCard, setActiveFluencyCard] = useState<number | null>(null);
+  const [modalSentence, setModalSentence] = useState("");
+
   // Video states
   const [videoAnswers, setVideoAnswers] = useState<Record<number, string>>({});
   const [videoResults, setVideoResults] = useState<Record<string, boolean>>({});
@@ -436,23 +415,50 @@ export default function Lesson56Abilities() {
         setShowAnswerResults(data.showAnswerResults || {});
         setB1Answers(data.b1Answers || {});
         setB1Results(data.b1Results || {});
-        setFluencySentences(data.fluencySentences || []);
+        if (Array.isArray(data.fluencyCards) && data.fluencyCards.length === 15) {
+          setFluencyCards(data.fluencyCards);
+        }
         setVideoAnswers(data.videoAnswers || {});
         setVideoResults(data.videoResults || {});
         setShowVideoResults(data.showVideoResults || {});
         setDiscussionAnswers(data.discussionAnswers || {});
         if (data.sections) setSections(data.sections);
         console.log("✅ Lesson 56 data loaded");
-      } catch (error) { console.error("Error loading:", error); }
+      } catch (error) {
+        console.error("Error loading:", error);
+      }
     }
   }, []);
 
+  // Close modal on Escape
+  useEffect(() => {
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && activeFluencyCard !== null) {
+        setActiveFluencyCard(null);
+        setModalSentence("");
+      }
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, [activeFluencyCard]);
+
   const saveAllAnswers = () => {
     const data = {
-      subs1Exercises, subs2Exercises, writtenAnswers, answerResults, showAnswerResults,
-      b1Answers, b1Results, fluencySentences, videoAnswers, videoResults, showVideoResults,
-      discussionAnswers, sections, lastUpdated: new Date().toISOString(), 
-      lessonName: "Lesson 56 - Abilities & Comparisons - Greetings & Politeness"
+      subs1Exercises,
+      subs2Exercises,
+      writtenAnswers,
+      answerResults,
+      showAnswerResults,
+      b1Answers,
+      b1Results,
+      fluencyCards,
+      videoAnswers,
+      videoResults,
+      showVideoResults,
+      discussionAnswers,
+      sections,
+      lastUpdated: new Date().toISOString(),
+      lessonName: "Lesson 56 – Fluency (Can / Can't)"
     };
     localStorage.setItem("lesson56Answers", JSON.stringify(data));
     alert("✅ All answers saved!");
@@ -467,7 +473,9 @@ export default function Lesson56Abilities() {
       setShowAnswerResults({});
       setB1Answers({});
       setB1Results({});
-      setFluencySentences([]);
+      setFluencyCards(
+        Array.from({ length: 15 }, (_, i) => ({ id: i + 1, status: null, sentence: "" }))
+      );
       setVideoAnswers({});
       setVideoResults({});
       setShowVideoResults({});
@@ -481,12 +489,39 @@ export default function Lesson56Abilities() {
     setSections(prev => ({ ...prev, [section]: !prev[section] }));
   };
 
-  const handleSubsOptionClick = (key: string, optionIndex: number, isMulti: boolean = false) => {
-    if (isMulti) {
-      setSubs1Exercises(prev => prev.map(ex => ex.key === key ? { ...ex, currentIndex: optionIndex } : ex));
-    } else {
-      setSubs1Exercises(prev => prev.map(ex => ex.key === key ? { ...ex, currentIndex: optionIndex } : ex));
-    }
+  // ============================================
+  // FLUENCY HANDLERS
+  // ============================================
+  const setFluencyStatus = (id: number, status: "can" | "cant") => {
+    setFluencyCards(prev =>
+      prev.map(c =>
+        c.id === id ? { ...c, status: c.status === status ? null : status } : c
+      )
+    );
+  };
+
+  const openFluencyModal = (id: number) => {
+    const card = fluencyCards.find(c => c.id === id);
+    setModalSentence(card?.sentence || "");
+    setActiveFluencyCard(id);
+  };
+
+  const saveFluencySentence = () => {
+    if (activeFluencyCard === null) return;
+    setFluencyCards(prev =>
+      prev.map(c =>
+        c.id === activeFluencyCard ? { ...c, sentence: modalSentence.trim() } : c
+      )
+    );
+    setActiveFluencyCard(null);
+    setModalSentence("");
+  };
+
+  // ============================================
+  // OTHER HANDLERS
+  // ============================================
+  const handleSubsOptionClick = (key: string, optionIndex: number) => {
+    setSubs1Exercises(prev => prev.map(ex => ex.key === key ? { ...ex, currentIndex: optionIndex } : ex));
   };
 
   const handleSubs2OptionClick = (key: string, optionIndex: number) => {
@@ -526,85 +561,68 @@ export default function Lesson56Abilities() {
     setDiscussionAnswers(prev => ({ ...prev, [id]: value }));
   };
 
+  // ============================================
+  // RENDER
+  // ============================================
+  const completedFluency = fluencyCards.filter(c => c.sentence.trim()).length;
+
   return (
     <div
       className="min-h-screen py-16 px-6 bg-cover bg-fixed bg-center"
       style={{
-        backgroundImage: `url('https://raw.githubusercontent.com/Sullivan-code/english-audios/main/batch10-background.png')`,
+        backgroundImage: `url('https://raw.githubusercontent.com/Sullivan-code/english-audios/main/batch10-background.png')`
       }}
     >
       <div className="max-w-7xl mx-auto bg-white bg-opacity-95 rounded-[40px] p-10 shadow-2xl border border-gray-200">
-        
-        {/* HEADER */}
-        <div className="text-center mb-8">
-          <h1 className="text-5xl font-bold text-pink-900 mb-4">🎸 LESSON 56 – ABILITIES & COMPARISONS</h1>
-          <p className="text-xl text-gray-700 max-w-4xl mx-auto">
-            Learn to express <span className="font-bold text-pink-600">abilities (can/can't)</span>, 
-            <span className="font-bold text-blue-600"> routines (does/doesn't)</span>, 
-            <span className="font-bold text-green-600"> hypothetical situations (would)</span>, and
-            <span className="font-bold text-yellow-600"> politeness & greetings</span>.
-          </p>
-          <p className="text-md text-gray-500 mt-2">Level B1 - Intermediate</p>
-        </div>
 
-        {/* GRAMMAR EXPLANATION */}
-        <div className="bg-gradient-to-r from-blue-50 to-purple-50 border-2 border-blue-300 rounded-[30px] shadow-lg mb-10 overflow-hidden">
-          <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 px-8">
-            <h2 className="text-2xl font-bold text-center">📚 Grammar - Can, Can't, Does, Doesn't, Would</h2>
-          </div>
-          <div className="p-8">
-            <div className="bg-white p-6 rounded-xl border-2 border-blue-200 shadow-md">
-              <h3 className="text-xl font-bold text-blue-700 mb-3">{grammarExplanation.title}</h3>
-              <p className="text-gray-700 mb-4">{grammarExplanation.explanation}</p>
-              <div className="grid md:grid-cols-3 gap-4 mb-4">
-                {grammarExplanation.structures.map((struct, idx) => (
-                  <div key={idx} className="bg-gray-50 p-3 rounded-lg border">
-                    <p className="font-bold text-blue-700">{struct.name}</p>
-                    <p className="text-sm text-gray-600">{struct.pattern}</p>
-                    <p className="text-sm text-gray-500 italic">"{struct.example}"</p>
-                  </div>
-                ))}
-              </div>
-              <div className="bg-yellow-50 p-3 rounded-lg">
-                <p className="text-sm font-semibold">📝 Examples with the structure "I can X, but I can't Y":</p>
-                <div className="flex flex-wrap gap-2 mt-2">
-                  {grammarExplanation.examples.map((ex, idx) => (
-                    <span key={idx} className="bg-white px-2 py-1 rounded text-sm border">{ex}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+        {/* ======================================== */}
+        {/* HEADER */}
+        {/* ======================================== */}
+        <div className="text-center mb-8">
+          <h1 className="text-5xl font-bold text-pink-900 mb-4">🎸 LESSON 56 – FLUENCY</h1>
+          <p className="text-xl text-gray-700 max-w-4xl mx-auto">
+            Practice expressing <span className="font-bold text-green-600">abilities (can)</span> and{" "}
+            <span className="font-bold text-red-600">limitations (can&apos;t)</span> using the pattern{" "}
+            <span className="font-bold text-pink-600">I can ___ , but I can&apos;t ___</span>.
+          </p>
         </div>
 
         {/* ======================================== */}
-        {/* FLUENCY GALLERY (15 IMAGES) */}
+        {/* FLUENCY (FIRST SECTION) */}
         {/* ======================================== */}
         <div className="bg-pink-50 border-2 border-pink-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
           <div className="bg-pink-500 text-white py-4 px-8 flex items-center justify-between">
             <div className="flex items-center">
-              <h2 className="text-2xl font-bold">🖼️ FLUENCY GALLERY</h2>
-              <button onClick={() => toggleSection('fluency')} className="ml-4 p-2 rounded-full hover:bg-pink-600 transition">
+              <h2 className="text-2xl font-bold">🖼️ FLUENCY</h2>
+              <button
+                onClick={() => toggleSection("fluency")}
+                className="ml-4 p-2 rounded-full hover:bg-pink-600 transition"
+              >
                 {sections.fluency ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
               </button>
             </div>
-            <div className="text-sm bg-white text-pink-600 px-3 py-1 rounded-full">15 images • I can ___ , but I can't ___</div>
+            <div className="text-sm bg-white text-pink-600 px-3 py-1 rounded-full font-semibold">
+              15 images • ✔ can / ✘ can&apos;t
+            </div>
           </div>
 
           {sections.fluency && (
             <div className="p-8">
-              <div className="text-center mb-6">
-                <p className="text-pink-700 font-medium text-lg">🎯 Create sentences following the model:</p>
-                <p className="text-gray-700 text-md mt-1">✨ <span className="font-bold">I can speak English, but I can't speak French.</span></p>
-                <p className="text-gray-500 text-sm mt-2">👉 Write one sentence for each image using "I can ___ , but I can't ___"</p>
-              </div>
-              
-              <FluencyGallery images={fluencyImages} onSentencesChange={setFluencySentences} />
-              
-              <div className="mt-6 p-4 bg-pink-100 rounded-lg">
-                <h3 className="font-bold text-pink-800">📊 Progress: {fluencySentences.filter(s => s.isValid).length} / 15 sentences completed</h3>
+              <FluencySection
+                cards={fluencyCards}
+                onStatusChange={setFluencyStatus}
+                onOpenModal={openFluencyModal}
+              />
+
+              <div className="mt-8 p-4 bg-pink-100 rounded-lg">
+                <h3 className="font-bold text-pink-800">
+                  📊 Progress: {completedFluency} / 15 sentences completed
+                </h3>
                 <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
-                  <div className="bg-pink-500 h-2 rounded-full transition-all" style={{ width: `${(fluencySentences.filter(s => s.isValid).length / 15) * 100}%` }} />
+                  <div
+                    className="bg-pink-500 h-2 rounded-full transition-all duration-300"
+                    style={{ width: `${(completedFluency / 15) * 100}%` }}
+                  />
                 </div>
               </div>
             </div>
@@ -617,7 +635,7 @@ export default function Lesson56Abilities() {
         <div className="bg-purple-50 border-2 border-purple-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
           <div className="bg-purple-600 text-white py-4 px-8 flex items-center justify-between">
             <h2 className="text-2xl font-bold">🟡 SUBSTITUTION PRACTICE I</h2>
-            <button onClick={() => toggleSection('substitution1')} className="p-2 rounded-full hover:bg-purple-700">
+            <button onClick={() => toggleSection("substitution1")} className="p-2 rounded-full hover:bg-purple-700">
               {sections.substitution1 ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
             </button>
           </div>
@@ -629,23 +647,30 @@ export default function Lesson56Abilities() {
                   let currentSentence = ex.base;
                   if (ex.isMulti) {
                     const options = ex.options[ex.currentIndex] as string[];
-                    currentSentence = currentSentence.replace('{0}', options[0]).replace('{1}', options[1]);
+                    currentSentence = currentSentence.replace("{0}", options[0]).replace("{1}", options[1]);
                   } else {
-                    currentSentence = currentSentence.replace('{0}', (ex.options[ex.currentIndex] as string));
+                    currentSentence = currentSentence.replace("{0}", ex.options[ex.currentIndex] as string);
                   }
                   return (
                     <div key={ex.key} className="bg-white p-4 rounded-lg border-2 border-purple-200">
                       <p className="text-gray-500 text-sm mb-1">🇧🇷 {ex.original}</p>
                       <p className="text-purple-700 font-bold text-lg mb-2">➡️ {currentSentence}</p>
                       <div className="flex flex-wrap gap-2">
-                        {ex.isMulti ? 
-                          (ex.options[ex.currentIndex] as string[]).map((opt, idx) => <span key={idx} className="bg-purple-100 px-3 py-1 rounded-full text-sm">{opt}</span>) :
-                          (ex.options as string[]).map((opt, idx) => (
-                            <button key={idx} onClick={() => handleSubsOptionClick(ex.key, idx, ex.isMulti)} className={`px-3 py-1 rounded-md text-sm transition ${ex.currentIndex === idx ? 'bg-purple-500 text-white' : 'bg-gray-200 hover:bg-gray-300'}`}>
-                              {opt}
-                            </button>
-                          ))
-                        }
+                        {ex.isMulti
+                          ? (ex.options[ex.currentIndex] as string[]).map((opt, idx) => (
+                              <span key={idx} className="bg-purple-100 px-3 py-1 rounded-full text-sm">{opt}</span>
+                            ))
+                          : (ex.options as string[]).map((opt, idx) => (
+                              <button
+                                key={idx}
+                                onClick={() => handleSubsOptionClick(ex.key, idx)}
+                                className={`px-3 py-1 rounded-md text-sm transition ${
+                                  ex.currentIndex === idx ? "bg-purple-500 text-white" : "bg-gray-200 hover:bg-gray-300"
+                                }`}
+                              >
+                                {opt}
+                              </button>
+                            ))}
                       </div>
                     </div>
                   );
@@ -660,8 +685,8 @@ export default function Lesson56Abilities() {
         {/* ======================================== */}
         <div className="bg-indigo-50 border-2 border-indigo-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
           <div className="bg-indigo-600 text-white py-4 px-8 flex items-center justify-between">
-            <h2 className="text-2xl font-bold">🟢 SUBSTITUTION PRACTICE II (Can / Can't / Would)</h2>
-            <button onClick={() => toggleSection('substitution2')} className="p-2 rounded-full hover:bg-indigo-700">
+            <h2 className="text-2xl font-bold">🟢 SUBSTITUTION PRACTICE II (Can / Can&apos;t / Would)</h2>
+            <button onClick={() => toggleSection("substitution2")} className="p-2 rounded-full hover:bg-indigo-700">
               {sections.substitution2 ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
             </button>
           </div>
@@ -669,14 +694,20 @@ export default function Lesson56Abilities() {
             <div className="p-8">
               <div className="space-y-5">
                 {subs2Exercises.map((ex) => {
-                  const currentSentence = ex.base.replace('{0}', ex.options[ex.currentIndex] as string);
+                  const currentSentence = ex.base.replace("{0}", ex.options[ex.currentIndex] as string);
                   return (
                     <div key={ex.key} className="bg-white p-4 rounded-lg border-2 border-indigo-200">
                       <p className="text-gray-500 text-sm mb-1">🇧🇷 {ex.original}</p>
                       <p className="text-indigo-700 font-bold text-lg mb-2">➡️ {currentSentence}</p>
                       <div className="flex flex-wrap gap-2">
                         {(ex.options as string[]).map((opt, idx) => (
-                          <button key={idx} onClick={() => handleSubs2OptionClick(ex.key, idx)} className={`px-3 py-1 rounded-md text-sm transition ${ex.currentIndex === idx ? 'bg-indigo-500 text-white' : 'bg-gray-200 hover:bg-gray-300'}`}>
+                          <button
+                            key={idx}
+                            onClick={() => handleSubs2OptionClick(ex.key, idx)}
+                            className={`px-3 py-1 rounded-md text-sm transition ${
+                              ex.currentIndex === idx ? "bg-indigo-500 text-white" : "bg-gray-200 hover:bg-gray-300"
+                            }`}
+                          >
                             {opt}
                           </button>
                         ))}
@@ -695,7 +726,7 @@ export default function Lesson56Abilities() {
         <div className="bg-red-50 border-2 border-red-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
           <div className="bg-red-500 text-white py-4 px-8 flex items-center justify-between">
             <h2 className="text-2xl font-bold">🔴 CHANGE INTO NEGATIVE</h2>
-            <button onClick={() => toggleSection('negative')} className="p-2 rounded-full hover:bg-red-600">
+            <button onClick={() => toggleSection("negative")} className="p-2 rounded-full hover:bg-red-600">
               {sections.negative ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
             </button>
           </div>
@@ -706,11 +737,32 @@ export default function Lesson56Abilities() {
                   <div key={ex.key} className="bg-white p-4 rounded-lg border-2 border-red-200">
                     <p className="font-medium mb-2">🔹 {ex.sentence}</p>
                     <div className="flex flex-col md:flex-row gap-2">
-                      <input type="text" value={writtenAnswers[ex.key] || ""} onChange={(e) => handleWrittenAnswerChange(ex.key, e.target.value)} placeholder="Write negative form..." className="flex-1 px-3 py-2 border border-red-300 rounded-md text-sm" />
-                      <button onClick={() => handleCheckAnswer(ex.key, writtenAnswers[ex.key] || "", ex.answer)} className="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 text-sm">Check</button>
-                      <button onClick={() => { handleWrittenAnswerChange(ex.key, ex.answer); handleCheckAnswer(ex.key, ex.answer, ex.answer); }} className="bg-gray-200 px-4 py-2 rounded-md text-sm">Show</button>
+                      <input
+                        type="text"
+                        value={writtenAnswers[ex.key] || ""}
+                        onChange={(e) => handleWrittenAnswerChange(ex.key, e.target.value)}
+                        placeholder="Write negative form..."
+                        className="flex-1 px-3 py-2 border border-red-300 rounded-md text-sm"
+                      />
+                      <button
+                        onClick={() => handleCheckAnswer(ex.key, writtenAnswers[ex.key] || "", ex.answer)}
+                        className="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 text-sm"
+                      >
+                        Check
+                      </button>
+                      <button
+                        onClick={() => {
+                          handleWrittenAnswerChange(ex.key, ex.answer);
+                          handleCheckAnswer(ex.key, ex.answer, ex.answer);
+                        }}
+                        className="bg-gray-200 px-4 py-2 rounded-md text-sm"
+                      >
+                        Show
+                      </button>
                     </div>
-                    {showAnswerResults[ex.key] && <AnswerResult isCorrect={answerResults[ex.key]} correctAnswer={ex.answer} />}
+                    {showAnswerResults[ex.key] && (
+                      <AnswerResult isCorrect={answerResults[ex.key]} correctAnswer={ex.answer} />
+                    )}
                   </div>
                 ))}
               </div>
@@ -724,7 +776,7 @@ export default function Lesson56Abilities() {
         <div className="bg-yellow-50 border-2 border-yellow-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
           <div className="bg-yellow-600 text-white py-4 px-8 flex items-center justify-between">
             <h2 className="text-2xl font-bold">🟠 CHANGE INTO INTERROGATIVE</h2>
-            <button onClick={() => toggleSection('interrogative')} className="p-2 rounded-full hover:bg-yellow-700">
+            <button onClick={() => toggleSection("interrogative")} className="p-2 rounded-full hover:bg-yellow-700">
               {sections.interrogative ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
             </button>
           </div>
@@ -735,11 +787,32 @@ export default function Lesson56Abilities() {
                   <div key={ex.key} className="bg-white p-4 rounded-lg border-2 border-yellow-200">
                     <p className="font-medium mb-2">🔹 {ex.sentence}</p>
                     <div className="flex flex-col md:flex-row gap-2">
-                      <input type="text" value={writtenAnswers[ex.key] || ""} onChange={(e) => handleWrittenAnswerChange(ex.key, e.target.value)} placeholder="Write interrogative form..." className="flex-1 px-3 py-2 border border-yellow-300 rounded-md text-sm" />
-                      <button onClick={() => handleCheckAnswer(ex.key, writtenAnswers[ex.key] || "", ex.answer)} className="bg-yellow-500 text-white px-4 py-2 rounded-md hover:bg-yellow-600 text-sm">Check</button>
-                      <button onClick={() => { handleWrittenAnswerChange(ex.key, ex.answer); handleCheckAnswer(ex.key, ex.answer, ex.answer); }} className="bg-gray-200 px-4 py-2 rounded-md text-sm">Show</button>
+                      <input
+                        type="text"
+                        value={writtenAnswers[ex.key] || ""}
+                        onChange={(e) => handleWrittenAnswerChange(ex.key, e.target.value)}
+                        placeholder="Write interrogative form..."
+                        className="flex-1 px-3 py-2 border border-yellow-300 rounded-md text-sm"
+                      />
+                      <button
+                        onClick={() => handleCheckAnswer(ex.key, writtenAnswers[ex.key] || "", ex.answer)}
+                        className="bg-yellow-500 text-white px-4 py-2 rounded-md hover:bg-yellow-600 text-sm"
+                      >
+                        Check
+                      </button>
+                      <button
+                        onClick={() => {
+                          handleWrittenAnswerChange(ex.key, ex.answer);
+                          handleCheckAnswer(ex.key, ex.answer, ex.answer);
+                        }}
+                        className="bg-gray-200 px-4 py-2 rounded-md text-sm"
+                      >
+                        Show
+                      </button>
                     </div>
-                    {showAnswerResults[ex.key] && <AnswerResult isCorrect={answerResults[ex.key]} correctAnswer={ex.answer} />}
+                    {showAnswerResults[ex.key] && (
+                      <AnswerResult isCorrect={answerResults[ex.key]} correctAnswer={ex.answer} />
+                    )}
                   </div>
                 ))}
               </div>
@@ -753,7 +826,7 @@ export default function Lesson56Abilities() {
         <div className="bg-green-50 border-2 border-green-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
           <div className="bg-green-500 text-white py-4 px-8 flex items-center justify-between">
             <h2 className="text-2xl font-bold">🔵 CHANGE INTO AFFIRMATIVE</h2>
-            <button onClick={() => toggleSection('affirmative')} className="p-2 rounded-full hover:bg-green-600">
+            <button onClick={() => toggleSection("affirmative")} className="p-2 rounded-full hover:bg-green-600">
               {sections.affirmative ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
             </button>
           </div>
@@ -764,11 +837,32 @@ export default function Lesson56Abilities() {
                   <div key={ex.key} className="bg-white p-4 rounded-lg border-2 border-green-200">
                     <p className="font-medium mb-2">🔹 {ex.sentence}</p>
                     <div className="flex flex-col md:flex-row gap-2">
-                      <input type="text" value={writtenAnswers[ex.key] || ""} onChange={(e) => handleWrittenAnswerChange(ex.key, e.target.value)} placeholder="Write affirmative form..." className="flex-1 px-3 py-2 border border-green-300 rounded-md text-sm" />
-                      <button onClick={() => handleCheckAnswer(ex.key, writtenAnswers[ex.key] || "", ex.answer)} className="bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600 text-sm">Check</button>
-                      <button onClick={() => { handleWrittenAnswerChange(ex.key, ex.answer); handleCheckAnswer(ex.key, ex.answer, ex.answer); }} className="bg-gray-200 px-4 py-2 rounded-md text-sm">Show</button>
+                      <input
+                        type="text"
+                        value={writtenAnswers[ex.key] || ""}
+                        onChange={(e) => handleWrittenAnswerChange(ex.key, e.target.value)}
+                        placeholder="Write affirmative form..."
+                        className="flex-1 px-3 py-2 border border-green-300 rounded-md text-sm"
+                      />
+                      <button
+                        onClick={() => handleCheckAnswer(ex.key, writtenAnswers[ex.key] || "", ex.answer)}
+                        className="bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600 text-sm"
+                      >
+                        Check
+                      </button>
+                      <button
+                        onClick={() => {
+                          handleWrittenAnswerChange(ex.key, ex.answer);
+                          handleCheckAnswer(ex.key, ex.answer, ex.answer);
+                        }}
+                        className="bg-gray-200 px-4 py-2 rounded-md text-sm"
+                      >
+                        Show
+                      </button>
                     </div>
-                    {showAnswerResults[ex.key] && <AnswerResult isCorrect={answerResults[ex.key]} correctAnswer={ex.answer} />}
+                    {showAnswerResults[ex.key] && (
+                      <AnswerResult isCorrect={answerResults[ex.key]} correctAnswer={ex.answer} />
+                    )}
                   </div>
                 ))}
               </div>
@@ -782,7 +876,7 @@ export default function Lesson56Abilities() {
         <div className="bg-teal-50 border-2 border-teal-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
           <div className="bg-teal-600 text-white py-4 px-8 flex items-center justify-between">
             <h2 className="text-2xl font-bold">🔊 IMPROVE YOUR PRONUNCIATION</h2>
-            <button onClick={() => toggleSection('pronunciation')} className="p-2 rounded-full hover:bg-teal-700">
+            <button onClick={() => toggleSection("pronunciation")} className="p-2 rounded-full hover:bg-teal-700">
               {sections.pronunciation ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
             </button>
           </div>
@@ -804,18 +898,18 @@ export default function Lesson56Abilities() {
         </div>
 
         {/* ======================================== */}
-        {/* B1 EXTRA (Does/Doesn't / Would / Future) */}
+        {/* B1 EXTRA */}
         {/* ======================================== */}
         <div className="bg-cyan-50 border-2 border-cyan-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
           <div className="bg-cyan-600 text-white py-4 px-8 flex items-center justify-between">
-            <h2 className="text-2xl font-bold">⭐ B1 EXTRA (DOES/DOESN'T / WOULD / WILL)</h2>
-            <button onClick={() => toggleSection('b1Extra')} className="p-2 rounded-full hover:bg-cyan-700">
+            <h2 className="text-2xl font-bold">⭐ B1 EXTRA (DOES/DOESN&apos;T / WOULD / WILL)</h2>
+            <button onClick={() => toggleSection("b1Extra")} className="p-2 rounded-full hover:bg-cyan-700">
               {sections.b1Extra ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
             </button>
           </div>
           {sections.b1Extra && (
             <div className="p-8">
-              {/* Does/Doesn't Section */}
+              {/* Does/Doesn't */}
               <div className="mb-8">
                 <h3 className="text-xl font-bold text-cyan-700 mb-4">📌 A. Complete with DO or DOES:</h3>
                 <div className="space-y-4">
@@ -824,40 +918,78 @@ export default function Lesson56Abilities() {
                       <p className="font-medium mb-2">{ex.question}</p>
                       <div className="flex gap-3 mb-3">
                         {ex.options.map((opt, idx) => (
-                          <button key={idx} onClick={() => { handleB1AnswerChange(ex.key, opt); handleB1Check(ex.key, opt, ex.correct); }} className={`px-4 py-2 rounded-md transition ${b1Answers[ex.key] === opt ? 'bg-cyan-500 text-white' : 'bg-gray-200 hover:bg-gray-300'}`}>{opt}</button>
+                          <button
+                            key={idx}
+                            onClick={() => {
+                              handleB1AnswerChange(ex.key, opt);
+                              handleB1Check(ex.key, opt, ex.correct);
+                            }}
+                            className={`px-4 py-2 rounded-md transition ${
+                              b1Answers[ex.key] === opt ? "bg-cyan-500 text-white" : "bg-gray-200 hover:bg-gray-300"
+                            }`}
+                          >
+                            {opt}
+                          </button>
                         ))}
                       </div>
-                      {b1Results[ex.key] !== undefined && <AnswerResult isCorrect={b1Results[ex.key]} correctAnswer={ex.answer} />}
+                      {b1Results[ex.key] !== undefined && (
+                        <AnswerResult isCorrect={b1Results[ex.key]} correctAnswer={ex.answer} />
+                      )}
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Would Section */}
+              {/* Would */}
               <div className="mb-8">
                 <h3 className="text-xl font-bold text-cyan-700 mb-4">📌 B. Answer with WOULD:</h3>
                 <div className="space-y-4">
                   {b1ExtraExercises.would.map((ex) => (
                     <div key={ex.key} className="bg-white p-4 rounded-lg border-2 border-cyan-200">
                       <p className="font-medium mb-2">💭 {ex.prompt}</p>
-                      <textarea value={b1Answers[ex.key] || ""} onChange={(e) => handleB1AnswerChange(ex.key, e.target.value)} placeholder="Write your answer here..." className="w-full p-2 border border-cyan-300 rounded-md h-20 resize-none" />
-                      <button onClick={() => handleB1Check(ex.key, b1Answers[ex.key] || "", ex.answer)} className="mt-2 bg-cyan-500 text-white px-4 py-1 rounded-md text-sm hover:bg-cyan-600">Check</button>
-                      {b1Results[ex.key] !== undefined && <AnswerResult isCorrect={b1Results[ex.key]} correctAnswer={ex.answer} />}
+                      <textarea
+                        value={b1Answers[ex.key] || ""}
+                        onChange={(e) => handleB1AnswerChange(ex.key, e.target.value)}
+                        placeholder="Write your answer here..."
+                        className="w-full p-2 border border-cyan-300 rounded-md h-20 resize-none"
+                      />
+                      <button
+                        onClick={() => handleB1Check(ex.key, b1Answers[ex.key] || "", ex.answer)}
+                        className="mt-2 bg-cyan-500 text-white px-4 py-1 rounded-md text-sm hover:bg-cyan-600"
+                      >
+                        Check
+                      </button>
+                      {b1Results[ex.key] !== undefined && (
+                        <AnswerResult isCorrect={b1Results[ex.key]} correctAnswer={ex.answer} />
+                      )}
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Future with Will */}
+              {/* Future */}
               <div>
                 <h3 className="text-xl font-bold text-cyan-700 mb-4">📌 C. Future with WILL:</h3>
                 <div className="space-y-4">
                   {b1ExtraExercises.future.map((ex) => (
                     <div key={ex.key} className="bg-white p-4 rounded-lg border-2 border-cyan-200">
                       <p className="font-medium mb-2">🔹 Complete: {ex.sentence}</p>
-                      <input type="text" value={b1Answers[ex.key] || ""} onChange={(e) => handleB1AnswerChange(ex.key, e.target.value)} placeholder="Write the complete sentence..." className="w-full px-3 py-2 border border-cyan-300 rounded-md" />
-                      <button onClick={() => handleB1Check(ex.key, b1Answers[ex.key] || "", ex.correct)} className="mt-2 bg-cyan-500 text-white px-4 py-1 rounded-md text-sm hover:bg-cyan-600">Check</button>
-                      {b1Results[ex.key] !== undefined && <AnswerResult isCorrect={b1Results[ex.key]} correctAnswer={ex.correct} />}
+                      <input
+                        type="text"
+                        value={b1Answers[ex.key] || ""}
+                        onChange={(e) => handleB1AnswerChange(ex.key, e.target.value)}
+                        placeholder="Write the complete sentence..."
+                        className="w-full px-3 py-2 border border-cyan-300 rounded-md"
+                      />
+                      <button
+                        onClick={() => handleB1Check(ex.key, b1Answers[ex.key] || "", ex.correct)}
+                        className="mt-2 bg-cyan-500 text-white px-4 py-1 rounded-md text-sm hover:bg-cyan-600"
+                      >
+                        Check
+                      </button>
+                      {b1Results[ex.key] !== undefined && (
+                        <AnswerResult isCorrect={b1Results[ex.key]} correctAnswer={ex.correct} />
+                      )}
                     </div>
                   ))}
                 </div>
@@ -867,18 +999,18 @@ export default function Lesson56Abilities() {
         </div>
 
         {/* ======================================== */}
-        {/* TUNE IN YOUR EARS (Greetings & Politeness Video) */}
+        {/* TUNE IN YOUR EARS */}
         {/* ======================================== */}
         <div className="bg-gradient-to-br from-yellow-50 to-orange-50 border-2 border-yellow-200 rounded-3xl shadow-lg mb-10 overflow-hidden">
           <div className="py-5 px-8 bg-gradient-to-r from-yellow-500 to-orange-500 flex items-center justify-between">
             <h2 className="text-2xl font-bold text-white flex items-center gap-2">🎧 TUNE IN YOUR EARS</h2>
-            <button onClick={() => toggleSection('tuneInYourEars')} className="p-2 rounded-full hover:bg-white/20">
+            <button onClick={() => toggleSection("tuneInYourEars")} className="p-2 rounded-full hover:bg-white/20">
               {sections.tuneInYourEars ? <ChevronUp size={24} className="text-white" /> : <ChevronDown size={24} className="text-white" />}
             </button>
           </div>
           {sections.tuneInYourEars && (
             <div className="p-8">
-              {/* Key Vocabulary Section */}
+              {/* Key Vocabulary */}
               <div className="bg-white rounded-xl p-6 shadow-md border border-yellow-200 mb-6">
                 <h3 className="text-xl font-bold text-yellow-700 mb-4 flex items-center gap-2">
                   <Volume2 size={20} /> 📚 KEY VOCABULARY FROM THE VIDEO
@@ -893,26 +1025,24 @@ export default function Lesson56Abilities() {
                 </div>
               </div>
 
-              {/* Video Player */}
+              {/* Video */}
               <div className="text-center mb-8">
                 <h3 className="text-2xl font-bold text-yellow-700 mb-4">{tuneInYourEarsVideo.title}</h3>
                 <p className="text-yellow-600 mb-6">{tuneInYourEarsVideo.description}</p>
                 <div className="bg-black rounded-2xl overflow-hidden shadow-2xl mx-auto max-w-4xl">
-                  <div className="aspect-w-16 aspect-h-9">
-                    <iframe
-                      src={`https://www.youtube.com/embed/${tuneInYourEarsVideo.youtubeId}?list=PLc0_DKGuWp_2GK_ZyY81hiV_vdMaUmezE&index=12`}
-                      title={tuneInYourEarsVideo.title}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="w-full h-[400px] md:h-[500px]"
-                    />
-                  </div>
+                  <iframe
+                    src={`https://www.youtube.com/embed/${tuneInYourEarsVideo.youtubeId}?list=PLc0_DKGuWp_2GK_ZyY81hiV_vdMaUmezE&index=12`}
+                    title={tuneInYourEarsVideo.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="w-full h-[400px] md:h-[500px]"
+                  />
                 </div>
               </div>
 
-              {/* Comprehension Questions from the video */}
+              {/* Comprehension Questions */}
               <div className="space-y-6 mb-8">
-                <h3 className="text-xl font-bold text-yellow-700 mb-4 flex items-center gap-2">🎯 Video Comprehension Questions:</h3>
+                <h3 className="text-xl font-bold text-yellow-700 mb-4">🎯 Video Comprehension Questions:</h3>
                 {tuneInYourEarsVideo.questions.map((q) => (
                   <div key={q.id} className="bg-white p-6 rounded-xl border-2 border-yellow-200 shadow-md">
                     <h4 className="text-lg font-bold text-yellow-700 mb-2">📝 Question {q.id}: {q.question}</h4>
@@ -931,22 +1061,28 @@ export default function Lesson56Abilities() {
                         Check Answer
                       </button>
                       <button
-                        onClick={() => { setVideoAnswers(prev => ({ ...prev, [q.id]: "" })); setShowVideoResults(prev => ({ ...prev, [`video-${q.id}`]: false })); }}
+                        onClick={() => {
+                          setVideoAnswers(prev => ({ ...prev, [q.id]: "" }));
+                          setShowVideoResults(prev => ({ ...prev, [`video-${q.id}`]: false }));
+                        }}
                         className="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-2 rounded-lg transition font-medium"
                       >
                         Clear
                       </button>
                     </div>
                     {showVideoResults[`video-${q.id}`] && (
-                      <AnswerResult isCorrect={videoResults[`video-${q.id}`] || false} correctAnswer={q.correctAnswer} />
+                      <AnswerResult
+                        isCorrect={videoResults[`video-${q.id}`] || false}
+                        correctAnswer={q.correctAnswer}
+                      />
                     )}
                   </div>
                 ))}
               </div>
 
-              {/* Discussion Questions - Politeness & Greetings in Daily Life */}
+              {/* Discussion Questions */}
               <div className="mt-8 bg-yellow-100 border-2 border-yellow-300 rounded-xl p-6">
-                <h3 className="text-xl font-bold text-yellow-800 mb-4 flex items-center gap-2">
+                <h3 className="text-xl font-bold text-yellow-800 mb-4">
                   💬 Discussion Questions - Politeness in Daily Life
                 </h3>
                 <p className="text-yellow-700 mb-4 italic">Answer the following questions about greetings, politeness, and daily situations:</p>
@@ -972,7 +1108,7 @@ export default function Lesson56Abilities() {
                 </h3>
                 <ul className="list-disc pl-5 space-y-2 text-yellow-700">
                   <li>Listen first without looking at the questions to get the general idea</li>
-                  <li>Pay attention to <strong>polite expressions</strong> like "please", "thank you", "excuse me"</li>
+                  <li>Pay attention to <strong>polite expressions</strong> like &quot;please&quot;, &quot;thank you&quot;, &quot;excuse me&quot;</li>
                   <li>Notice how tone of voice affects politeness</li>
                   <li>Watch for <strong>body language</strong> and facial expressions that show politeness</li>
                   <li>Identify the difference between <strong>formal and informal greetings</strong></li>
@@ -985,25 +1121,113 @@ export default function Lesson56Abilities() {
         </div>
 
         {/* ======================================== */}
-        {/* SAVE & NAVIGATION BUTTONS */}
+        {/* SAVE & NAVIGATION */}
         {/* ======================================== */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 mt-8 pt-6 border-t-2 border-gray-200">
           <div className="flex gap-4">
-            <button onClick={saveAllAnswers} className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full text-lg shadow-md flex items-center gap-2">💾 Save All Answers</button>
-            <button onClick={clearAllAnswers} className="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-full text-sm shadow-md">Clear All</button>
+            <button
+              onClick={saveAllAnswers}
+              className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full text-lg shadow-md flex items-center gap-2"
+            >
+              💾 Save All Answers
+            </button>
+            <button
+              onClick={clearAllAnswers}
+              className="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-full text-sm shadow-md"
+            >
+              Clear All
+            </button>
           </div>
           <div className="flex gap-4">
-            <button onClick={() => router.push("/cursos/lesson55")} className="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-8 rounded-full shadow-md">← Previous Lesson</button>
-            <button onClick={() => router.push("/cursos/lesson57")} className="bg-pink-600 hover:bg-pink-700 text-white font-semibold py-3 px-8 rounded-full shadow-md">Next Lesson →</button>
+            <button
+              onClick={() => router.push("/cursos/lesson55")}
+              className="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-8 rounded-full shadow-md"
+            >
+              ← Previous Lesson
+            </button>
+            <button
+              onClick={() => router.push("/cursos/lesson57")}
+              className="bg-pink-600 hover:bg-pink-700 text-white font-semibold py-3 px-8 rounded-full shadow-md"
+            >
+              Next Lesson →
+            </button>
           </div>
         </div>
 
         {/* FOOTER */}
         <div className="mt-10 text-center text-gray-500 text-sm">
-          <p>Lesson 56 – Abilities & Comparisons | I can ___, but I can't ___ | Greetings & Politeness | Level B1</p>
+          <p>Lesson 56 – Fluency | I can ___, but I can&apos;t ___ | Level B1</p>
           <p className="mt-1">© 2025 - English Learning Platform</p>
         </div>
       </div>
+
+      {/* ======================================== */}
+      {/* WRITING MODAL (BALLOON) */}
+      {/* ======================================== */}
+      {activeFluencyCard !== null && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setActiveFluencyCard(null);
+              setModalSentence("");
+            }
+          }}
+        >
+          <div
+            className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 animate-[fadeIn_0.2s_ease-out]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <h3 className="text-xl font-bold text-gray-800">Write your sentence</h3>
+                <p className="text-sm text-gray-500">Picture {activeFluencyCard} of 15</p>
+              </div>
+              <button
+                onClick={() => {
+                  setActiveFluencyCard(null);
+                  setModalSentence("");
+                }}
+                className="p-2 hover:bg-gray-100 rounded-full transition"
+                aria-label="Close"
+              >
+                <X size={20} className="text-gray-600" />
+              </button>
+            </div>
+
+            <div className="bg-pink-50 border border-pink-200 rounded-lg p-3 mb-4 text-sm text-pink-800">
+              <strong>Pattern:</strong> I <span className="text-green-600 font-bold">can</span> ___ , but I{" "}
+              <span className="text-red-600 font-bold">can&apos;t</span> ___
+            </div>
+
+            <textarea
+              value={modalSentence}
+              onChange={(e) => setModalSentence(e.target.value)}
+              placeholder="Example: I can swim, but I can't play the guitar."
+              className="w-full h-32 p-3 border-2 border-pink-200 rounded-lg resize-none focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none text-gray-800"
+              autoFocus
+            />
+
+            <div className="flex gap-3 mt-4">
+              <button
+                onClick={() => {
+                  setActiveFluencyCard(null);
+                  setModalSentence("");
+                }}
+                className="flex-1 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-lg transition"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={saveFluencySentence}
+                className="flex-1 py-3 bg-pink-500 hover:bg-pink-600 text-white font-bold rounded-lg transition shadow-md"
+              >
+                Save sentence
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -231,7 +231,6 @@ function AnswerModal({
         </div>
 
         <div className="p-6">
-          {/* Question at the top */}
           <div className="mb-4 p-4 bg-orange-50 border-l-4 border-orange-500 rounded-r-lg">
             <p className="text-[10px] uppercase tracking-wider text-orange-600 font-bold mb-1">
               📌 {state.sectionTitle}
@@ -245,7 +244,6 @@ function AnswerModal({
             <p className="text-sm text-gray-500 mt-1 italic">🇧🇷 {state.questionPt}</p>
           </div>
 
-          {/* Answer textarea below */}
           <label className="block text-xs uppercase tracking-wider text-gray-500 font-bold mb-2">
             ✍️ Your answer in English
           </label>
@@ -532,6 +530,110 @@ export default function LessonConversationClass() {
   ];
 
   // ============================================================
+  // ⭐ NEW A2–B1 SECTIONS — LIFE SITUATIONS & EVERYDAY TOPICS
+  // ============================================================
+
+  // --- Life Situations: What Did You Do? / What Would You Do? ---
+  const lifeSituationsQuestions: Question[] = [
+    // Past experiences
+    { en: "What did you do the last time you were late for work?", pt: "O que você fez na última vez que chegou atrasado ao trabalho?" },
+    { en: "What did you do when you had a big problem last year?", pt: "O que você fez quando teve um grande problema no ano passado?" },
+    { en: "When was the last time you helped a friend? What did you do?", pt: "Quando foi a última vez que você ajudou um amigo? O que você fez?" },
+    { en: "What did you do when you lost your keys or your phone?", pt: "O que você fez quando perdeu suas chaves ou seu celular?" },
+    { en: "What did you do the last time you had a fight with a friend?", pt: "O que você fez na última vez que brigou com um amigo?" },
+    { en: "What did you do when you received good news recently?", pt: "O que você fez quando recebeu uma boa notícia recentemente?" },
+    { en: "What did you do the last time you were very tired?", pt: "O que você fez na última vez que estava muito cansado?" },
+    { en: "What did you do when someone was rude to you?", pt: "O que você fez quando alguém foi grosseiro com você?" },
+    { en: "Have you ever gotten lost? What did you do?", pt: "Você já se perdeu? O que você fez?" },
+    { en: "Have you ever missed a flight or a bus? What happened?", pt: "Você já perdeu um voo ou um ônibus? O que aconteceu?" },
+    // Hypothetical situations
+    { en: "What would you do if you saw a friend crying?", pt: "O que você faria se visse um amigo chorando?" },
+    { en: "What would you do if you found a wallet on the street?", pt: "O que você faria se encontrasse uma carteira na rua?" },
+    { en: "What would you do if you forgot your mother's birthday?", pt: "O que você faria se esquecesse o aniversário da sua mãe?" },
+    { en: "What would you do if your car broke down on the highway?", pt: "O que você faria se seu carro quebrasse na rodovia?" },
+    { en: "What would you do if you saw an accident?", pt: "O que você faria se visse um acidente?" },
+    { en: "What would you do if you won the lottery?", pt: "O que você faria se ganhasse na loteria?" },
+    { en: "What would you do if you had to work with someone you don't like?", pt: "O que você faria se tivesse que trabalhar com alguém de quem não gosta?" },
+    { en: "What would you do if you got lost in a new city?", pt: "O que você faria se se perdesse em uma cidade nova?" },
+  ];
+
+  // --- Friendship ---
+  const friendshipQuestions: Question[] = [
+    { en: "Do you have many friends or just a few close ones?", pt: "Você tem muitos amigos ou apenas alguns próximos?" },
+    { en: "Who is your best friend? How long have you known each other?", pt: "Quem é seu melhor amigo? Há quanto tempo vocês se conhecem?" },
+    { en: "How did you meet your best friend?", pt: "Como você conheceu seu melhor amigo?" },
+    { en: "What do you usually do together?", pt: "O que vocês costumam fazer juntos?" },
+    { en: "What makes a good friend?", pt: "O que faz um bom amigo?" },
+    { en: "Have you ever had a fight with a friend? What happened?", pt: "Você já brigou com um amigo? O que aconteceu?" },
+    { en: "Have you ever lost a friend? Why?", pt: "Você já perdeu um amigo? Por quê?" },
+    { en: "Do you prefer going out with friends or staying home?", pt: "Você prefere sair com amigos ou ficar em casa?" },
+    { en: "How often do you see your friends?", pt: "Com que frequência você vê seus amigos?" },
+    { en: "What do you and your friends usually talk about?", pt: "Sobre o que você e seus amigos costumam conversar?" },
+    { en: "Is it easy or difficult for you to make new friends? Why?", pt: "É fácil ou difícil para você fazer novos amigos? Por quê?" },
+    { en: "What's the nicest thing a friend has ever done for you?", pt: "Qual é a coisa mais legal que um amigo já fez por você?" },
+    { en: "Do you have friends from other countries? How did you meet?", pt: "Você tem amigos de outros países? Como se conheceram?" },
+    { en: "What's the best advice a friend has ever given you?", pt: "Qual é o melhor conselho que um amigo já te deu?" },
+    { en: "Do you think friendship changes when people get married?", pt: "Você acha que a amizade muda quando as pessoas se casam?" },
+  ];
+
+  // --- Dating & Marriage ---
+  const datingMarriageQuestions: Question[] = [
+    { en: "When was your first date? How was it?", pt: "Quando foi seu primeiro encontro? Como foi?" },
+    { en: "Where did you meet your partner?", pt: "Onde você conheceu seu parceiro(a)?" },
+    { en: "What do you think is important in a relationship?", pt: "O que você acha importante em um relacionamento?" },
+    { en: "Do you believe in love at first sight?", pt: "Você acredita em amor à primeira vista?" },
+    { en: "What did you do on your last anniversary?", pt: "O que você fez no seu último aniversário de namoro/casamento?" },
+    { en: "What's the best gift you've ever received from a partner?", pt: "Qual é o melhor presente que você já recebeu de um parceiro(a)?" },
+    { en: "Do you think couples need to have the same hobbies? Why?", pt: "Você acha que os casais precisam ter os mesmos hobbies? Por quê?" },
+    { en: "How do you and your partner divide household chores?", pt: "Como você e seu parceiro(a) dividem as tarefas de casa?" },
+    { en: "What do you like to do together as a couple?", pt: "O que vocês gostam de fazer juntos como casal?" },
+    { en: "Have you ever had a long-distance relationship? How was it?", pt: "Você já teve um relacionamento à distância? Como foi?" },
+    { en: "What's the secret to a long and happy marriage?", pt: "Qual é o segredo para um casamento longo e feliz?" },
+    { en: "Have you ever been on a blind date?", pt: "Você já foi a um encontro às cegas?" },
+    { en: "How do you celebrate Valentine's Day in Brazil?", pt: "Como vocês celebram o Dia dos Namorados no Brasil?" },
+    { en: "What's the most romantic thing someone has done for you?", pt: "Qual é a coisa mais romântica que alguém já fez por você?" },
+    { en: "Do you think it's important to have time alone in a relationship?", pt: "Você acha importante ter tempo sozinho em um relacionamento?" },
+  ];
+
+  // --- Children & Parenting Situations ---
+  const parentingSituationsQuestions: Question[] = [
+    { en: "What did you do when your child said \"no\" for the first time?", pt: "O que você fez quando seu filho disse \"não\" pela primeira vez?" },
+    { en: "How do you handle a child who doesn't want to eat?", pt: "Como você lida com uma criança que não quer comer?" },
+    { en: "What do you do when your children fight with each other?", pt: "O que você faz quando seus filhos brigam entre si?" },
+    { en: "What was the funniest thing your child did recently?", pt: "Qual foi a coisa mais engraçada que seu filho fez recentemente?" },
+    { en: "How do you organize your daily routine with children?", pt: "Como você organiza sua rotina diária com as crianças?" },
+    { en: "What did you learn about yourself after becoming a parent?", pt: "O que você aprendeu sobre si mesmo depois de se tornar pai/mãe?" },
+    { en: "What do you do when your child is afraid of something?", pt: "O que você faz quando seu filho tem medo de algo?" },
+    { en: "What's the best part of your day with your children?", pt: "Qual é a melhor parte do seu dia com seus filhos?" },
+    { en: "How do you celebrate your children's birthdays?", pt: "Como vocês celebram os aniversários dos seus filhos?" },
+    { en: "What did you do the last time your child was sick?", pt: "O que você fez na última vez que seu filho ficou doente?" },
+    { en: "How do you deal with a teenager who wants to go out alone?", pt: "Como você lida com um adolescente que quer sair sozinho?" },
+    { en: "What's the best advice you've received about parenting?", pt: "Qual é o melhor conselho que você recebeu sobre criar filhos?" },
+    { en: "Do you think children today have too much screen time?", pt: "Você acha que as crianças hoje têm tempo demais de tela?" },
+    { en: "What did you do when your child got a bad grade at school?", pt: "O que você fez quando seu filho tirou uma nota baixa na escola?" },
+    { en: "What's your favorite activity to do with your children?", pt: "Qual é sua atividade favorita para fazer com seus filhos?" },
+  ];
+
+  // --- Traffic & City Life ---
+  const trafficCityQuestions: Question[] = [
+    { en: "What do you do when you're stuck in traffic?", pt: "O que você faz quando está preso no trânsito?" },
+    { en: "Have you ever gotten a flat tire? What did you do?", pt: "Você já furou um pneu? O que você fez?" },
+    { en: "Have you ever witnessed a car accident? What happened?", pt: "Você já presenciou um acidente de carro? O que aconteceu?" },
+    { en: "What did you do the last time you got lost while driving?", pt: "O que você fez na última vez que se perdeu dirigindo?" },
+    { en: "How do you deal with stress when you're driving?", pt: "Como você lida com o estresse quando está dirigindo?" },
+    { en: "Have you ever taken a taxi or rideshare? Tell me about it.", pt: "Você já pegou um táxi ou aplicativo? Fale sobre isso." },
+    { en: "What do you do when someone cuts you off in traffic?", pt: "O que você faz quando alguém te fecha no trânsito?" },
+    { en: "What's the worst traffic you've ever experienced?", pt: "Qual foi o pior trânsito que você já enfrentou?" },
+    { en: "How do you pass the time on long commutes?", pt: "Como você passa o tempo em deslocamentos longos?" },
+    { en: "Have you ever had your car stolen or broken into?", pt: "Você já teve seu carro roubado ou arrombado?" },
+    { en: "What do you usually listen to while driving?", pt: "O que você costuma ouvir enquanto dirige?" },
+    { en: "What would you do if you saw an accident on the road?", pt: "O que você faria se visse um acidente na estrada?" },
+    { en: "Do you prefer driving in the city or on the highway? Why?", pt: "Você prefere dirigir na cidade ou na rodovia? Por quê?" },
+    { en: "Have you ever missed your exit or stop? What did you do?", pt: "Você já perdeu sua saída ou parada? O que você fez?" },
+    { en: "What's the most annoying thing about traffic in your city?", pt: "Qual é a coisa mais irritante no trânsito da sua cidade?" },
+  ];
+
+  // ============================================================
   // B1–B2 – INTERMEDIATE SECTIONS
   // ============================================================
   const childhoodQuestions: Question[] = [
@@ -750,6 +852,12 @@ export default function LessonConversationClass() {
         { key: "food", title: "Food & Meals", emoji: "🍽️", icon: Utensils, color: "from-red-500 to-red-700", questions: foodQuestions },
         { key: "favorites", title: "Favorite Things", emoji: "⭐", icon: Star, color: "from-yellow-500 to-yellow-700", questions: favoritesQuestions },
         { key: "cars", title: "Cars & Driving Habits", emoji: "🚗", icon: Car, color: "from-zinc-600 to-zinc-800", questions: carQuestions },
+        // ⭐ NEW SECTIONS BELOW
+        { key: "situations", title: "Life Situations — What Did You Do?", emoji: "🎬", icon: Compass, color: "from-cyan-500 to-blue-700", questions: lifeSituationsQuestions },
+        { key: "friendship", title: "Friendship", emoji: "🤝", icon: Users, color: "from-blue-500 to-indigo-600", questions: friendshipQuestions },
+        { key: "dating", title: "Dating & Marriage", emoji: "💑", icon: Cake, color: "from-pink-500 to-rose-700", questions: datingMarriageQuestions },
+        { key: "parenting", title: "Children & Parenting Situations", emoji: "👶", icon: Baby, color: "from-amber-500 to-orange-600", questions: parentingSituationsQuestions },
+        { key: "traffic", title: "Traffic & City Life", emoji: "🚦", icon: Car, color: "from-slate-600 to-gray-800", questions: trafficCityQuestions },
       ],
     },
     {
@@ -828,11 +936,11 @@ export default function LessonConversationClass() {
             💬 Let&apos;s Talk About Life!
           </h1>
           <SpeakSentence
-            text="A three-level conversation class with over two hundred open-ended questions about life, family, travel, philosophy, identity and much more."
+            text="A three-level conversation class with over two hundred and fifty open-ended questions about life, family, travel, philosophy, identity, relationships and much more."
             className="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto mb-6"
           >
-            🗣️ A three-level conversation class with over 200 open-ended questions
-            about life, family, travel, philosophy, identity, and much more.
+            🗣️ A three-level conversation class with over 250 open-ended questions
+            about life, family, travel, philosophy, identity, relationships, and much more.
           </SpeakSentence>
           <div className="inline-block bg-orange-100 text-orange-800 font-bold px-5 py-2 rounded-full text-sm mb-8">
             ✨ {totalQuestions} questions • {allSections.length} topics • 3 levels

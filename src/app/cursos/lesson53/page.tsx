@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Volume2, Eye, EyeOff } from "lucide-react";
 
-type SectionKey = 'verbs' | 'vocabulary' | 'usefulPhrases' | 'grammar' | 'realLife' | 'checkout';
+type SectionKey = 'verbs' | 'vocabulary' | 'usefulPhrases' | 'grammar' | 'wrapUp' | 'realLife';
 
 interface NoteModalState {
   isOpen: boolean;
@@ -22,12 +22,11 @@ interface SpeakTextProps {
   className?: string;
 }
 
-// Função sanitize ajustada para compatibilidade com ES5 (sem usar \p{})
 const sanitizeForSpeech = (text: string): string => {
   if (!text) return "";
   return text
-    .replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F900}-\u{1F9FF}\u{1F1E6}-\u{1F1FF}]/gu, "")
-    .replace(/[\uFE0F\u200D\u20E3]/g, "")
+    .replace(/[\p{Extended_Pictographic}]/gu, "")
+    .replace(/[\u{FE0F}\u{200D}\u{20E3}]/gu, "")
     .replace(/[·—]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
@@ -259,17 +258,17 @@ function PencilIcon({ onClick }: { onClick: () => void }) {
 }
 
 // ============================================
-// MAIN COMPONENT – LESSON 51
+// MAIN COMPONENT – LESSON 53
 // ============================================
-export default function Lesson51GoingShopping() {
+export default function Lesson53GoingShopping() {
   const router = useRouter();
   const [openDrills, setOpenDrills] = useState({
     verbs: false,
     vocabulary: false,
     usefulPhrases: false,
     grammar: false,
+    wrapUp: false,
     realLife: false,
-    checkout: false,
   });
 
   const [noteModal, setNoteModal] = useState<NoteModalState>({
@@ -322,199 +321,204 @@ export default function Lesson51GoingShopping() {
   const opinionImage = "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80";
   const grammarImage = "https://images.unsplash.com/photo-1456324504439-367cee3b3c32?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80";
 
-  // ========== LESSON 51 DATA ==========
+  // ========== LESSON 53 DATA ==========
   const verbs = [
     {
-      label: "to sell, sold",
+      label: "to put, put",
       forms: [
-        { en: "to sell", pt: "vender", tense: "Present / Infinitive" },
-        { en: "sold",    pt: "vendeu", tense: "Past" },
+        { en: "to put", pt: "pôr, colocar", tense: "Present / Infinitive" },
+        { en: "put",    pt: "coloquei, pus", tense: "Past" },
       ],
     },
     {
-      label: "to pay, paid",
+      label: "to do, did",
       forms: [
-        { en: "to pay", pt: "pagar", tense: "Present / Infinitive" },
-        { en: "paid",   pt: "pagou", tense: "Past" },
+        { en: "to do", pt: "fazer", tense: "Present / Infinitive" },
+        { en: "did",   pt: "fiz, fez", tense: "Past" },
       ],
     },
   ];
 
   const newWords = [
-    { english: "customer", portuguese: "cliente" },
-    { english: "attendant", portuguese: "atendente" },
-    { english: "wallet", portuguese: "carteira" },
-    { english: "purse", portuguese: "bolsa" },
-    { english: "bag", portuguese: "bolsa/saco" },
-    { english: "cash", portuguese: "dinheiro" },
-    { english: "credit card", portuguese: "cartão de crédito" },
-    { english: "receipt", portuguese: "recibo" },
-    { english: "change", portuguese: "troco" },
-    { english: "ATM", portuguese: "caixa eletrônico" },
-    { english: "discount", portuguese: "desconto" },
-    { english: "product", portuguese: "produto" },
-    { english: "item", portuguese: "item" },
-    { english: "fitting room", portuguese: "provador" },
-    { english: "department store", portuguese: "loja de departamento" },
-    { english: "outlet mall", portuguese: "outlet" },
-    { english: "garage sale", portuguese: "venda de garagem" },
+    { english: "closet", portuguese: "armário" },
+    { english: "wardrobe", portuguese: "guarda-roupa" },
+    { english: "dresser", portuguese: "cômoda" },
+    { english: "drawer", portuguese: "gaveta" },
+    { english: "shelf", portuguese: "prateleira" },
+    { english: "coffee table", portuguese: "mesa de centro" },
+    { english: "favor", portuguese: "favor" },
+    { english: "formal", portuguese: "formal" },
+    { english: "casual", portuguese: "casual" },
+    { english: "loose", portuguese: "frouxo(a), folgado(a)" },
+    { english: "tight", portuguese: "apertado(a)" },
+    { english: "on", portuguese: "em cima" },
+    { english: "under", portuguese: "sob, debaixo, embaixo" },
+    { english: "between", portuguese: "entre" },
+    { english: "again", portuguese: "novamente" },
   ];
 
-  // ===== GRAMMAR EXAMPLES – só Present Continuous + Present Perfect =====
+  const assessmentQuestions = [
+    { en: "How often do you go to a department store?", pt: "Com que frequência você vai a uma loja de departamento?" },
+    { en: "Did you buy products on sale last week?", pt: "Você comprou produtos em promoção na semana passada?" },
+    { en: "How do you say ‘comprar para’ and ‘vender para’ in English?", pt: "Como se diz ‘comprar para’ e ‘vender para’ em inglês?" },
+    { en: "How much did you pay for a pair of jeans in your city?", pt: "Quanto você pagou por uma calça jeans na sua cidade?" },
+  ];
+
+  // ===== GRAMMAR EXAMPLES – Present Continuous & Past Continuous =====
   const grammarExamples = [
-    // Present Continuous – affirmative
-    { english: "I'm looking for a new wallet.", portuguese: "Eu estou procurando uma carteira nova." },
-    { english: "She's trying on a blue dress.", portuguese: "Ela está provando um vestido azul." },
-    { english: "They're paying with cash today.", portuguese: "Eles estão pagando em dinheiro hoje." },
-    // Present Continuous – negative
-    { english: "I'm not buying anything today.", portuguese: "Eu não estou comprando nada hoje." },
-    { english: "He isn't wearing his new shoes.", portuguese: "Ele não está usando os sapatos novos dele." },
-    { english: "We aren't having lunch at the mall.", portuguese: "Nós não estamos almoçando no shopping." },
-    // Present Continuous – question
-    { english: "Are you looking for the fitting room?", portuguese: "Você está procurando o provador?" },
-    { english: "Is she paying by credit card?", portuguese: "Ela está pagando com cartão de crédito?" },
-    // Present Perfect – affirmative
-    { english: "I've already bought a new purse.", portuguese: "Eu já comprei uma bolsa nova." },
-    { english: "She's found a great discount at that store.", portuguese: "Ela encontrou um ótimo desconto naquela loja." },
-    { english: "We've tried this outlet mall before.", portuguese: "Nós já experimentamos este outlet antes." },
-    // Present Perfect – negative
-    { english: "I haven't paid the attendant yet.", portuguese: "Eu ainda não paguei o atendente." },
-    { english: "He hasn't gotten his receipt.", portuguese: "Ele não pegou o recibo ainda." },
-    { english: "They haven't bought anything on sale.", portuguese: "Eles não compraram nada em promoção." },
-    // Present Perfect – question
-    { english: "Have you ever tried this department store?", portuguese: "Você já experimentou esta loja de departamento?" },
-    { english: "Has she paid for the items yet?", portuguese: "Ela já pagou pelos itens?" },
+    { english: "Are you trying on the dress again?", portuguese: "Você está provando o vestido novamente?" },
+    { english: "Was she working today?", portuguese: "Ela estava trabalhando hoje?" },
+    { english: "Is he going to that new outlet mall now?", portuguese: "Ele está indo àquele novo outlet agora?" },
+    { english: "Were the children doing their homework?", portuguese: "As crianças estavam fazendo a lição de casa delas?" },
+    { english: "What are you doing?", portuguese: "O que você está fazendo?" },
+    { english: "What was he looking for?", portuguese: "O que ele estava procurando?" },
+    { english: "Why is he wearing formal clothes?", portuguese: "Por que ele está usando roupas formais?" },
   ];
 
   // ========== VERBS SUBSTITUTION ==========
   const verbsSubstitution: SubstitutionExercise[] = [
     {
       key: "verb-1-present",
-      original: "I sell / We sell / They sell",
+      original: "pôr, colocar / Eu coloco. / Você põe. / Eles colocam.",
       options: [
-        { label: "I sell", replacement: "I sell.", pt: "Eu vendo." },
-        { label: "We sell", replacement: "We sell.", pt: "Nós vendemos." },
-        { label: "They sell", replacement: "They sell.", pt: "Eles vendem." },
+        { label: "Eu coloco", replacement: "I put.", pt: "Eu coloco." },
+        { label: "Você põe", replacement: "You put.", pt: "Você põe." },
+        { label: "Eles colocam", replacement: "They put.", pt: "Eles colocam." },
       ],
       currentIndex: 0,
     },
     {
       key: "verb-2-present",
-      original: "I don't sell. / He doesn't sell. / She doesn't sell.",
+      original: "Ela não coloca. / Ele / Você",
       options: [
-        { label: "I don't sell", replacement: "I don't sell.", pt: "Eu não vendo." },
-        { label: "He doesn't sell", replacement: "He doesn't sell.", pt: "Ele não vende." },
-        { label: "She doesn't sell", replacement: "She doesn't sell.", pt: "Ela não vende." },
+        { label: "Ela", replacement: "She doesn't put.", pt: "Ela não coloca." },
+        { label: "Ele", replacement: "He doesn't put.", pt: "Ele não coloca." },
+        { label: "Você", replacement: "You don't put.", pt: "Você não coloca." },
       ],
       currentIndex: 0,
     },
     {
       key: "verb-3-present",
-      original: "Do you sell? / Do they sell? / Does he sell?",
+      original: "Você coloca? / Ele / Ela",
       options: [
-        { label: "Do you sell?", replacement: "Do you sell?", pt: "Você vende?" },
-        { label: "Do they sell?", replacement: "Do they sell?", pt: "Eles vendem?" },
-        { label: "Does he sell?", replacement: "Does he sell?", pt: "Ele vende?" },
+        { label: "Você", replacement: "Do you put?", pt: "Você coloca?" },
+        { label: "Ele", replacement: "Does he put?", pt: "Ele coloca?" },
+        { label: "Ela", replacement: "Does she put?", pt: "Ela coloca?" },
       ],
       currentIndex: 0,
     },
     {
       key: "verb-4-past",
-      original: "I sold / We sold / They sold",
+      original: "Onde você pôs seus garfos? / colheres / facas",
       options: [
-        { label: "I sold", replacement: "I sold.", pt: "Eu vendi." },
-        { label: "We sold", replacement: "We sold.", pt: "Nós vendemos." },
-        { label: "They sold", replacement: "They sold.", pt: "Eles venderam." },
+        { label: "garfos", replacement: "Where did you put your forks?", pt: "Onde você pôs seus garfos?" },
+        { label: "colheres", replacement: "Where did you put your spoons?", pt: "Onde você pôs suas colheres?" },
+        { label: "facas", replacement: "Where did you put your knives?", pt: "Onde você pôs suas facas?" },
       ],
       currentIndex: 0,
     },
     {
       key: "verb-5-present",
-      original: "He sells cars. / clothes / food",
+      original: "fazer / Eu faço. / Nós fazemos. / Eles fazem.",
       options: [
-        { label: "cars", replacement: "He sells cars.", pt: "Ele vende carros." },
-        { label: "clothes", replacement: "He sells clothes.", pt: "Ele vende roupas." },
-        { label: "food", replacement: "He sells food.", pt: "Ele vende comida." },
+        { label: "Eu faço", replacement: "I do.", pt: "Eu faço." },
+        { label: "Nós fazemos", replacement: "We do.", pt: "Nós fazemos." },
+        { label: "Eles fazem", replacement: "They do.", pt: "Eles fazem." },
       ],
       currentIndex: 0,
     },
     {
-      key: "verb-6-past",
-      original: "He sold cars. / clothes / food",
+      key: "verb-6-present",
+      original: "I don’t do. / Eu não faço. / Nós / Eles",
       options: [
-        { label: "cars", replacement: "He sold cars.", pt: "Ele vendeu carros." },
-        { label: "clothes", replacement: "He sold clothes.", pt: "Ele vendeu roupas." },
-        { label: "food", replacement: "He sold food.", pt: "Ele vendeu comida." },
+        { label: "Eu não faço", replacement: "I don't do.", pt: "Eu não faço." },
+        { label: "Nós", replacement: "We don't do.", pt: "Nós não fazemos." },
+        { label: "Eles", replacement: "They don't do.", pt: "Eles não fazem." },
       ],
       currentIndex: 0,
     },
     {
-      key: "verb-7-present",
-      original: "I pay. / He pays. / She pays.",
+      key: "verb-7-past",
+      original: "Did you do? / Você fez? / Eles / Nós",
       options: [
-        { label: "I pay", replacement: "I pay.", pt: "Eu pago." },
-        { label: "He pays", replacement: "He pays.", pt: "Ele paga." },
-        { label: "She pays", replacement: "She pays.", pt: "Ela paga." },
+        { label: "Você", replacement: "Did you do?", pt: "Você fez?" },
+        { label: "Eles", replacement: "Did they do?", pt: "Eles fizeram?" },
+        { label: "Nós", replacement: "Did we do?", pt: "Nós fizemos?" },
       ],
       currentIndex: 0,
     },
     {
-      key: "verb-8-past",
-      original: "I paid. / He paid. / She paid.",
+      key: "verb-8-present",
+      original: "She does. / Ela faz. / Ele",
       options: [
-        { label: "I paid", replacement: "I paid.", pt: "Eu paguei." },
-        { label: "He paid", replacement: "He paid.", pt: "Ele pagou." },
-        { label: "She paid", replacement: "She paid.", pt: "Ela pagou." },
+        { label: "Ela", replacement: "She does.", pt: "Ela faz." },
+        { label: "Ele", replacement: "He does.", pt: "Ele faz." },
       ],
       currentIndex: 0,
     },
     {
-      key: "verb-9-present",
-      original: "I don't pay. / We don't pay. / They don't pay.",
+      key: "verb-9-past",
+      original: "I didn’t do. / Eu não fiz. / Nós / Eles",
       options: [
-        { label: "I don't pay", replacement: "I don't pay.", pt: "Eu não pago." },
-        { label: "We don't pay", replacement: "We don't pay.", pt: "Nós não pagamos." },
-        { label: "They don't pay", replacement: "They don't pay.", pt: "Eles não pagam." },
+        { label: "Eu", replacement: "I didn't do.", pt: "Eu não fiz." },
+        { label: "Nós", replacement: "We didn't do.", pt: "Nós não fizemos." },
+        { label: "Eles", replacement: "They didn't do.", pt: "Eles não fizeram." },
       ],
       currentIndex: 0,
     },
     {
-      key: "verb-10-past",
-      original: "I didn't pay. / We didn't pay. / They didn't pay.",
+      key: "verb-10-present",
+      original: "Do you do? / Você faz? / Eles / Nós",
       options: [
-        { label: "I didn't pay", replacement: "I didn't pay.", pt: "Eu não paguei." },
-        { label: "We didn't pay", replacement: "We didn't pay.", pt: "Nós não pagamos." },
-        { label: "They didn't pay", replacement: "They didn't pay.", pt: "Eles não pagaram." },
+        { label: "Você", replacement: "Do you do?", pt: "Você faz?" },
+        { label: "Eles", replacement: "Do they do?", pt: "Eles fazem?" },
+        { label: "Nós", replacement: "Do we do?", pt: "Nós fazemos?" },
       ],
       currentIndex: 0,
     },
     {
-      key: "verb-11-present",
-      original: "How much do you pay for this? / for this medicine / for this course",
+      key: "verb-11-past",
+      original: "She didn’t do. / Ela não fez. / Ele",
       options: [
-        { label: "this", replacement: "How much do you pay for this?", pt: "Quanto você paga por isso?" },
-        { label: "this medicine", replacement: "How much do you pay for this medicine?", pt: "Quanto você paga por este remédio?" },
-        { label: "this course", replacement: "How much do you pay for this course?", pt: "Quanto você paga por este curso?" },
+        { label: "Ela", replacement: "She didn't do.", pt: "Ela não fez." },
+        { label: "Ele", replacement: "He didn't do.", pt: "Ele não fez." },
       ],
       currentIndex: 0,
     },
     {
-      key: "verb-12-past",
-      original: "How much did you pay for this? / for this medicine / for this course",
+      key: "verb-12-present",
+      original: "Does she do? / Ela faz? / Ele",
       options: [
-        { label: "this", replacement: "How much did you pay for this?", pt: "Quanto você pagou por isso?" },
-        { label: "this medicine", replacement: "How much did you pay for this medicine?", pt: "Quanto você pagou por este remédio?" },
-        { label: "this course", replacement: "How much did you pay for this course?", pt: "Quanto você pagou por este curso?" },
+        { label: "Ela", replacement: "Does she do?", pt: "Ela faz?" },
+        { label: "Ele", replacement: "Does he do?", pt: "Ele faz?" },
       ],
       currentIndex: 0,
     },
     {
-      key: "verb-13-past",
-      original: "I needed to pay my brother. / friend / coworker",
+      key: "verb-13-present",
+      original: "She doesn’t do. / Ela não faz. / Ele",
       options: [
-        { label: "brother", replacement: "I needed to pay my brother.", pt: "Eu precisei pagar meu irmão." },
-        { label: "friend", replacement: "I needed to pay my friend.", pt: "Eu precisei pagar meu amigo." },
-        { label: "coworker", replacement: "I needed to pay my coworker.", pt: "Eu precisei pagar meu colega de trabalho." },
+        { label: "Ela", replacement: "She doesn't do.", pt: "Ela não faz." },
+        { label: "Ele", replacement: "He doesn't do.", pt: "Ele não faz." },
+      ],
+      currentIndex: 0,
+    },
+    {
+      key: "verb-14-past",
+      original: "She did. / Ela fez. / Ele",
+      options: [
+        { label: "Ela", replacement: "She did.", pt: "Ela fez." },
+        { label: "Ele", replacement: "He did.", pt: "Ele fez." },
+      ],
+      currentIndex: 0,
+    },
+    {
+      key: "verb-15-present",
+      original: "O que você quer fazer? / colocar / vender",
+      options: [
+        { label: "fazer", replacement: "What do you want to do?", pt: "O que você quer fazer?" },
+        { label: "colocar", replacement: "What do you want to put?", pt: "O que você quer colocar?" },
+        { label: "vender", replacement: "What do you want to sell?", pt: "O que você quer vender?" },
       ],
       currentIndex: 0,
     },
@@ -523,531 +527,379 @@ export default function Lesson51GoingShopping() {
   // ========== VOCABULARY SUBSTITUTION ==========
   const vocabSubstitution: SubstitutionExercise[] = [
     {
-      key: "vocab-1-present",
-      original: "The customer wants to buy a new wallet. / backpack / t-shirt",
+      key: "vocab-1-past",
+      original: "I put my clothes in the closet. / Eu coloquei minhas roupas no armário. / no guarda-roupa / na cômoda",
       options: [
-        { label: "wallet", replacement: "The customer wants to buy a new wallet.", pt: "O cliente quer comprar uma carteira nova." },
-        { label: "backpack", replacement: "The customer wants to buy a new backpack.", pt: "O cliente quer comprar uma mochila nova." },
-        { label: "t-shirt", replacement: "The customer wants to buy a new t-shirt.", pt: "O cliente quer comprar uma camiseta nova." },
+        { label: "closet", replacement: "I put my clothes in the closet.", pt: "Eu coloquei minhas roupas no armário." },
+        { label: "wardrobe", replacement: "I put my clothes in the wardrobe.", pt: "Eu coloquei minhas roupas no guarda-roupa." },
+        { label: "dresser", replacement: "I put my clothes in the dresser.", pt: "Eu coloquei minhas roupas na cômoda." },
       ],
       currentIndex: 0,
     },
     {
       key: "vocab-2-present",
-      original: "The attendant doesn't have any change. / salesperson / manager",
+      original: "Minhas meias estão na gaveta. / na cômoda / no armário",
       options: [
-        { label: "attendant", replacement: "The attendant doesn't have any change.", pt: "O atendente não tem nenhum troco." },
-        { label: "salesperson", replacement: "The salesperson doesn't have any change.", pt: "O vendedor não tem nenhum troco." },
-        { label: "manager", replacement: "The manager doesn't have any change.", pt: "O gerente não tem nenhum troco." },
+        { label: "gaveta", replacement: "My socks are in the drawer.", pt: "Minhas meias estão na gaveta." },
+        { label: "cômoda", replacement: "My socks are in the dresser.", pt: "Minhas meias estão na cômoda." },
+        { label: "armário", replacement: "My socks are in the closet.", pt: "Minhas meias estão no armário." },
       ],
       currentIndex: 0,
     },
     {
-      key: "vocab-3-present",
-      original: "I have some cash in my bag. / wallet / purse",
+      key: "vocab-3-past",
+      original: "Ela preferia usar roupas casuais. / formais / folgadas",
       options: [
-        { label: "bag", replacement: "I have some cash in my bag.", pt: "Eu tenho algum dinheiro na minha bolsa." },
-        { label: "wallet", replacement: "I have some cash in my wallet.", pt: "Eu tenho algum dinheiro na minha carteira." },
-        { label: "purse", replacement: "I have some cash in my purse.", pt: "Eu tenho algum dinheiro na minha bolsa." },
+        { label: "casuais", replacement: "She preferred to wear casual clothes.", pt: "Ela preferia usar roupas casuais." },
+        { label: "formais", replacement: "She preferred to wear formal clothes.", pt: "Ela preferia usar roupas formais." },
+        { label: "folgadas", replacement: "She preferred to wear loose clothes.", pt: "Ela preferia usar roupas folgadas." },
       ],
       currentIndex: 0,
     },
     {
-      key: "vocab-4-past",
-      original: "The customer wanted to buy a new wallet. / backpack / t-shirt",
+      key: "vocab-4-present",
+      original: "Eu não gosto de usar roupas apertadas. / formais / folgadas",
       options: [
-        { label: "wallet", replacement: "The customer wanted to buy a new wallet.", pt: "O cliente queria comprar uma carteira nova." },
-        { label: "backpack", replacement: "The customer wanted to buy a new backpack.", pt: "O cliente queria comprar uma mochila nova." },
-        { label: "t-shirt", replacement: "The customer wanted to buy a new t-shirt.", pt: "O cliente queria comprar uma camiseta nova." },
+        { label: "apertadas", replacement: "I don't like to wear tight clothes.", pt: "Eu não gosto de usar roupas apertadas." },
+        { label: "formais", replacement: "I don't like to wear formal clothes.", pt: "Eu não gosto de usar roupas formais." },
+        { label: "folgadas", replacement: "I don't like to wear loose clothes.", pt: "Eu não gosto de usar roupas folgadas." },
       ],
       currentIndex: 0,
     },
     {
       key: "vocab-5-present",
-      original: "How many items do you want to buy? / products / shirts",
+      original: "Do me a favor, open the closet. / Faça-me um favor, abra o armário. / a gaveta / o guarda-roupa",
       options: [
-        { label: "items", replacement: "How many items do you want to buy?", pt: "Quantos itens você quer comprar?" },
-        { label: "products", replacement: "How many products do you want to buy?", pt: "Quantos produtos você quer comprar?" },
-        { label: "shirts", replacement: "How many shirts do you want to buy?", pt: "Quantas camisas você quer comprar?" },
+        { label: "closet", replacement: "Do me a favor, open the closet.", pt: "Faça-me um favor, abra o armário." },
+        { label: "drawer", replacement: "Do me a favor, open the drawer.", pt: "Faça-me um favor, abra a gaveta." },
+        { label: "wardrobe", replacement: "Do me a favor, open the wardrobe.", pt: "Faça-me um favor, abra o guarda-roupa." },
       ],
       currentIndex: 0,
     },
     {
       key: "vocab-6-past",
-      original: "How many items did you want to buy? / products / shirts",
+      original: "Ela me fez um favor e colocou este casaco no armário. / esta jaqueta / este terno",
       options: [
-        { label: "items", replacement: "How many items did you want to buy?", pt: "Quantos itens você queria comprar?" },
-        { label: "products", replacement: "How many products did you want to buy?", pt: "Quantos produtos você queria comprar?" },
-        { label: "shirts", replacement: "How many shirts did you want to buy?", pt: "Quantas camisas você queria comprar?" },
+        { label: "casaco", replacement: "She did me a favor and put this coat in the closet.", pt: "Ela me fez um favor e colocou este casaco no armário." },
+        { label: "jaqueta", replacement: "She did me a favor and put this jacket in the closet.", pt: "Ela me fez um favor e colocou esta jaqueta no armário." },
+        { label: "terno", replacement: "She did me a favor and put this suit in the closet.", pt: "Ela me fez um favor e colocou este terno no armário." },
       ],
       currentIndex: 0,
     },
     {
       key: "vocab-7-present",
-      original: "The receipt is in your bag. / purse / here",
+      original: "The change is on the table. / O troco está em cima da mesa. / da mesa de centro / da prateleira",
       options: [
-        { label: "bag", replacement: "The receipt is in your bag.", pt: "O recibo está na sua sacola." },
-        { label: "purse", replacement: "The receipt is in your purse.", pt: "O recibo está na sua bolsa." },
-        { label: "here", replacement: "The receipt is here.", pt: "O recibo está aqui." },
+        { label: "table", replacement: "The change is on the table.", pt: "O troco está em cima da mesa." },
+        { label: "coffee table", replacement: "The change is on the coffee table.", pt: "O troco está em cima da mesa de centro." },
+        { label: "shelf", replacement: "The change is on the shelf.", pt: "O troco está em cima da prateleira." },
       ],
       currentIndex: 0,
     },
     {
       key: "vocab-8-past",
-      original: "The receipt was in your bag. / purse / here",
+      original: "Meus livros estavam em cima do sofá. / da prateleira / da mesa de centro",
       options: [
-        { label: "bag", replacement: "The receipt was in your bag.", pt: "O recibo estava na sua sacola." },
-        { label: "purse", replacement: "The receipt was in your purse.", pt: "O recibo estava na sua bolsa." },
-        { label: "here", replacement: "The receipt was here.", pt: "O recibo estava aqui." },
+        { label: "sofá", replacement: "My books were on the sofa.", pt: "Meus livros estavam em cima do sofá." },
+        { label: "prateleira", replacement: "My books were on the shelf.", pt: "Meus livros estavam em cima da prateleira." },
+        { label: "mesa de centro", replacement: "My books were on the coffee table.", pt: "Meus livros estavam em cima da mesa de centro." },
       ],
       currentIndex: 0,
     },
     {
       key: "vocab-9-present",
-      original: "I want to pay cash. / He wants / She wants",
+      original: "Sua carteira está debaixo da cama. / da mesa / da mesa de centro",
       options: [
-        { label: "I want", replacement: "I want to pay cash.", pt: "Eu quero pagar em dinheiro." },
-        { label: "He wants", replacement: "He wants to pay cash.", pt: "Ele quer pagar em dinheiro." },
-        { label: "She wants", replacement: "She wants to pay cash.", pt: "Ela quer pagar em dinheiro." },
+        { label: "cama", replacement: "Your wallet is under the bed.", pt: "Sua carteira está debaixo da cama." },
+        { label: "mesa", replacement: "Your wallet is under the table.", pt: "Sua carteira está debaixo da mesa." },
+        { label: "mesa de centro", replacement: "Your wallet is under the coffee table.", pt: "Sua carteira está debaixo da mesa de centro." },
       ],
       currentIndex: 0,
     },
     {
       key: "vocab-10-past",
-      original: "I wanted to pay cash. / He wanted / She wanted",
+      original: "I lived between the school and the bank. / Eu morava entre a escola e o banco. / Nós / Eles",
       options: [
-        { label: "I wanted", replacement: "I wanted to pay cash.", pt: "Eu queria pagar em dinheiro." },
-        { label: "He wanted", replacement: "He wanted to pay cash.", pt: "Ele queria pagar em dinheiro." },
-        { label: "She wanted", replacement: "She wanted to pay cash.", pt: "Ela queria pagar em dinheiro." },
+        { label: "Eu", replacement: "I lived between the school and the bank.", pt: "Eu morava entre a escola e o banco." },
+        { label: "Nós", replacement: "We lived between the school and the bank.", pt: "Nós morávamos entre a escola e o banco." },
+        { label: "Eles", replacement: "They lived between the school and the bank.", pt: "Eles moravam entre a escola e o banco." },
       ],
       currentIndex: 0,
     },
     {
       key: "vocab-11-present",
-      original: "I need to go to the ATM. / department store / mall",
+      original: "Eu quero ir ao outlet de novo. / à loja de departamento / fazer compras",
       options: [
-        { label: "ATM", replacement: "I need to go to the ATM.", pt: "Eu preciso ir ao caixa eletrônico." },
-        { label: "department store", replacement: "I need to go to the department store.", pt: "Eu preciso ir à loja de departamento." },
-        { label: "mall", replacement: "I need to go to the mall.", pt: "Eu preciso ir ao shopping." },
-      ],
-      currentIndex: 0,
-    },
-    {
-      key: "vocab-12-past",
-      original: "I needed to go to the ATM. / department store / mall",
-      options: [
-        { label: "ATM", replacement: "I needed to go to the ATM.", pt: "Eu precisava ir ao caixa eletrônico." },
-        { label: "department store", replacement: "I needed to go to the department store.", pt: "Eu precisava ir à loja de departamento." },
-        { label: "mall", replacement: "I needed to go to the mall.", pt: "Eu precisava ir ao shopping." },
-      ],
-      currentIndex: 0,
-    },
-    {
-      key: "vocab-13-past",
-      original: "Where was the fitting room? / department store / outlet",
-      options: [
-        { label: "fitting room", replacement: "Where was the fitting room?", pt: "Onde era o provador?" },
-        { label: "department store", replacement: "Where was the department store?", pt: "Onde era a loja de departamento?" },
-        { label: "outlet", replacement: "Where was the outlet?", pt: "Onde era o outlet?" },
+        { label: "outlet", replacement: "I want to go to the outlet again.", pt: "Eu quero ir ao outlet de novo." },
+        { label: "loja de departamento", replacement: "I want to go to the department store again.", pt: "Eu quero ir à loja de departamento de novo." },
+        { label: "fazer compras", replacement: "I want to go shopping again.", pt: "Eu quero ir fazer compras de novo." },
       ],
       currentIndex: 0,
     },
   ];
 
-  // ========== USEFUL PHRASES SUBSTITUTION ==========
+  // ========== USEFUL PHRASES (SPEAK LIKE A NATIVE) SUBSTITUTION ==========
   const phrasesSubstitution: SubstitutionExercise[] = [
     {
-      key: "phrase-1-present",
-      original: "Let's go shopping tomorrow! / this afternoon / this weekend",
+      key: "phrase-1-past",
+      original: "Eu não estava pronto, eu precisava colocar meus sapatos. / tênis / meu terno",
       options: [
-        { label: "tomorrow", replacement: "Let's go shopping tomorrow!", pt: "Vamos fazer compras amanhã!" },
-        { label: "this afternoon", replacement: "Let's go shopping this afternoon!", pt: "Vamos fazer compras esta tarde!" },
-        { label: "this weekend", replacement: "Let's go shopping this weekend!", pt: "Vamos fazer compras este fim de semana!" },
+        { label: "sapatos", replacement: "I wasn't ready, I needed to put on my shoes.", pt: "Eu não estava pronto, eu precisava colocar meus sapatos." },
+        { label: "tênis", replacement: "I wasn't ready, I needed to put on my sneakers.", pt: "Eu não estava pronto, eu precisava colocar meus tênis." },
+        { label: "meu terno", replacement: "I wasn't ready, I needed to put on my suit.", pt: "Eu não estava pronto, eu precisava colocar meu terno." },
       ],
       currentIndex: 0,
     },
     {
       key: "phrase-2-present",
-      original: "He is looking for a gift. / for his wife / girlfriend",
+      original: "Está frio, coloque um casaco. / uma jaqueta / suas meias",
       options: [
-        { label: "a gift", replacement: "He is looking for a gift.", pt: "Ele está procurando por um presente." },
-        { label: "for his wife", replacement: "He is looking for a gift for his wife.", pt: "Ele está procurando por um presente para a esposa dele." },
-        { label: "girlfriend", replacement: "He is looking for a gift for his girlfriend.", pt: "Ele está procurando por um presente para a namorada." },
+        { label: "um casaco", replacement: "It's cold, put on a coat.", pt: "Está frio, coloque um casaco." },
+        { label: "uma jaqueta", replacement: "It's cold, put on a jacket.", pt: "Está frio, coloque uma jaqueta." },
+        { label: "suas meias", replacement: "It's cold, put on your socks.", pt: "Está frio, coloque suas meias." },
       ],
       currentIndex: 0,
     },
     {
       key: "phrase-3-present",
-      original: "I am looking for my wallet. / purse / sunglasses",
+      original: "Eu não quero colocar este conjunto. / vestido / estas calças",
       options: [
-        { label: "wallet", replacement: "I am looking for my wallet.", pt: "Eu estou procurando minha carteira." },
-        { label: "purse", replacement: "I am looking for my purse.", pt: "Eu estou procurando minha bolsa." },
-        { label: "sunglasses", replacement: "I am looking for my sunglasses.", pt: "Eu estou procurando meus óculos de sol." },
+        { label: "conjunto", replacement: "I don't want to put on this outfit.", pt: "Eu não quero colocar este conjunto." },
+        { label: "vestido", replacement: "I don't want to put on this dress.", pt: "Eu não quero colocar este vestido." },
+        { label: "calças", replacement: "I don't want to put on these pants.", pt: "Eu não quero colocar estas calças." },
       ],
       currentIndex: 0,
     },
     {
       key: "phrase-4-past",
-      original: "We went shopping yesterday! / this afternoon / last weekend",
+      original: "Eu tive que me arrumar, estava tarde. / Nós / Ela",
       options: [
-        { label: "yesterday", replacement: "We went shopping yesterday!", pt: "Fomos fazer compras ontem!" },
-        { label: "this afternoon", replacement: "We went shopping this afternoon!", pt: "Fomos fazer compras esta tarde!" },
-        { label: "last weekend", replacement: "We went shopping last weekend!", pt: "Fomos fazer compras no fim de semana passado!" },
+        { label: "Eu", replacement: "I had to get dressed, it was late.", pt: "Eu tive que me arrumar, estava tarde." },
+        { label: "Nós", replacement: "We had to get dressed, it was late.", pt: "Nós tivemos que nos arrumar, estava tarde." },
+        { label: "Ela", replacement: "She had to get dressed, it was late.", pt: "Ela teve que se arrumar, estava tarde." },
       ],
       currentIndex: 0,
     },
     {
       key: "phrase-5-present",
-      original: "I always get a discount there. / sometimes / never",
+      original: "Ela está se arrumando. / para ir à escola / reunião",
       options: [
-        { label: "always", replacement: "I always get a discount there.", pt: "Eu sempre consigo um desconto lá." },
-        { label: "sometimes", replacement: "I sometimes get a discount there.", pt: "Eu às vezes consigo um desconto lá." },
-        { label: "never", replacement: "I never get a discount there.", pt: "Eu nunca consigo um desconto lá." },
+        { label: "se arrumando", replacement: "She is getting dressed.", pt: "Ela está se arrumando." },
+        { label: "para ir à escola", replacement: "She is getting dressed to go to school.", pt: "Ela está se arrumando para ir à escola." },
+        { label: "reunião", replacement: "She is getting dressed for the meeting.", pt: "Ela está se arrumando para a reunião." },
       ],
       currentIndex: 0,
     },
     {
       key: "phrase-6-past",
-      original: "I always got a discount there. / sometimes / never",
+      original: "Você ainda precisava se arrumar? / Eles / Ele",
       options: [
-        { label: "always", replacement: "I always got a discount there.", pt: "Eu sempre conseguia um desconto lá." },
-        { label: "sometimes", replacement: "I sometimes got a discount there.", pt: "Eu às vezes conseguia um desconto lá." },
-        { label: "never", replacement: "I never got a discount there.", pt: "Eu nunca conseguia um desconto lá." },
-      ],
-      currentIndex: 0,
-    },
-    {
-      key: "phrase-7-present",
-      original: "Those products are on sale. / items / clothes",
-      options: [
-        { label: "products", replacement: "Those products are on sale.", pt: "Aqueles produtos estão em liquidação." },
-        { label: "items", replacement: "Those items are on sale.", pt: "Aqueles itens estão em liquidação." },
-        { label: "clothes", replacement: "Those clothes are on sale.", pt: "Aquelas roupas estão em liquidação." },
-      ],
-      currentIndex: 0,
-    },
-    {
-      key: "phrase-8-past",
-      original: "Those products were on sale. / items / clothes",
-      options: [
-        { label: "products", replacement: "Those products were on sale.", pt: "Aqueles produtos estavam em liquidação." },
-        { label: "items", replacement: "Those items were on sale.", pt: "Aqueles itens estavam em liquidação." },
-        { label: "clothes", replacement: "Those clothes were on sale.", pt: "Aquelas roupas estavam em liquidação." },
-      ],
-      currentIndex: 0,
-    },
-    {
-      key: "phrase-9-present",
-      original: "They aren't talking to the customer. / attendant / manager",
-      options: [
-        { label: "customer", replacement: "They aren't talking to the customer.", pt: "Eles não estão falando com o cliente." },
-        { label: "attendant", replacement: "They aren't talking to the attendant.", pt: "Eles não estão falando com o atendente." },
-        { label: "manager", replacement: "They aren't talking to the manager.", pt: "Eles não estão falando com o gerente." },
-      ],
-      currentIndex: 0,
-    },
-    {
-      key: "phrase-10-past",
-      original: "They weren't talking to the customer. / attendant / manager",
-      options: [
-        { label: "customer", replacement: "They weren't talking to the customer.", pt: "Eles não estavam falando com o cliente." },
-        { label: "attendant", replacement: "They weren't talking to the attendant.", pt: "Eles não estavam falando com o atendente." },
-        { label: "manager", replacement: "They weren't talking to the manager.", pt: "Eles não estavam falando com o gerente." },
-      ],
-      currentIndex: 0,
-    },
-    {
-      key: "phrase-11-present",
-      original: "He isn't wearing a suit. / a pair of jeans / a pair of shoes",
-      options: [
-        { label: "a suit", replacement: "He isn't wearing a suit.", pt: "Ele não está usando um terno." },
-        { label: "jeans", replacement: "He isn't wearing a pair of jeans.", pt: "Ele não está usando um par de calças jeans." },
-        { label: "shoes", replacement: "He isn't wearing a pair of shoes.", pt: "Ele não está usando um par de sapatos." },
-      ],
-      currentIndex: 0,
-    },
-    {
-      key: "phrase-12-past",
-      original: "He wasn't wearing a suit. / a pair of jeans / a pair of shoes",
-      options: [
-        { label: "a suit", replacement: "He wasn't wearing a suit.", pt: "Ele não estava usando um terno." },
-        { label: "jeans", replacement: "He wasn't wearing a pair of jeans.", pt: "Ele não estava usando um par de calças jeans." },
-        { label: "shoes", replacement: "He wasn't wearing a pair of shoes.", pt: "Ele não estava usando um par de sapatos." },
-      ],
-      currentIndex: 0,
-    },
-    {
-      key: "phrase-13-past",
-      original: "I wasn't changing clothes. / She wasn't / He wasn't",
-      options: [
-        { label: "I wasn't", replacement: "I wasn't changing clothes.", pt: "Eu não estava trocando de roupa." },
-        { label: "She wasn't", replacement: "She wasn't changing clothes.", pt: "Ela não estava trocando de roupa." },
-        { label: "He wasn't", replacement: "He wasn't changing clothes.", pt: "Ele não estava trocando de roupa." },
+        { label: "Você", replacement: "Did you still need to get dressed?", pt: "Você ainda precisava se arrumar?" },
+        { label: "Eles", replacement: "Did they still need to get dressed?", pt: "Eles ainda precisavam se arrumar?" },
+        { label: "Ele", replacement: "Did he still need to get dressed?", pt: "Ele ainda precisava se arrumar?" },
       ],
       currentIndex: 0,
     },
   ];
 
   // ========== GRAMMAR SUBSTITUTION ==========
-  // Present Continuous (affirmative + negative) + Present Perfect (affirmative + negative) + questions
   const grammarSubstitution: SubstitutionExercise[] = [
     {
-      key: "grammar-1-present-continuous-neg",
-      original: "I'm not working now. / cleaning the house / watching TV",
+      key: "grammar-1-present-continuous",
+      original: "Você está trabalhando agora? / dirigindo / estudando",
       options: [
-        { label: "working", replacement: "I'm not working now.", pt: "Eu não estou trabalhando agora." },
-        { label: "cleaning", replacement: "I'm not cleaning the house now.", pt: "Eu não estou limpando a casa agora." },
-        { label: "watching", replacement: "I'm not watching TV now.", pt: "Eu não estou assistindo TV agora." },
+        { label: "trabalhando", replacement: "Are you working now?", pt: "Você está trabalhando agora?" },
+        { label: "dirigindo", replacement: "Are you driving now?", pt: "Você está dirigindo agora?" },
+        { label: "estudando", replacement: "Are you studying now?", pt: "Você está estudando agora?" },
       ],
       currentIndex: 0,
     },
     {
-      key: "grammar-2-present-continuous-neg",
-      original: "She isn't calling the saleswoman. / manager / attendant",
+      key: "grammar-2-past-continuous",
+      original: "Você estava mudando alguma coisa? / Ele / Ela",
       options: [
-        { label: "saleswoman", replacement: "She isn't calling the saleswoman.", pt: "Ela não está chamando a vendedora." },
-        { label: "manager", replacement: "She isn't calling the manager.", pt: "Ela não está chamando o gerente." },
-        { label: "attendant", replacement: "She isn't calling the attendant.", pt: "Ela não está chamando o atendente." },
+        { label: "Você", replacement: "Were you changing anything?", pt: "Você estava mudando alguma coisa?" },
+        { label: "Ele", replacement: "Was he changing anything?", pt: "Ele estava mudando alguma coisa?" },
+        { label: "Ela", replacement: "Was she changing anything?", pt: "Ela estava mudando alguma coisa?" },
       ],
       currentIndex: 0,
     },
     {
-      key: "grammar-3-present-continuous-neg",
-      original: "He isn't looking for his receipt. / wallet / sneakers",
+      key: "grammar-3-present-continuous",
+      original: "Ele está procurando pelo ingresso? / pelo recibo / pelo produto",
       options: [
-        { label: "receipt", replacement: "He isn't looking for his receipt.", pt: "Ele não está procurando pelo recibo dele." },
-        { label: "wallet", replacement: "He isn't looking for his wallet.", pt: "Ele não está procurando pela carteira dele." },
-        { label: "sneakers", replacement: "He isn't looking for his sneakers.", pt: "Ele não está procurando pelos tênis dele." },
+        { label: "ingresso", replacement: "Is he looking for the ticket?", pt: "Ele está procurando pelo ingresso?" },
+        { label: "recibo", replacement: "Is he looking for the receipt?", pt: "Ele está procurando pelo recibo?" },
+        { label: "produto", replacement: "Is he looking for the product?", pt: "Ele está procurando pelo produto?" },
       ],
       currentIndex: 0,
     },
     {
-      key: "grammar-4-present-continuous-aff",
-      original: "I'm trying on the shirt. / shoes / pants",
+      key: "grammar-4-past-continuous",
+      original: "What were you doing? / O que você estava fazendo? / lendo / estudando",
       options: [
-        { label: "shirt", replacement: "I'm trying on the shirt.", pt: "Eu estou provando a camisa." },
-        { label: "shoes", replacement: "I'm trying on the shoes.", pt: "Eu estou provando os sapatos." },
-        { label: "pants", replacement: "I'm trying on the pants.", pt: "Eu estou provando as calças." },
+        { label: "geral", replacement: "What were you doing?", pt: "O que você estava fazendo?" },
+        { label: "lendo", replacement: "What were you reading?", pt: "O que você estava lendo?" },
+        { label: "estudando", replacement: "What were you studying?", pt: "O que você estava estudando?" },
       ],
       currentIndex: 0,
     },
     {
-      key: "grammar-5-present-continuous-aff",
-      original: "She's paying with cash. / by credit card / with her phone",
+      key: "grammar-5-present-continuous",
+      original: "Você está lavando a louça? / lavando roupa / fazendo a lição de casa",
       options: [
-        { label: "with cash", replacement: "She's paying with cash.", pt: "Ela está pagando em dinheiro." },
-        { label: "by credit card", replacement: "She's paying by credit card.", pt: "Ela está pagando com cartão de crédito." },
-        { label: "with her phone", replacement: "She's paying with her phone.", pt: "Ela está pagando com o celular." },
+        { label: "louça", replacement: "Are you washing the dishes?", pt: "Você está lavando a louça?" },
+        { label: "roupa", replacement: "Are you doing the laundry?", pt: "Você está lavando roupa?" },
+        { label: "lição de casa", replacement: "Are you doing your homework?", pt: "Você está fazendo a lição de casa?" },
       ],
       currentIndex: 0,
     },
     {
-      key: "grammar-6-present-continuous-question",
-      original: "Are you looking for the fitting room? / the ATM / the exit",
+      key: "grammar-6-past-continuous",
+      original: "Eles estavam limpando a casa? / a prateleira / a mesa de centro",
       options: [
-        { label: "the fitting room", replacement: "Are you looking for the fitting room?", pt: "Você está procurando o provador?" },
-        { label: "the ATM", replacement: "Are you looking for the ATM?", pt: "Você está procurando o caixa eletrônico?" },
-        { label: "the exit", replacement: "Are you looking for the exit?", pt: "Você está procurando a saída?" },
+        { label: "casa", replacement: "Were they cleaning the house?", pt: "Eles estavam limpando a casa?" },
+        { label: "prateleira", replacement: "Were they cleaning the shelf?", pt: "Eles estavam limpando a prateleira?" },
+        { label: "mesa de centro", replacement: "Were they cleaning the coffee table?", pt: "Eles estavam limpando a mesa de centro?" },
       ],
       currentIndex: 0,
     },
     {
-      key: "grammar-7-present-perfect-aff",
-      original: "I've already bought a new wallet. / a new purse / a new bag",
+      key: "grammar-7-present-continuous",
+      original: "Eles estão almoçando? / jantando / fazendo um lanche",
       options: [
-        { label: "a new wallet", replacement: "I've already bought a new wallet.", pt: "Eu já comprei uma carteira nova." },
-        { label: "a new purse", replacement: "I've already bought a new purse.", pt: "Eu já comprei uma bolsa nova." },
-        { label: "a new bag", replacement: "I've already bought a new bag.", pt: "Eu já comprei uma bolsa/saco novo." },
+        { label: "almoçando", replacement: "Are they having lunch?", pt: "Eles estão almoçando?" },
+        { label: "jantando", replacement: "Are they having dinner?", pt: "Eles estão jantando?" },
+        { label: "lanche", replacement: "Are they having a snack?", pt: "Eles estão fazendo um lanche?" },
       ],
       currentIndex: 0,
     },
     {
-      key: "grammar-8-present-perfect-aff",
-      original: "She has worn that dress before. / those shoes / that jacket",
+      key: "grammar-8-past-continuous",
+      original: "Ele estava dormindo? / cozinhando / esperando",
       options: [
-        { label: "that dress", replacement: "She has worn that dress before.", pt: "Ela já usou aquele vestido antes." },
-        { label: "those shoes", replacement: "She has worn those shoes before.", pt: "Ela já usou aqueles sapatos antes." },
-        { label: "that jacket", replacement: "She has worn that jacket before.", pt: "Ela já usou aquela jaqueta antes." },
+        { label: "dormindo", replacement: "Was he sleeping?", pt: "Ele estava dormindo?" },
+        { label: "cozinhando", replacement: "Was he cooking?", pt: "Ele estava cozinhando?" },
+        { label: "esperando", replacement: "Was he waiting?", pt: "Ele estava esperando?" },
       ],
       currentIndex: 0,
     },
     {
-      key: "grammar-9-present-perfect-neg",
-      original: "I haven't paid the attendant yet. / the cashier / the manager",
+      key: "grammar-9-present-continuous",
+      original: "O que vocês estão vendendo? / comprando / comendo",
       options: [
-        { label: "the attendant", replacement: "I haven't paid the attendant yet.", pt: "Eu ainda não paguei o atendente." },
-        { label: "the cashier", replacement: "I haven't paid the cashier yet.", pt: "Eu ainda não paguei o caixa." },
-        { label: "the manager", replacement: "I haven't paid the manager yet.", pt: "Eu ainda não paguei o gerente." },
+        { label: "vendendo", replacement: "What are you selling?", pt: "O que vocês estão vendendo?" },
+        { label: "comprando", replacement: "What are you buying?", pt: "O que vocês estão comprando?" },
+        { label: "comendo", replacement: "What are you eating?", pt: "O que vocês estão comendo?" },
       ],
       currentIndex: 0,
     },
     {
-      key: "grammar-10-present-perfect-neg",
-      original: "He hasn't gotten his receipt yet. / his change / his bag",
+      key: "grammar-10-past-continuous",
+      original: "Por que você estava escrevendo esse e-mail? / essa mensagem / essa redação",
       options: [
-        { label: "his receipt", replacement: "He hasn't gotten his receipt yet.", pt: "Ele ainda não pegou o recibo dele." },
-        { label: "his change", replacement: "He hasn't gotten his change yet.", pt: "Ele ainda não pegou o troco dele." },
-        { label: "his bag", replacement: "He hasn't gotten his bag yet.", pt: "Ele ainda não pegou a sacola dele." },
-      ],
-      currentIndex: 0,
-    },
-    {
-      key: "grammar-11-present-perfect-question",
-      original: "Have you ever tried this department store? / this outlet / this mall",
-      options: [
-        { label: "this department store", replacement: "Have you ever tried this department store?", pt: "Você já experimentou esta loja de departamento?" },
-        { label: "this outlet", replacement: "Have you ever tried this outlet?", pt: "Você já experimentou este outlet?" },
-        { label: "this mall", replacement: "Have you ever tried this mall?", pt: "Você já experimentou este shopping?" },
+        { label: "e-mail", replacement: "Why were you writing this e-mail?", pt: "Por que você estava escrevendo esse e-mail?" },
+        { label: "mensagem", replacement: "Why were you writing this message?", pt: "Por que você estava escrevendo essa mensagem?" },
+        { label: "redação", replacement: "Why were you writing this essay?", pt: "Por que você estava escrevendo essa redação?" },
       ],
       currentIndex: 0,
     },
   ];
 
-  // ========== REAL LIFE PRACTICE ==========
+  // ========== WRAP UP SUBSTITUTION ==========
+  const wrapUpSubstitution: SubstitutionExercise[] = [
+    {
+      key: "wrapup-1-present",
+      original: "to do: the dishes / the laundry / the homework / a favor / my test",
+      options: [
+        { label: "the dishes", replacement: "I need to do the dishes.", pt: "Eu preciso lavar a louça." },
+        { label: "the laundry", replacement: "I need to do the laundry.", pt: "Eu preciso lavar a roupa." },
+        { label: "the homework", replacement: "I need to do the homework.", pt: "Eu preciso fazer a lição de casa." },
+        { label: "a favor", replacement: "I need to do a favor.", pt: "Eu preciso fazer um favor." },
+        { label: "my test", replacement: "I need to do my test.", pt: "Eu preciso fazer minha prova." },
+      ],
+      currentIndex: 0,
+    },
+    {
+      key: "wrapup-2-past",
+      original: "to do (Passado): the dishes / the laundry / the homework / a favor / my test",
+      options: [
+        { label: "the dishes", replacement: "I did the dishes yesterday.", pt: "Eu lavei a louça ontem." },
+        { label: "the laundry", replacement: "I did the laundry yesterday.", pt: "Eu lavei a roupa ontem." },
+        { label: "the homework", replacement: "I did the homework yesterday.", pt: "Eu fiz a lição de casa ontem." },
+        { label: "a favor", replacement: "I did a favor yesterday.", pt: "Eu fiz um favor ontem." },
+        { label: "my test", replacement: "I did my test yesterday.", pt: "Eu fiz minha prova ontem." },
+      ],
+      currentIndex: 0,
+    },
+  ];
+
+  // ========== REAL LIFE (MAKE IT YOURS) PRACTICE ==========
   const realLifeSentences = [
-    { english: "Do you need a receipt?", portuguese: "Você precisa de recibo?",
-      jsx: <>Do you <span className="text-blue-600 font-bold">need</span> a <span className="text-blue-600 font-bold">receipt</span>?</> },
-    { english: "I'm still looking for a blue dress.", portuguese: "Ainda estou procurando um vestido azul.",
-      jsx: <>I'm still <span className="text-blue-600 font-bold">looking for</span> a <span className="text-blue-600 font-bold">blue dress</span>.</> },
-    { english: "My neighbors are having a garage sale today.", portuguese: "Meus vizinhos estão fazendo uma venda de garagem hoje.",
-      jsx: <>My neighbors are <span className="text-blue-600 font-bold">having</span> a <span className="text-blue-600 font-bold">garage sale</span> today.</> },
-    { english: "I get a discount when I buy three items.", portuguese: "Eu ganho desconto quando compro três itens.",
-      jsx: <>I <span className="text-blue-600 font-bold">get a discount</span> when I buy <span className="text-blue-600 font-bold">three items</span>.</> },
-    { english: "My mother works at a department store.", portuguese: "Minha mãe trabalha em uma loja de departamento.",
-      jsx: <>My mother <span className="text-blue-600 font-bold">works at</span> a <span className="text-blue-600 font-bold">department store</span>.</> },
-    { english: "He's not trying on the black suit.", portuguese: "Ele não está provando o terno preto.",
-      jsx: <>He's <span className="text-blue-600 font-bold">not trying on</span> the <span className="text-blue-600 font-bold">black suit</span>.</> },
-    { english: "Here's your change.", portuguese: "Aqui está seu troco.",
-      jsx: <>Here's your <span className="text-blue-600 font-bold">change</span>.</> },
-    { english: "Do you have change for a 20?", portuguese: "Você tem troco para 20?",
-      jsx: <>Do you have <span className="text-blue-600 font-bold">change</span> for a <span className="text-blue-600 font-bold">20</span>?</> },
-    { english: "The attendant is helping me.", portuguese: "O atendente está me ajudando.",
-      jsx: <>The <span className="text-blue-600 font-bold">attendant</span> is <span className="text-blue-600 font-bold">helping</span> me.</> },
-    { english: "We're not having lunch now.", portuguese: "Nós não estamos almoçando agora.",
-      jsx: <>We're <span className="text-blue-600 font-bold">not having</span> lunch now.</> },
-  ];
-
-  // ========== CHECKOUT SUBSTITUTION ==========
-  const checkoutSubstitution: SubstitutionExercise[] = [
     {
-      key: "checkout-1-present",
-      original: "I wanna buy this jacket. / this shirt / these shoes",
-      options: [
-        { label: "this jacket", replacement: "I wanna buy this jacket.", pt: "Eu quero comprar esta jaqueta." },
-        { label: "this shirt", replacement: "I wanna buy this shirt.", pt: "Eu quero comprar esta camisa." },
-        { label: "these shoes", replacement: "I wanna buy these shoes.", pt: "Eu quero comprar estes sapatos." },
-      ],
-      currentIndex: 0,
+      english: "I thought your purse was under the drawer.",
+      portuguese: "Eu achei que sua bolsa estava debaixo da cômoda.",
+      jsx: <>I <span className="text-blue-600 font-bold">thought</span> your <span className="text-blue-600 font-bold">purse</span> was <span className="text-blue-600 font-bold">under</span> the <span className="text-blue-600 font-bold">drawer</span>.</>
     },
     {
-      key: "checkout-2-present",
-      original: "I gotta go to the ATM now. / the mall / the store",
-      options: [
-        { label: "the ATM", replacement: "I gotta go to the ATM now.", pt: "Eu tenho que ir ao caixa eletrônico agora." },
-        { label: "the mall", replacement: "I gotta go to the mall now.", pt: "Eu tenho que ir ao shopping agora." },
-        { label: "the store", replacement: "I gotta go to the store now.", pt: "Eu tenho que ir à loja agora." },
-      ],
-      currentIndex: 0,
+      english: "I always put my socks in the drawer.",
+      portuguese: "Eu sempre coloco minhas meias na gaveta.",
+      jsx: <>I always <span className="text-blue-600 font-bold">put</span> my <span className="text-blue-600 font-bold">socks</span> in the <span className="text-blue-600 font-bold">drawer</span>.</>
     },
     {
-      key: "checkout-3-present",
-      original: "Could you give me a discount? / help me / show me the fitting room",
-      options: [
-        { label: "give me a discount", replacement: "Could you give me a discount?", pt: "Você poderia me dar um desconto?" },
-        { label: "help me", replacement: "Could you help me?", pt: "Você poderia me ajudar?" },
-        { label: "show me the fitting room", replacement: "Could you show me the fitting room?", pt: "Você poderia me mostrar o provador?" },
-      ],
-      currentIndex: 0,
+      english: "Your watch is on the coffee table.",
+      portuguese: "Seu relógio está em cima da mesa de centro.",
+      jsx: <>Your <span className="text-blue-600 font-bold">watch</span> is <span className="text-blue-600 font-bold">on</span> the <span className="text-blue-600 font-bold">coffee table</span>.</>
     },
     {
-      key: "checkout-4-past",
-      original: "I wanted to buy this jacket. / this shirt / these shoes",
-      options: [
-        { label: "this jacket", replacement: "I wanted to buy this jacket.", pt: "Eu queria comprar esta jaqueta." },
-        { label: "this shirt", replacement: "I wanted to buy this shirt.", pt: "Eu queria comprar esta camisa." },
-        { label: "these shoes", replacement: "I wanted to buy these shoes.", pt: "Eu queria comprar estes sapatos." },
-      ],
-      currentIndex: 0,
+      english: "Where do you usually put your stuff?",
+      portuguese: "Onde você geralmente coloca suas coisas?",
+      jsx: <>Where do you usually <span className="text-blue-600 font-bold">put</span> your <span className="text-blue-600 font-bold">stuff</span>?</>
     },
     {
-      key: "checkout-5-present",
-      original: "Do you wanna go shopping? / get a receipt / try this product",
-      options: [
-        { label: "go shopping", replacement: "Do you wanna go shopping?", pt: "Você quer ir às compras?" },
-        { label: "get a receipt", replacement: "Do you wanna get a receipt?", pt: "Você quer pegar um recibo?" },
-        { label: "try this product", replacement: "Do you wanna try this product?", pt: "Você quer experimentar este produto?" },
-      ],
-      currentIndex: 0,
+      english: "She put her dresses in the closet.",
+      portuguese: "Ela colocou os vestidos dela no armário.",
+      jsx: <>She <span className="text-blue-600 font-bold">put</span> her <span className="text-blue-600 font-bold">dresses</span> in the <span className="text-blue-600 font-bold">closet</span>.</>
     },
     {
-      key: "checkout-6-past",
-      original: "I had to go to the ATM. / the mall / the store",
-      options: [
-        { label: "the ATM", replacement: "I had to go to the ATM.", pt: "Eu tive que ir ao caixa eletrônico." },
-        { label: "the mall", replacement: "I had to go to the mall.", pt: "Eu tive que ir ao shopping." },
-        { label: "the store", replacement: "I had to go to the store.", pt: "Eu tive que ir à loja." },
-      ],
-      currentIndex: 0,
+      english: "Put on a coat. It’s cold today.",
+      portuguese: "Coloque um casaco. Está frio hoje.",
+      jsx: <><span className="text-blue-600 font-bold">Put on</span> a <span className="text-blue-600 font-bold">coat</span>. It’s cold today.</>
     },
     {
-      key: "checkout-7-past",
-      original: "Could you have given me a discount? / helped me / shown me the fitting room",
-      options: [
-        { label: "given me a discount", replacement: "Could you have given me a discount?", pt: "Você poderia ter me dado um desconto?" },
-        { label: "helped me", replacement: "Could you have helped me?", pt: "Você poderia ter me ajudado?" },
-        { label: "shown me the fitting room", replacement: "Could you have shown me the fitting room?", pt: "Você poderia ter me mostrado o provador?" },
-      ],
-      currentIndex: 0,
+      english: "My office was between the subway station and the park.",
+      portuguese: "Meu escritório ficava entre a estação de metrô e o parque.",
+      jsx: <>My <span className="text-blue-600 font-bold">office</span> was <span className="text-blue-600 font-bold">between</span> the <span className="text-blue-600 font-bold">subway station</span> and the <span className="text-blue-600 font-bold">park</span>.</>
     },
     {
-      key: "checkout-8-past",
-      original: "Did you wanna go shopping? / get a receipt / try this product",
-      options: [
-        { label: "go shopping", replacement: "Did you wanna go shopping?", pt: "Você queria ir às compras?" },
-        { label: "get a receipt", replacement: "Did you wanna get a receipt?", pt: "Você queria pegar um recibo?" },
-        { label: "try this product", replacement: "Did you wanna try this product?", pt: "Você queria experimentar este produto?" },
-      ],
-      currentIndex: 0,
+      english: "Were you doing your homework?",
+      portuguese: "Você estava fazendo sua lição de casa?",
+      jsx: <><span className="text-blue-600 font-bold">Were</span> you <span className="text-blue-600 font-bold">doing</span> your <span className="text-blue-600 font-bold">homework</span>?</>
     },
     {
-      key: "checkout-9-present-continuous-aff",
-      original: "I'm buying this jacket right now. / this shirt / these shoes",
-      options: [
-        { label: "this jacket", replacement: "I'm buying this jacket right now.", pt: "Eu estou comprando esta jaqueta agora." },
-        { label: "this shirt", replacement: "I'm buying this shirt right now.", pt: "Eu estou comprando esta camisa agora." },
-        { label: "these shoes", replacement: "I'm buying these shoes right now.", pt: "Eu estou comprando estes sapatos agora." },
-      ],
-      currentIndex: 0,
+      english: "Is she having dinner now?",
+      portuguese: "Ela está jantando agora?",
+      jsx: <>Is she <span className="text-blue-600 font-bold">having dinner</span> now?</>
     },
     {
-      key: "checkout-10-present-continuous-neg",
-      original: "I'm not paying with cash. / by credit card / with my phone",
-      options: [
-        { label: "with cash", replacement: "I'm not paying with cash.", pt: "Eu não estou pagando em dinheiro." },
-        { label: "by credit card", replacement: "I'm not paying by credit card.", pt: "Eu não estou pagando com cartão de crédito." },
-        { label: "with my phone", replacement: "I'm not paying with my phone.", pt: "Eu não estou pagando com o celular." },
-      ],
-      currentIndex: 0,
+      english: "What were you eating?",
+      portuguese: "O que você estava comendo?",
+      jsx: <>What <span className="text-blue-600 font-bold">were</span> you <span className="text-blue-600 font-bold">eating</span>?</>
     },
     {
-      key: "checkout-11-present-perfect-aff",
-      original: "I've already found a discount. / a receipt / the fitting room",
-      options: [
-        { label: "a discount", replacement: "I've already found a discount.", pt: "Eu já encontrei um desconto." },
-        { label: "a receipt", replacement: "I've already found a receipt.", pt: "Eu já encontrei um recibo." },
-        { label: "the fitting room", replacement: "I've already found the fitting room.", pt: "Eu já encontrei o provador." },
-      ],
-      currentIndex: 0,
+      english: "Who are you calling?",
+      portuguese: "Para quem você está ligando?",
+      jsx: <>Who are you <span className="text-blue-600 font-bold">calling</span>?</>
     },
     {
-      key: "checkout-12-present-perfect-neg",
-      original: "I haven't paid for these items yet. / this product / this jacket",
-      options: [
-        { label: "these items", replacement: "I haven't paid for these items yet.", pt: "Eu ainda não paguei por estes itens." },
-        { label: "this product", replacement: "I haven't paid for this product yet.", pt: "Eu ainda não paguei por este produto." },
-        { label: "this jacket", replacement: "I haven't paid for this jacket yet.", pt: "Eu ainda não paguei por esta jaqueta." },
-      ],
-      currentIndex: 0,
+      english: "Why were you changing your outfit?",
+      portuguese: "Por que você estava trocando de roupa?",
+      jsx: <>Why <span className="text-blue-600 font-bold">were</span> you <span className="text-blue-600 font-bold">changing</span> your <span className="text-blue-600 font-bold">outfit</span>?</>
+    },
+    {
+      english: "What are the students doing?",
+      portuguese: "O que os alunos estão fazendo?",
+      jsx: <>What are the <span className="text-blue-600 font-bold">students</span> <span className="text-blue-600 font-bold">doing</span>?</>
     },
   ];
 
@@ -1067,10 +919,10 @@ export default function Lesson51GoingShopping() {
         {/* Header */}
         <div className="text-center mb-16">
           <h1 className="text-5xl font-bold text-[#0c4a6e] mb-6">
-            🛍️ Lesson 51 - Going Shopping
+            🛍️ Lesson 53 - Going Shopping
           </h1>
-          <SpeakSentence text="Learn to talk about shopping, paying, discounts, and use Present Continuous and Present Perfect naturally." className="text-xl text-gray-700 max-w-3xl mx-auto mb-8">
-            📚 Learn to talk about shopping, paying, discounts, and use Present Continuous and Present Perfect naturally.
+          <SpeakSentence text="Learn to talk about shopping, putting clothes away, doing chores, and use Present Continuous and Past Continuous naturally." className="text-xl text-gray-700 max-w-3xl mx-auto mb-8">
+            📚 Master the present and past tenses with shopping, closet, and daily routine vocabulary.
           </SpeakSentence>
           <div className="w-64 h-64 mx-auto">
             <img src={mainImage} alt="People shopping" className="w-full h-full object-cover rounded-2xl shadow-md" />
@@ -1178,9 +1030,17 @@ export default function Lesson51GoingShopping() {
             </div>
 
             <div className="bg-blue-100 rounded-2xl p-5 mb-6">
-              <p className="font-semibold">📌 Exemplos:</p>
-              <p className="text-gray-700">I have money in my wallet. / Do you have cash? / I need a receipt.</p>
-              <p className="text-gray-700">Where is the fitting room? / This store gives discounts.</p>
+              <p className="font-semibold mb-2">📌 Assessment – 2’ (Perguntas):</p>
+              <div className="space-y-2">
+                {assessmentQuestions.map((q, idx) => (
+                  <div key={idx} className="bg-white p-3 rounded-lg">
+                    <SpeakSentence text={q.en} className="text-blue-700 font-medium">
+                      {q.en}
+                    </SpeakSentence>
+                    <p className="text-gray-600 text-sm mt-1">{q.pt}</p>
+                  </div>
+                ))}
+              </div>
             </div>
 
             {openDrills.vocabulary && (
@@ -1213,9 +1073,25 @@ export default function Lesson51GoingShopping() {
           </div>
 
           <div className="p-8">
-            <SpeakSentence text="Practice common phrases for shopping" className="text-md text-gray-600 mb-4 italic">
-              💬 Practice common phrases for shopping
+            <SpeakSentence text="Practice common phrases for getting dressed and putting on clothes" className="text-md text-gray-600 mb-4 italic">
+              💬 Practice common phrases for getting dressed and putting on clothes
             </SpeakSentence>
+
+            {!openDrills.usefulPhrases && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {[
+                  { en: "Put on your shoes now.", pt: "Coloque seus sapatos agora." },
+                  { en: "You had five minutes to get dressed.", pt: "Você teve cinco minutos para se arrumar." },
+                ].map((item, idx) => (
+                  <div key={idx} className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                    <SpeakSentence text={item.en} className="text-blue-600 font-bold cursor-pointer text-lg mb-2 block">
+                      {item.en}
+                    </SpeakSentence>
+                    <div className="text-gray-600">{item.pt}</div>
+                  </div>
+                ))}
+              </div>
+            )}
 
             {openDrills.usefulPhrases && (
               <div className="mt-4 bg-blue-50 rounded-2xl p-6 space-y-4" style={{ animation: 'fadeIn 0.3s ease-out' }}>
@@ -1225,24 +1101,6 @@ export default function Lesson51GoingShopping() {
                     exercise={{ ...ex, currentIndex: getCurrentIndex(ex.key) }}
                     onOptionClick={handleOptionClick}
                   />
-                ))}
-              </div>
-            )}
-
-            {!openDrills.usefulPhrases && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {[
-                  { en: "Do you want to go shopping with me?", pt: "Você quer ir às compras comigo?" },
-                  { en: "I'm looking for a brown jacket.", pt: "Estou procurando uma jaqueta marrom." },
-                  { en: "I always get a discount at that store.", pt: "Eu sempre ganho desconto naquela loja." },
-                  { en: "Are the shoes on sale, too?", pt: "Os sapatos também estão em promoção?" },
-                ].map((item, idx) => (
-                  <div key={idx} className="bg-blue-50 p-4 rounded-lg border border-blue-200">
-                    <SpeakSentence text={item.en} className="text-blue-600 font-bold cursor-pointer text-lg mb-2 block">
-                      {item.en}
-                    </SpeakSentence>
-                    <div className="text-gray-600">{item.pt}</div>
-                  </div>
                 ))}
               </div>
             )}
@@ -1267,43 +1125,34 @@ export default function Lesson51GoingShopping() {
           <div className="p-8">
             <div className="bg-blue-100 rounded-2xl p-6 mb-6">
               <h3 className="text-xl font-bold text-blue-800 mb-4 text-center">
-                📚 PRESENT CONTINUOUS · PRESENT PERFECT
+                📚 PRESENT CONTINUOUS · PAST CONTINUOUS
               </h3>
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="bg-white rounded-xl p-4 border-l-4 border-blue-500">
                   <h4 className="text-lg font-bold text-blue-700 mb-2">📘 Present Continuous</h4>
                   <p className="text-gray-700 text-sm">
-                    Use para coisas que estão acontecendo <strong>agora</strong>.
+                    Ações acontecendo <strong>agora</strong>.
                   </p>
                   <p className="text-gray-700 text-sm mt-1">
-                    👍 <strong>I'm looking for a wallet.</strong> (estou procurando)
+                    👍 <strong>Are you trying on the dress again?</strong>
                   </p>
                   <p className="text-gray-700 text-sm">
-                    👎 <strong>I'm not buying anything.</strong> (não estou comprando)
-                  </p>
-                  <p className="text-gray-700 text-sm mt-1">
-                    ❓ <strong>Are you paying by card?</strong> (você está pagando?)
+                    👎 <strong>What are you doing?</strong>
                   </p>
                 </div>
-                <div className="bg-white rounded-xl p-4 border-l-4 border-green-500">
-                  <h4 className="text-lg font-bold text-green-700 mb-2">✨ Present Perfect</h4>
+                <div className="bg-white rounded-xl p-4 border-l-4 border-orange-500">
+                  <h4 className="text-lg font-bold text-orange-700 mb-2">⏳ Past Continuous</h4>
                   <p className="text-gray-700 text-sm">
-                    Use para experiências ou coisas que já aconteceram (mas importam agora).
+                    Ações que estavam acontecendo <strong>no passado</strong>.
                   </p>
                   <p className="text-gray-700 text-sm mt-1">
-                    👍 <strong>I've already bought a purse.</strong> (já comprei)
+                    👍 <strong>Was she working today?</strong>
                   </p>
                   <p className="text-gray-700 text-sm">
-                    👎 <strong>I haven't paid yet.</strong> (ainda não paguei)
-                  </p>
-                  <p className="text-gray-700 text-sm mt-1">
-                    ❓ <strong>Have you ever tried this store?</strong> (você já experimentou?)
+                    👎 <strong>What was he looking for?</strong>
                   </p>
                 </div>
               </div>
-              <p className="text-center text-gray-500 text-xs mt-4 italic">
-                Sem gramática pesada — use no dia a dia!
-              </p>
             </div>
 
             <div className="bg-blue-50 p-4 rounded-[20px] text-gray-800 space-y-3 mb-6">
@@ -1331,17 +1180,69 @@ export default function Lesson51GoingShopping() {
           </div>
         </div>
 
-        {/* ===================== SECTION 5 – REAL LIFE ===================== */}
+        {/* ===================== SECTION 5 – WRAP UP ===================== */}
+        <div className="bg-white border-2 border-blue-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
+          <div className="bg-gradient-to-r from-indigo-600 to-purple-700 text-white py-4 px-8 flex justify-between items-center">
+            <div className="flex items-center">
+              <h2 className="text-2xl font-bold">🔹 WRAP UP</h2>
+              <PencilIcon onClick={() => openNoteModal('Wrap Up')} />
+            </div>
+            <button
+              onClick={() => toggleDrill('wrapUp')}
+              className="inline-block rounded-full bg-white text-indigo-700 px-8 py-3 text-sm font-bold transition-all duration-300 hover:bg-indigo-100"
+            >
+              {openDrills.wrapUp ? 'Hide Exercise' : 'Show Exercise'}
+            </button>
+          </div>
+
+          <div className="p-8">
+            <div className="bg-indigo-50 rounded-2xl p-5 mb-6 space-y-3 text-gray-700">
+              <p><strong>Wrap Up – 5’:</strong> As a wrap-up for the first part, play the audio material for page 53 of the Book followed by students&apos; reading in unison. Give and elicit examples from students.</p>
+              <p>Before you finish the lesson and give the Homework instructions, ask students to open their books to the <strong>Going Shopping</strong> spread page again, read the Learning Objectives, and mark the ones they accomplished in this lesson.</p>
+            </div>
+
+            <div className="bg-white p-5 rounded-2xl shadow-md border border-indigo-200 mb-6">
+              <p className="text-2xl font-bold text-indigo-600 mb-2">to do:</p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-gray-700 mb-3">
+                <p>• the dishes</p>
+                <p>• the laundry</p>
+                <p>• the homework</p>
+                <p>• a favor</p>
+                <p>• my test</p>
+              </div>
+              <p className="text-sm text-indigo-500 font-semibold">Wiz.me | SPEAKING PRACTICE</p>
+            </div>
+
+            {openDrills.wrapUp && (
+              <div className="mt-4 bg-indigo-50 rounded-2xl p-6 space-y-4" style={{ animation: 'fadeIn 0.3s ease-out' }}>
+                {wrapUpSubstitution.map((ex) => (
+                  <SubstitutionOptions
+                    key={ex.key}
+                    exercise={{ ...ex, currentIndex: getCurrentIndex(ex.key) }}
+                    onOptionClick={handleOptionClick}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* ===================== SECTION 6 – MAKE IT YOURS (REAL LIFE) ===================== */}
         <div className="bg-white border-2 border-blue-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
           <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white py-4 px-8 flex justify-between items-center">
             <div className="flex items-center">
               <h2 className="text-2xl font-bold">🔹 MAKE IT YOURS (REAL LIFE)</h2>
-              <PencilIcon onClick={() => openNoteModal('Real Life Practice')} />
+              <PencilIcon onClick={() => openNoteModal('Make It Yours (Real Life)')} />
             </div>
-            <div className="text-sm text-blue-100">Practice real-life shopping situations</div>
+            <div className="text-sm text-blue-100">Practice real-life situations</div>
           </div>
 
           <div className="p-8">
+            <div className="bg-blue-50 rounded-2xl p-5 mb-6 space-y-2 text-gray-700 text-sm">
+              <p><strong>Real Life / Make It Yours – 10’:</strong> First, draw students&apos; attention to the images in this section and play the audio only. Then, play the audio again, have students&apos; reading in unison.</p>
+              <p>Work on pronunciation correction. To practice structures, they read the sentences as they are; this time ask students to substitute words. Walk around the classroom and monitor performance. If time allows, go back to the images again. In pairs, have students come up with new sentences related to the images and examples from some of the sentences.</p>
+            </div>
+
             <div className="bg-blue-50 rounded-[20px] p-6">
               <div className="flex flex-col lg:flex-row gap-8">
                 <div className="lg:w-2/3 space-y-4">
@@ -1360,131 +1261,21 @@ export default function Lesson51GoingShopping() {
                 <div className="lg:w-1/3 flex flex-col gap-4">
                   <div className="bg-white rounded-2xl p-4 shadow-md h-full">
                     <div className="relative h-40 w-full">
-                      <img src={talkImage} alt="People shopping" className="rounded-xl object-cover w-full h-full" />
+                      <img src={talkImage} alt="Clothes" className="rounded-xl object-cover w-full h-full" />
                     </div>
-                    <p className="text-center mt-2 text-gray-700 italic">Shopping with friends</p>
+                    <p className="text-center mt-2 text-gray-700 italic">Putting clothes away</p>
                   </div>
                   <div className="bg-white rounded-2xl p-4 shadow-md h-full">
                     <div className="relative h-40 w-full">
-                      <img src={watchImage} alt="Clothing store" className="rounded-xl object-cover w-full h-full" />
+                      <img src={watchImage} alt="Shopping" className="rounded-xl object-cover w-full h-full" />
                     </div>
-                    <p className="text-center mt-2 text-gray-700 italic">Trying clothes on</p>
+                    <p className="text-center mt-2 text-gray-700 italic">Getting dressed</p>
                   </div>
                   <div className="bg-white rounded-2xl p-4 shadow-md h-full">
                     <div className="relative h-40 w-full">
-                      <img src={opinionImage} alt="Paying at the store" className="rounded-xl object-cover w-full h-full" />
+                      <img src={opinionImage} alt="Daily routine" className="rounded-xl object-cover w-full h-full" />
                     </div>
-                    <p className="text-center mt-2 text-gray-700 italic">Talking to the attendant</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ===================== SECTION 6 – CHECKOUT ===================== */}
-        <div className="bg-white border-2 border-blue-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
-          <div className="bg-gradient-to-r from-indigo-600 to-purple-700 text-white py-4 px-8 flex justify-between items-center">
-            <div className="flex items-center">
-              <h2 className="text-2xl font-bold">🔹 CHECKOUT · Slang & Reduções</h2>
-              <PencilIcon onClick={() => openNoteModal('Checkout Slang')} />
-            </div>
-            <button
-              onClick={() => toggleDrill('checkout')}
-              className="inline-block rounded-full bg-white text-indigo-700 px-8 py-3 text-sm font-bold transition-all duration-300 hover:bg-indigo-100"
-            >
-              {openDrills.checkout ? 'Hide Exercise' : 'Show Exercise'}
-            </button>
-          </div>
-
-          <div className="p-8">
-            <p className="text-md text-gray-600 mb-4 italic">🗣️ wanna · gotta · could — fale como um nativo!</p>
-
-            <div className="grid md:grid-cols-3 gap-6 mb-6">
-              <div className="bg-white p-5 rounded-2xl shadow-md border border-indigo-200">
-                <p className="text-2xl font-bold text-indigo-600">wanna</p>
-                <p className="text-gray-500">= want to (querer)</p>
-                <p className="mt-2 text-gray-700">✨ I <strong>wanna</strong> buy this jacket.</p>
-                <p className="text-gray-700">✨ Do you <strong>wanna</strong> go shopping?</p>
-              </div>
-              <div className="bg-white p-5 rounded-2xl shadow-md border border-indigo-200">
-                <p className="text-2xl font-bold text-indigo-600">gotta</p>
-                <p className="text-gray-500">= got to / have to (ter que)</p>
-                <p className="mt-2 text-gray-700">✨ I <strong>gotta</strong> go to the ATM now.</p>
-                <p className="text-gray-700">✨ She&apos;s <strong>gotta</strong> find the fitting room.</p>
-              </div>
-              <div className="bg-white p-5 rounded-2xl shadow-md border border-indigo-200">
-                <p className="text-2xl font-bold text-indigo-600">could</p>
-                <p className="text-gray-500">= poderia (educado / possibilidade)</p>
-                <p className="mt-2 text-gray-700">✨ <strong>Could</strong> you give me a discount?</p>
-                <p className="text-gray-700">✨ We <strong>could</strong> pay with credit card.</p>
-              </div>
-            </div>
-
-            {openDrills.checkout && (
-              <div className="mt-4 bg-indigo-50 rounded-2xl p-6 space-y-4" style={{ animation: 'fadeIn 0.3s ease-out' }}>
-                {checkoutSubstitution.map((ex) => (
-                  <SubstitutionOptions
-                    key={ex.key}
-                    exercise={{ ...ex, currentIndex: getCurrentIndex(ex.key) }}
-                    onOptionClick={handleOptionClick}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* ===================== SECTION 7 – WRAP UP ===================== */}
-        <div className="bg-white border-2 border-blue-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
-          <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white py-4 px-8 flex justify-between items-center">
-            <div>
-              <h2 className="text-3xl font-bold">🔹 WRAP UP!</h2>
-              <SpeakSentence text="Key expressions and useful vocabulary to remember" className="mt-2 text-blue-100 italic">
-                📝 Key expressions and useful vocabulary to remember
-              </SpeakSentence>
-            </div>
-          </div>
-
-          <div className="flex flex-col md:flex-row">
-            <div className="bg-green-800 text-white flex-1 p-6 space-y-4">
-              <h3 className="font-bold text-lg mb-4 text-yellow-300">CHANGE & RECEIPT</h3>
-              {[
-                { en: "I have US$20 in change.", pt: "Eu tenho US$20 em troco." },
-                { en: "Here's your change.", pt: "Aqui está seu troco." },
-                { en: "Do you have change for a 20?", pt: "Você tem troco para 20?" },
-                { en: "Do you need a receipt?", pt: "Você precisa de recibo?" },
-                { en: "I get a discount when I buy three items.", pt: "Ganho desconto ao comprar três itens." },
-              ].map((item, idx) => (
-                <div key={idx} className="p-3 bg-green-700 rounded-lg">
-                  <SpeakSentence text={item.en} className="font-bold text-green-50">{item.en}</SpeakSentence>
-                  <p className="text-green-200 text-sm mt-1">{item.pt}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="bg-red-800 text-white flex-1 p-6 space-y-4">
-              <h3 className="font-bold text-lg mb-4 text-yellow-300">PRESENT PERFECT & PRESENT CONTINUOUS</h3>
-              {[
-                { en: "I'm looking for a new wallet.", pt: "Eu estou procurando uma carteira nova." },
-                { en: "She's trying on a blue dress.", pt: "Ela está provando um vestido azul." },
-                { en: "I'm not buying anything today.", pt: "Eu não estou comprando nada hoje." },
-                { en: "I have bought a new shirt.", pt: "Eu comprei uma camisa nova." },
-                { en: "She has worn that dress before.", pt: "Ela já usou aquele vestido antes." },
-                { en: "I haven't paid the attendant yet.", pt: "Eu ainda não paguei o atendente." },
-              ].map((item, idx) => (
-                <div key={idx} className="p-3 bg-red-700 rounded-lg">
-                  <SpeakSentence text={item.en} className="font-bold text-red-50">{item.en}</SpeakSentence>
-                  <p className="text-red-200 text-sm mt-1">{item.pt}</p>
-                </div>
-              ))}
-
-              <div className="pt-4 border-t border-red-600 mt-4">
-                <div className="bg-red-700 rounded-lg overflow-hidden">
-                  <img src={grammarImage} alt="Grammar practice" className="w-full h-32 object-cover" />
-                  <div className="p-3">
-                    <p className="text-yellow-200 text-sm font-medium">📚 Grammar Focus</p>
-                    <p className="text-red-200 text-xs">Present Continuous & Present Perfect</p>
+                    <p className="text-center mt-2 text-gray-700 italic">Doing homework & chores</p>
                   </div>
                 </div>
               </div>
@@ -1495,16 +1286,16 @@ export default function Lesson51GoingShopping() {
         {/* Navigation buttons */}
         <div className="flex justify-center gap-4 mt-8">
           <button
-            onClick={() => router.push("/cursos/lesson50")}
+            onClick={() => router.push("/cursos/lesson52")}
             className="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-3 px-8 rounded-full transition-colors"
           >
-            &larr; Previous Lesson (50)
+            &larr; Previous Lesson (52)
           </button>
           <button
-            onClick={() => router.push("/cursos/lesson52")}
+            onClick={() => router.push("/cursos/lesson54")}
             className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-full transition-colors"
           >
-            Next Lesson (52) &rarr;
+            Next Lesson (54) &rarr;
           </button>
         </div>
       </div>

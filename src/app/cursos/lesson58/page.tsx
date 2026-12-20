@@ -31,49 +31,366 @@ const speakNowImages = [
 ];
 
 // ============================================
-// SUBSTITUTION PRACTICE I
+// SPEECH SYSTEM (American female voice)
 // ============================================
-const substitutionPractice1 = [
-  { key: "sub1-1", original: "Eles estão viajando de trem.", base: "They are traveling by {0}.", options: ["train", "bus", "plane"], currentIndex: 0 },
-  { key: "sub1-2", original: "Nós estamos esperando perto da farmácia.", base: "We are waiting near the {0}.", options: ["pharmacy", "bank", "market"], currentIndex: 0 },
-  { key: "sub1-3", original: "Eu estou procurando pela minha mala.", base: "I am looking for my {0}.", options: ["suitcase", "passport", "ticket"], currentIndex: 0 },
-  { key: "sub1-4", original: "Você pode ligar para o médico?", base: "Can you call the {0}?", options: ["doctor", "travel agent", "manager"], currentIndex: 0 },
-  { key: "sub1-5", original: "Você pode cozinhar para as crianças?", base: "Can you cook for {0}?", options: ["the children", "your friends", "your relatives"], currentIndex: 0 }
+const speakEnglish = (text: string, rate = 0.9) => {
+  if (!text || typeof window === "undefined") return;
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "en-US";
+  utterance.rate = rate;
+  utterance.pitch = 1.0;
+  const voices = window.speechSynthesis.getVoices();
+  const americanFemaleVoices = voices.filter(
+    (voice) =>
+      (voice.lang === "en-US" || voice.lang.startsWith("en-US")) &&
+      (voice.name.toLowerCase().includes("samantha") ||
+        voice.name.toLowerCase().includes("google us english") ||
+        voice.name.toLowerCase().includes("siri") ||
+        voice.name.toLowerCase().includes("female")),
+  );
+  const americanVoices = voices.filter(
+    (voice) => voice.lang === "en-US" || voice.lang.startsWith("en-US"),
+  );
+  if (americanFemaleVoices.length > 0) utterance.voice = americanFemaleVoices[0];
+  else if (americanVoices.length > 0) utterance.voice = americanVoices[0];
+  window.speechSynthesis.speak(utterance);
+};
+
+// ============================================
+// SUBSTITUTION PRACTICE I (past tense + while, varied vocab)
+// ============================================
+interface SubOption {
+  en: string;
+  pt: string;
+}
+
+interface SubExercise {
+  key: string;
+  baseEn: string;
+  basePt: string;
+  options: SubOption[];
+  currentIndex: number;
+}
+
+const substitutionPractice1: SubExercise[] = [
+  {
+    key: "sub1-1",
+    baseEn: "They were traveling by {0} while their friends were waiting at the airport.",
+    basePt: "Eles estavam viajando {0} enquanto seus amigos esperavam no aeroporto.",
+    options: [
+      { en: "train", pt: "de trem" },
+      { en: "bus", pt: "de ônibus" },
+      { en: "plane", pt: "de avião" }
+    ],
+    currentIndex: 0
+  },
+  {
+    key: "sub1-2",
+    baseEn: "We were waiting near the {0} while the tour guide was buying tickets.",
+    basePt: "Nós estávamos esperando perto {0} enquanto o guia turístico comprava ingressos.",
+    options: [
+      { en: "pharmacy", pt: "da farmácia" },
+      { en: "bank", pt: "do banco" },
+      { en: "market", pt: "do mercado" }
+    ],
+    currentIndex: 0
+  },
+  {
+    key: "sub1-3",
+    baseEn: "I was looking for my {0} while my brother was checking the luggage.",
+    basePt: "Eu estava procurando {0} enquanto meu irmão conferia a bagagem.",
+    options: [
+      { en: "suitcase", pt: "minha mala" },
+      { en: "passport", pt: "meu passaporte" },
+      { en: "ticket", pt: "minha passagem" }
+    ],
+    currentIndex: 0
+  },
+  {
+    key: "sub1-4",
+    baseEn: "Can you call the {0} while I am packing our bags?",
+    basePt: "Você pode ligar para {0} enquanto eu estou arrumando nossas malas?",
+    options: [
+      { en: "doctor", pt: "o médico" },
+      { en: "travel agent", pt: "o agente de viagem" },
+      { en: "manager", pt: "o gerente" }
+    ],
+    currentIndex: 0
+  },
+  {
+    key: "sub1-5",
+    baseEn: "Can you cook for {0} while we are finishing the tour?",
+    basePt: "Você pode cozinhar para {0} enquanto nós estamos terminando a excursão?",
+    options: [
+      { en: "the children", pt: "as crianças" },
+      { en: "your friends", pt: "seus amigos" },
+      { en: "your relatives", pt: "seus parentes" }
+    ],
+    currentIndex: 0
+  }
 ];
 
 // ============================================
-// SUBSTITUTION PRACTICE II
+// SUBSTITUTION PRACTICE II (past tense + while, varied vocab)
 // ============================================
-const substitutionPractice2 = [
-  { key: "sub2-1", original: "Divirta-se no resort!", base: "Have fun at the {0}!", options: ["resort", "game", "museum"], currentIndex: 0 },
-  { key: "sub2-2", original: "Ele não pode usar roupas casuais aqui.", base: "{0} can't wear casual clothes here.", options: ["He", "She", "They"], currentIndex: 0 },
-  { key: "sub2-3", original: "É seguro visitar os pontos turísticos aqui?", base: "{0} safe to visit the tourist attractions here?", options: ["Is it", "It is not", "Is it?"], currentIndex: 0 },
-  { key: "sub2-4", original: "Ela está conversando com os passageiros?", base: "Is she talking to the {0}?", options: ["passengers", "tourists", "travel agent"], currentIndex: 0 },
-  { key: "sub2-5", original: "Onde está sua mala?", base: "Where is your {0}?", options: ["suitcase", "baggage", "tag"], currentIndex: 0 }
+const substitutionPractice2: SubExercise[] = [
+  {
+    key: "sub2-1",
+    baseEn: "We had fun at the {0} while the sun was shining.",
+    basePt: "Nós nos divertimos no {0} enquanto o sol brilhava.",
+    options: [
+      { en: "resort", pt: "resort" },
+      { en: "game", pt: "jogo" },
+      { en: "museum", pt: "museu" }
+    ],
+    currentIndex: 0
+  },
+  {
+    key: "sub2-2",
+    baseEn: "{0} couldn't wear casual clothes yesterday while everyone else was dressing up.",
+    basePt: "{0} não pôde usar roupas casuais ontem enquanto todo mundo estava se arrumando.",
+    options: [
+      { en: "He", pt: "Ele" },
+      { en: "She", pt: "Ela" },
+      { en: "They", pt: "Eles" }
+    ],
+    currentIndex: 0
+  },
+  {
+    key: "sub2-3",
+    baseEn: "{0} safe to visit the tourist attractions while the festival was going on?",
+    basePt: "{0} seguro visitar os pontos turísticos enquanto o festival estava acontecendo?",
+    options: [
+      { en: "Was it", pt: "Era" },
+      { en: "Wasn't it", pt: "Não era" },
+      { en: "Was it really", pt: "Era mesmo" }
+    ],
+    currentIndex: 0
+  },
+  {
+    key: "sub2-4",
+    baseEn: "Was she talking to the {0} while the plane was landing?",
+    basePt: "Ela estava conversando com {0} enquanto o avião pousava?",
+    options: [
+      { en: "passengers", pt: "os passageiros" },
+      { en: "tourists", pt: "os turistas" },
+      { en: "travel agent", pt: "o agente de viagem" }
+    ],
+    currentIndex: 0
+  },
+  {
+    key: "sub2-5",
+    baseEn: "Where was your {0} while you were shopping at the market?",
+    basePt: "Onde estava sua {0} enquanto você fazia compras no mercado?",
+    options: [
+      { en: "suitcase", pt: "mala" },
+      { en: "baggage", pt: "bagagem" },
+      { en: "tag", pt: "etiqueta" }
+    ],
+    currentIndex: 0
+  }
 ];
 
 // ============================================
-// CHANGE INTO NEGATIVE
+// READING TIME – STORY DATA
 // ============================================
-const negativeExercises = [
-  { key: "neg-1", sentence: "He can play the drums.", answer: "He can't play the drums." },
-  { key: "neg-2", sentence: "They are watching a movie on TV.", answer: "They aren't watching a movie on TV." },
-  { key: "neg-3", sentence: "She is reading a good book.", answer: "She isn't reading a good book." },
-  { key: "neg-4", sentence: "We can come on Thursday.", answer: "We can't come on Thursday." },
-  { key: "neg-5", sentence: "I am studying German now.", answer: "I am not studying German now." },
-  { key: "neg-6", sentence: "They can take pictures here.", answer: "They can't take pictures here." }
+type Token = string | { en: string; pt: string };
+
+const readingStory: Token[][] = [
+  // Paragraph 1
+  [
+    "Last summer, Mark and his family ",
+    { en: "traveled", pt: "viajaram" },
+    " to Italy. While they were ",
+    { en: "staying", pt: "hospedados" },
+    " at a small hotel near the beach, Mark met a ",
+    { en: "friendly", pt: "amigável" },
+    " ",
+    { en: "tourist", pt: "turista" },
+    " from Canada. Her name was Emma. Emma ",
+    { en: "could", pt: "conseguia" },
+    " speak three ",
+    { en: "languages", pt: "idiomas" },
+    ", but she ",
+    { en: "couldn't", pt: "não conseguia" },
+    " speak Italian. Mark ",
+    { en: "could", pt: "conseguia" },
+    " speak a little Italian, so he ",
+    { en: "helped", pt: "ajudou" },
+    " her ",
+    { en: "order food", pt: "pedir comida" },
+    " at a restaurant."
+  ],
+  // Paragraph 2
+  [
+    "One afternoon, while they were ",
+    { en: "walking", pt: "caminhando" },
+    " around the old city, Emma wanted to take ",
+    { en: "pictures", pt: "fotos" },
+    " of a beautiful ",
+    { en: "museum", pt: "museu" },
+    ". Mark told her she couldn't use her ",
+    { en: "camera", pt: "câmera" },
+    " inside. So they went to a ",
+    { en: "café", pt: "café" },
+    " and talked about their ",
+    { en: "hobbies", pt: "passatempos" },
+    ". Emma can play the guitar, and Mark can cook very well. They ",
+    { en: "decided", pt: "decidiram" },
+    " to meet again next year."
+  ]
+];
+
+interface ReadingQuestion {
+  id: number;
+  question: string;
+  options: string[];
+  correctIndex: number;
+  pt: string;
+}
+
+const readingQuestions: ReadingQuestion[] = [
+  {
+    id: 1,
+    question: "Where did Mark and his family travel last summer?",
+    options: ["Italy", "Canada", "Brazil"],
+    correctIndex: 0,
+    pt: "Para onde Mark e sua família viajaram no verão passado?"
+  },
+  {
+    id: 2,
+    question: "What language couldn't Emma speak?",
+    options: ["English", "Italian", "French"],
+    correctIndex: 1,
+    pt: "Qual idioma Emma não conseguia falar?"
+  },
+  {
+    id: 3,
+    question: "Who helped Emma order food at the restaurant?",
+    options: ["A waiter", "A tourist", "Mark"],
+    correctIndex: 2,
+    pt: "Quem ajudou Emma a pedir comida no restaurante?"
+  },
+  {
+    id: 4,
+    question: "What did Emma want to take pictures of?",
+    options: ["A beautiful museum", "A small hotel", "The beach"],
+    correctIndex: 0,
+    pt: "O que Emma queria fotografar?"
+  },
+  {
+    id: 5,
+    question: "Where did they go after the museum?",
+    options: ["To the beach", "To a café", "To the hotel"],
+    correctIndex: 1,
+    pt: "Para onde eles foram depois do museu?"
+  }
 ];
 
 // ============================================
-// CHANGE INTO AFFIRMATIVE
+// CHANGE INTO NEGATIVE (past tense + while + PT)
 // ============================================
-const affirmativeExercises = [
-  { key: "aff-1", sentence: "My mother can't run a marathon.", answer: "My mother can run a marathon." },
-  { key: "aff-2", sentence: "Your friend doesn't like to play volleyball.", answer: "Your friend likes to play volleyball." },
-  { key: "aff-3", sentence: "His friend doesn't want to go on a tour.", answer: "His friend wants to go on a tour." },
-  { key: "aff-4", sentence: "Their neighbors aren't playing the guitar.", answer: "Their neighbors are playing the guitar." },
-  { key: "aff-5", sentence: "Our uncle never travels on business.", answer: "Our uncle travels on business." },
-  { key: "aff-6", sentence: "She doesn't come from the U.S.A.", answer: "She comes from the U.S.A." }
+interface WrittenExercise {
+  key: string;
+  sentence: string;
+  answer: string;
+  ptSentence: string;
+  ptAnswer: string;
+}
+
+const negativeExercises: WrittenExercise[] = [
+  {
+    key: "neg-1",
+    sentence: "He could play the drums while the band was rehearsing.",
+    answer: "He couldn't play the drums while the band was rehearsing.",
+    ptSentence: "Ele conseguia tocar bateria enquanto a banda ensaiava.",
+    ptAnswer: "Ele não conseguia tocar bateria enquanto a banda ensaiava."
+  },
+  {
+    key: "neg-2",
+    sentence: "They were watching a movie on TV while their parents were cooking dinner.",
+    answer: "They weren't watching a movie on TV while their parents were cooking dinner.",
+    ptSentence: "Eles estavam assistindo um filme na TV enquanto seus pais cozinhavam o jantar.",
+    ptAnswer: "Eles não estavam assistindo um filme na TV enquanto seus pais cozinhavam o jantar."
+  },
+  {
+    key: "neg-3",
+    sentence: "She was reading a good book while the rain was falling outside.",
+    answer: "She wasn't reading a good book while the rain was falling outside.",
+    ptSentence: "Ela estava lendo um bom livro enquanto a chuva caía lá fora.",
+    ptAnswer: "Ela não estava lendo um bom livro enquanto a chuva caía lá fora."
+  },
+  {
+    key: "neg-4",
+    sentence: "We could come on Thursday while our friends were visiting from abroad.",
+    answer: "We couldn't come on Thursday while our friends were visiting from abroad.",
+    ptSentence: "Nós podíamos vir na quinta enquanto nossos amigos estavam visitando do exterior.",
+    ptAnswer: "Nós não podíamos vir na quinta enquanto nossos amigos estavam visitando do exterior."
+  },
+  {
+    key: "neg-5",
+    sentence: "I was studying German while my sister was practicing the piano.",
+    answer: "I wasn't studying German while my sister was practicing the piano.",
+    ptSentence: "Eu estava estudando alemão enquanto minha irmã praticava piano.",
+    ptAnswer: "Eu não estava estudando alemão enquanto minha irmã praticava piano."
+  },
+  {
+    key: "neg-6",
+    sentence: "They could take pictures while the guide was showing the ancient ruins.",
+    answer: "They couldn't take pictures while the guide was showing the ancient ruins.",
+    ptSentence: "Eles podiam tirar fotos enquanto o guia mostrava as ruínas antigas.",
+    ptAnswer: "Eles não podiam tirar fotos enquanto o guia mostrava as ruínas antigas."
+  }
+];
+
+// ============================================
+// CHANGE INTO AFFIRMATIVE (past tense + while + PT)
+// ============================================
+const affirmativeExercises: WrittenExercise[] = [
+  {
+    key: "aff-1",
+    sentence: "My mother couldn't run a marathon while she was working two jobs.",
+    answer: "My mother could run a marathon while she was working two jobs.",
+    ptSentence: "Minha mãe não conseguia correr uma maratona enquanto trabalhava em dois empregos.",
+    ptAnswer: "Minha mãe conseguia correr uma maratona enquanto trabalhava em dois empregos."
+  },
+  {
+    key: "aff-2",
+    sentence: "Your friend didn't like to play volleyball while he was living in the city.",
+    answer: "Your friend liked to play volleyball while he was living in the city.",
+    ptSentence: "Seu amigo não gostava de jogar vôlei enquanto morava na cidade.",
+    ptAnswer: "Seu amigo gostava de jogar vôlei enquanto morava na cidade."
+  },
+  {
+    key: "aff-3",
+    sentence: "His friend didn't want to go on a tour while his parents were visiting.",
+    answer: "His friend wanted to go on a tour while his parents were visiting.",
+    ptSentence: "O amigo dele não queria fazer uma excursão enquanto seus pais estavam visitando.",
+    ptAnswer: "O amigo dele queria fazer uma excursão enquanto seus pais estavam visitando."
+  },
+  {
+    key: "aff-4",
+    sentence: "Their neighbors weren't playing the guitar while the baby was sleeping.",
+    answer: "Their neighbors were playing the guitar while the baby was sleeping.",
+    ptSentence: "Os vizinhos deles não estavam tocando violão enquanto o bebê dormia.",
+    ptAnswer: "Os vizinhos deles estavam tocando violão enquanto o bebê dormia."
+  },
+  {
+    key: "aff-5",
+    sentence: "Our uncle didn't travel on business while the company was restructuring.",
+    answer: "Our uncle traveled on business while the company was restructuring.",
+    ptSentence: "Nosso tio não viajou a trabalho enquanto a empresa estava se reestruturando.",
+    ptAnswer: "Nosso tio viajou a trabalho enquanto a empresa estava se reestruturando."
+  },
+  {
+    key: "aff-6",
+    sentence: "She didn't come from the U.S.A. while her father was working there.",
+    answer: "She came from the U.S.A. while her father was working there.",
+    ptSentence: "Ela não veio dos EUA enquanto seu pai trabalhava lá.",
+    ptAnswer: "Ela veio dos EUA enquanto seu pai trabalhava lá."
+  }
 ];
 
 // ============================================
@@ -182,24 +499,23 @@ const AudioPlayer = ({ src, compact = false }: { src: string; compact?: boolean 
   );
 };
 
-const AnswerResult = ({ isCorrect, correctAnswer }: { isCorrect: boolean; correctAnswer: string }) => {
-  if (isCorrect) {
-    return (
-      <div className="flex items-center gap-2 p-2 bg-green-50 border border-green-200 rounded-md mt-2">
-        <Check size={16} className="text-green-600" />
-        <span className="text-sm text-green-700 font-medium">Correct!</span>
-      </div>
-    );
-  }
+const AnswerResult = ({ isCorrect, correctAnswer, ptAnswer }: { isCorrect: boolean; correctAnswer: string; ptAnswer?: string }) => {
   return (
-    <div className="flex items-center gap-2 p-2 bg-red-50 border border-red-200 rounded-md mt-2">
-      <XCircle size={16} className="text-red-600" />
-      <span className="text-sm text-red-700"><span className="font-medium">Expected:</span> {correctAnswer}</span>
+    <div className={`flex flex-col gap-1 p-2 rounded-md mt-2 ${isCorrect ? 'bg-green-50 border border-green-200' : 'bg-red-50 border border-red-200'}`}>
+      <div className="flex items-center gap-2">
+        {isCorrect ? <Check size={16} className="text-green-600" /> : <XCircle size={16} className="text-red-600" />}
+        <span className={`text-sm ${isCorrect ? 'text-green-700' : 'text-red-700'}`}>
+          {isCorrect ? 'Correct!' : <><span className="font-medium">Expected:</span> {correctAnswer}</>}
+        </span>
+      </div>
+      {ptAnswer && (
+        <span className={`text-sm ml-6 ${isCorrect ? 'text-green-600' : 'text-red-600'}`}>🇧🇷 {ptAnswer}</span>
+      )}
     </div>
   );
 };
 
-// SpeakNow Component for CAN/CAN'T practice
+// SpeakNow Component for CAN/CAN'T practice (UNTOUCHED)
 const SpeakNowCard = ({ image, action, cant, onAnswer }: { image: string; action: string; cant: boolean; onAnswer: (action: string, canDo: boolean) => void }) => {
   const [answered, setAnswered] = useState(false);
   const [userAnswer, setUserAnswer] = useState<boolean | null>(null);
@@ -265,20 +581,26 @@ export default function Lesson58() {
     substitution1: true,
     negative: true,
     substitution2: true,
+    reading: true,
     affirmative: true,
     unlock: true,
     listening: true
   });
 
   // Exercise states
-  const [subs1Exercises, setSubs1Exercises] = useState(substitutionPractice1);
-  const [subs2Exercises, setSubs2Exercises] = useState(substitutionPractice2);
+  const [subs1Exercises, setSubs1Exercises] = useState<SubExercise[]>(substitutionPractice1);
+  const [subs2Exercises, setSubs2Exercises] = useState<SubExercise[]>(substitutionPractice2);
   const [writtenAnswers, setWrittenAnswers] = useState<Record<string, string>>({});
   const [answerResults, setAnswerResults] = useState<Record<string, boolean>>({});
   const [showAnswerResults, setShowAnswerResults] = useState<Record<string, boolean>>({});
   
   // Speak Now states
   const [speakNowResults, setSpeakNowResults] = useState<Record<string, boolean>>({});
+  
+  // Reading Time states
+  const [activeWord, setActiveWord] = useState<string | null>(null);
+  const [readingAnswers, setReadingAnswers] = useState<Record<number, number>>({});
+  const [readingChecked, setReadingChecked] = useState<Record<number, boolean>>({});
   
   // Unlock states
   const [unlockAnswers, setUnlockAnswers] = useState({
@@ -303,12 +625,18 @@ export default function Lesson58() {
     if (saved) {
       try {
         const data = JSON.parse(saved);
-        setSubs1Exercises(data.subs1Exercises || substitutionPractice1);
-        setSubs2Exercises(data.subs2Exercises || substitutionPractice2);
+        if (data.subs1Exercises?.[0]?.baseEn) {
+          setSubs1Exercises(data.subs1Exercises);
+        }
+        if (data.subs2Exercises?.[0]?.baseEn) {
+          setSubs2Exercises(data.subs2Exercises);
+        }
         setWrittenAnswers(data.writtenAnswers || {});
         setAnswerResults(data.answerResults || {});
         setShowAnswerResults(data.showAnswerResults || {});
         setSpeakNowResults(data.speakNowResults || {});
+        setReadingAnswers(data.readingAnswers || {});
+        setReadingChecked(data.readingChecked || {});
         setUnlockAnswers(data.unlockAnswers || { places: "", clothes: "", activities: "" });
         setListeningAnswers(data.listeningAnswers || {});
         setListeningResults(data.listeningResults || {});
@@ -318,10 +646,32 @@ export default function Lesson58() {
     }
   }, []);
 
+  // Preload speech voices
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.speechSynthesis) {
+      window.speechSynthesis.getVoices();
+      const handleVoicesChanged = () => window.speechSynthesis.getVoices();
+      window.speechSynthesis.addEventListener("voiceschanged", handleVoicesChanged);
+      return () => window.speechSynthesis.removeEventListener("voiceschanged", handleVoicesChanged);
+    }
+  }, []);
+
+  // Close tooltip when clicking outside
+  useEffect(() => {
+    const handleDocClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (!target.closest("[data-reading-word]")) {
+        setActiveWord(null);
+      }
+    };
+    document.addEventListener("click", handleDocClick);
+    return () => document.removeEventListener("click", handleDocClick);
+  }, []);
+
   const saveAllAnswers = () => {
     const data = {
       subs1Exercises, subs2Exercises, writtenAnswers, answerResults, showAnswerResults,
-      speakNowResults, unlockAnswers, listeningAnswers, listeningResults, sections,
+      speakNowResults, readingAnswers, readingChecked, unlockAnswers, listeningAnswers, listeningResults, sections,
       lastUpdated: new Date().toISOString(), 
       lessonName: "Lesson 58 - Hobbies & Traveling (Can/Can't)"
     };
@@ -337,6 +687,9 @@ export default function Lesson58() {
       setAnswerResults({});
       setShowAnswerResults({});
       setSpeakNowResults({});
+      setReadingAnswers({});
+      setReadingChecked({});
+      setActiveWord(null);
       setUnlockAnswers({ places: "", clothes: "", activities: "" });
       setListeningAnswers({});
       setListeningResults({});
@@ -371,6 +724,12 @@ export default function Lesson58() {
     setSpeakNowResults(prev => ({ ...prev, [action]: isCorrect }));
   };
 
+  const handleReadingAnswer = (id: number, idx: number) => {
+    if (readingChecked[id]) return;
+    setReadingAnswers(prev => ({ ...prev, [id]: idx }));
+    setReadingChecked(prev => ({ ...prev, [id]: true }));
+  };
+
   const handleListeningAnswerChange = (id: number, value: string) => {
     setListeningAnswers(prev => ({ ...prev, [id]: value }));
   };
@@ -380,8 +739,105 @@ export default function Lesson58() {
     setListeningResults(prev => ({ ...prev, [id]: isCorrect }));
   };
 
+  // Helper: get plain text of a paragraph
+  const getParagraphText = (tokens: Token[]) =>
+    tokens.map(t => typeof t === "string" ? t : t.en).join("");
+
+  const getFullStoryText = () =>
+    readingStory.map(para => getParagraphText(para)).join(" ");
+
+  // Render story paragraph with clickable words + balloon tooltip
+  const renderStoryParagraph = (tokens: Token[], paraIdx: number) => {
+    return tokens.map((token, idx) => {
+      const key = `${paraIdx}-${idx}`;
+      if (typeof token === "string") {
+        return <span key={key}>{token}</span>;
+      }
+      const isActive = activeWord === key;
+      return (
+        <span key={key} className="relative inline-block" data-reading-word>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              if (isActive) {
+                setActiveWord(null);
+              } else {
+                setActiveWord(key);
+                speakEnglish(token.en, 0.8);
+              }
+            }}
+            className={`relative inline px-0.5 rounded transition-all duration-200 font-semibold border-b-2 ${
+              isActive
+                ? "text-purple-800 bg-purple-100 border-purple-600 shadow-sm"
+                : "text-purple-600 border-purple-300 hover:border-purple-500 hover:bg-purple-50"
+            }`}
+          >
+            {token.en}
+          </button>
+          {isActive && (
+            <span
+              className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50"
+              style={{ animation: "popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1)" }}
+            >
+              <span className="block bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600 text-white text-sm px-3 py-2 rounded-xl shadow-[0_8px_30px_rgba(168,85,247,0.45)] whitespace-nowrap">
+                <span className="flex items-center gap-2">
+                  <span className="font-bold">🇧🇷 {token.pt}</span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      speakEnglish(token.en, 0.75);
+                    }}
+                    className="p-1 rounded-full bg-white/20 hover:bg-white/40 transition-all duration-150 active:scale-90"
+                    title="Listen to the word"
+                  >
+                    <Volume2 size={12} />
+                  </button>
+                </span>
+                <span className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-r-[6px] border-t-[6px] border-l-transparent border-r-transparent border-t-pink-600"></span>
+              </span>
+            </span>
+          )}
+        </span>
+      );
+    });
+  };
+
+  // Background image from Lesson 57
+  const backgroundImage = "https://raw.githubusercontent.com/Sullivan-code/english-audios/main/batch10-background.png";
+
   return (
-    <div className="min-h-screen py-16 px-6 bg-cover bg-fixed" style={{ backgroundImage: `url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop')` }}>
+    <div
+      className="min-h-screen rounded-2xl py-16 px-6 bg-fixed"
+      style={{
+        backgroundImage: `url("${backgroundImage}")`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        backgroundAttachment: "fixed",
+      }}
+    >
+      {/* Global keyframes for motion */}
+      <style>{`
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(14px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes popIn {
+          from { opacity: 0; transform: translate(-50%, 6px) scale(0.85); }
+          to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+        @keyframes shimmer {
+          0%   { background-position: -200% 0; }
+          100% { background-position: 200% 0; }
+        }
+        @keyframes floaty {
+          0%, 100% { transform: translateY(0); }
+          50%      { transform: translateY(-3px); }
+        }
+      `}</style>
+
       <div className="max-w-7xl mx-auto bg-white bg-opacity-95 rounded-[40px] p-10 shadow-2xl border border-gray-200">
         
         {/* HEADER */}
@@ -390,13 +846,13 @@ export default function Lesson58() {
           <p className="text-xl text-gray-700 max-w-4xl mx-auto">
             Learn to talk about <span className="font-bold text-teal-600">abilities and possibilities</span> using 
             <span className="font-bold text-blue-600"> CAN / CAN'T</span>, and practice 
-            <span className="font-bold text-green-600"> present continuous</span> structures.
+            <span className="font-bold text-green-600"> past continuous + while</span> structures.
           </p>
           <p className="text-md text-gray-500 mt-2">Level A2-B1 - Intermediate</p>
         </div>
 
         {/* ======================================== */}
-        {/* PART 1 – SPEAK RIGHT NOW (CAN/CAN'T) */}
+        {/* PART 1 – SPEAK RIGHT NOW (CAN/CAN'T) – UNTOUCHED */}
         {/* ======================================== */}
         <div className="bg-teal-50 border-2 border-teal-200 rounded-[30px] shadow-lg mb-10 overflow-hidden">
           <div className="bg-teal-600 text-white py-4 px-8 flex items-center justify-between">
@@ -461,18 +917,24 @@ export default function Lesson58() {
           </div>
           {sections.substitution1 && (
             <div className="p-8">
-              <p className="text-blue-700 mb-6 italic">Substitute the words to create new sentences:</p>
+              <p className="text-blue-700 mb-6 italic">Substitute the words to create new sentences — click an option and watch the translation update:</p>
               <div className="space-y-5">
                 {subs1Exercises.map((ex) => {
-                  const currentSentence = ex.base.replace('{0}', ex.options[ex.currentIndex] as string);
+                  const currentOption = ex.options[ex.currentIndex];
+                  const currentSentence = ex.baseEn.replace('{0}', currentOption.en);
+                  const currentPt = ex.basePt.replace('{0}', currentOption.pt);
                   return (
                     <div key={ex.key} className="bg-white p-4 rounded-lg border-2 border-blue-200">
-                      <p className="text-gray-500 text-sm mb-1">🇧🇷 {ex.original}</p>
+                      <p className="text-gray-500 text-sm mb-1">🇧🇷 {currentPt}</p>
                       <p className="text-blue-700 font-bold text-lg mb-2">➡️ {currentSentence}</p>
                       <div className="flex flex-wrap gap-2">
-                        {(ex.options as string[]).map((opt, idx) => (
-                          <button key={idx} onClick={() => handleSubsOptionClick(ex.key, idx)} className={`px-3 py-1 rounded-md text-sm transition ${ex.currentIndex === idx ? 'bg-blue-500 text-white' : 'bg-gray-200 hover:bg-gray-300'}`}>
-                            {opt}
+                        {ex.options.map((opt, idx) => (
+                          <button
+                            key={idx}
+                            onClick={() => handleSubsOptionClick(ex.key, idx)}
+                            className={`px-3 py-1 rounded-md text-sm transition ${ex.currentIndex === idx ? 'bg-blue-500 text-white' : 'bg-gray-200 hover:bg-gray-300'}`}
+                          >
+                            {opt.en}
                           </button>
                         ))}
                       </div>
@@ -499,13 +961,36 @@ export default function Lesson58() {
               <div className="space-y-4">
                 {negativeExercises.map((ex) => (
                   <div key={ex.key} className="bg-white p-4 rounded-lg border-2 border-red-200">
+                    <p className="text-gray-500 text-sm mb-1">🇧🇷 {ex.ptSentence}</p>
                     <p className="font-medium mb-2">🔹 {ex.sentence}</p>
                     <div className="flex flex-col md:flex-row gap-2">
-                      <input type="text" value={writtenAnswers[ex.key] || ""} onChange={(e) => handleWrittenAnswerChange(ex.key, e.target.value)} placeholder="Write negative form..." className="flex-1 px-3 py-2 border border-red-300 rounded-md text-sm" />
-                      <button onClick={() => handleCheckAnswer(ex.key, writtenAnswers[ex.key] || "", ex.answer)} className="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 text-sm">Check</button>
-                      <button onClick={() => { handleWrittenAnswerChange(ex.key, ex.answer); handleCheckAnswer(ex.key, ex.answer, ex.answer); }} className="bg-gray-200 px-4 py-2 rounded-md text-sm">Show</button>
+                      <input
+                        type="text"
+                        value={writtenAnswers[ex.key] || ""}
+                        onChange={(e) => handleWrittenAnswerChange(ex.key, e.target.value)}
+                        placeholder="Write negative form..."
+                        className="flex-1 px-3 py-2 border border-red-300 rounded-md text-sm"
+                      />
+                      <button
+                        onClick={() => handleCheckAnswer(ex.key, writtenAnswers[ex.key] || "", ex.answer)}
+                        className="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 text-sm"
+                      >
+                        Check
+                      </button>
+                      <button
+                        onClick={() => { handleWrittenAnswerChange(ex.key, ex.answer); handleCheckAnswer(ex.key, ex.answer, ex.answer); }}
+                        className="bg-gray-200 px-4 py-2 rounded-md text-sm"
+                      >
+                        Show
+                      </button>
                     </div>
-                    {showAnswerResults[ex.key] && <AnswerResult isCorrect={answerResults[ex.key]} correctAnswer={ex.answer} />}
+                    {showAnswerResults[ex.key] && (
+                      <AnswerResult
+                        isCorrect={answerResults[ex.key]}
+                        correctAnswer={ex.answer}
+                        ptAnswer={ex.ptAnswer}
+                      />
+                    )}
                   </div>
                 ))}
               </div>
@@ -525,23 +1010,178 @@ export default function Lesson58() {
           </div>
           {sections.substitution2 && (
             <div className="p-8">
+              <p className="text-purple-700 mb-6 italic">Substitute the words to create new sentences — click an option and watch the translation update:</p>
               <div className="space-y-5">
                 {subs2Exercises.map((ex) => {
-                  const currentSentence = ex.base.replace('{0}', ex.options[ex.currentIndex] as string);
+                  const currentOption = ex.options[ex.currentIndex];
+                  const currentSentence = ex.baseEn.replace('{0}', currentOption.en);
+                  const currentPt = ex.basePt.replace('{0}', currentOption.pt);
                   return (
                     <div key={ex.key} className="bg-white p-4 rounded-lg border-2 border-purple-200">
-                      <p className="text-gray-500 text-sm mb-1">🇧🇷 {ex.original}</p>
+                      <p className="text-gray-500 text-sm mb-1">🇧🇷 {currentPt}</p>
                       <p className="text-purple-700 font-bold text-lg mb-2">➡️ {currentSentence}</p>
                       <div className="flex flex-wrap gap-2">
-                        {(ex.options as string[]).map((opt, idx) => (
-                          <button key={idx} onClick={() => handleSubs2OptionClick(ex.key, idx)} className={`px-3 py-1 rounded-md text-sm transition ${ex.currentIndex === idx ? 'bg-purple-500 text-white' : 'bg-gray-200 hover:bg-gray-300'}`}>
-                            {opt}
+                        {ex.options.map((opt, idx) => (
+                          <button
+                            key={idx}
+                            onClick={() => handleSubs2OptionClick(ex.key, idx)}
+                            className={`px-3 py-1 rounded-md text-sm transition ${ex.currentIndex === idx ? 'bg-purple-500 text-white' : 'bg-gray-200 hover:bg-gray-300'}`}
+                          >
+                            {opt.en}
                           </button>
                         ))}
                       </div>
                     </div>
                   );
                 })}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* ======================================== */}
+        {/* PART 4.5 – READING TIME (NEW!) */}
+        {/* ======================================== */}
+        <div
+          className="bg-gradient-to-br from-violet-50 via-purple-50 to-pink-50 border-2 border-purple-200 rounded-[30px] shadow-lg mb-10 overflow-visible"
+          style={{ animation: "fadeInUp 0.6s ease-out both" }}
+        >
+          <div className="bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600 text-white py-4 px-8 flex items-center justify-between rounded-t-[28px]">
+            <div className="flex items-center gap-3">
+              <span className="text-3xl" style={{ animation: "floaty 3s ease-in-out infinite" }}>📖</span>
+              <h2 className="text-2xl font-bold">READING TIME</h2>
+              <button onClick={() => toggleSection('reading')} className="ml-4 p-2 rounded-full hover:bg-white/20 transition">
+                {sections.reading ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
+              </button>
+            </div>
+            <div className="text-sm bg-white/20 px-3 py-1 rounded-full">✨ Click the purple words!</div>
+          </div>
+
+          {sections.reading && (
+            <div className="p-8">
+              <p className="text-purple-700 italic text-center mb-6">
+                📚 Read the story below. <span className="font-semibold">Click any purple word</span> to see its translation and hear its pronunciation.
+              </p>
+
+              {/* Listen to full story */}
+              <div className="flex justify-center mb-6">
+                <button
+                  onClick={() => speakEnglish(getFullStoryText(), 0.85)}
+                  className="flex items-center gap-2 bg-gradient-to-r from-violet-600 to-pink-600 text-white px-5 py-2 rounded-full hover:from-violet-700 hover:to-pink-700 transition-all shadow-md font-semibold text-sm"
+                >
+                  <Volume2 size={16} /> Listen to the full story
+                </button>
+              </div>
+
+              {/* Story paragraphs */}
+              <div className="space-y-5 mb-10">
+                {readingStory.map((para, paraIdx) => (
+                  <div
+                    key={paraIdx}
+                    className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-md border border-purple-100 relative"
+                    style={{ animation: `fadeInUp 0.6s ease-out ${paraIdx * 0.18}s both` }}
+                  >
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs font-bold text-purple-500 uppercase tracking-wider">Paragraph {paraIdx + 1}</span>
+                      <button
+                        onClick={() => speakEnglish(getParagraphText(para), 0.85)}
+                        className="flex items-center gap-1 text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full hover:bg-purple-200 transition-all font-semibold active:scale-95"
+                      >
+                        <Volume2 size={12} /> Listen
+                      </button>
+                    </div>
+                    <p className="text-lg leading-loose text-gray-800">
+                      {renderStoryParagraph(para, paraIdx)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Comprehension Questions */}
+              <div className="mt-8">
+                <h3 className="text-2xl font-bold text-purple-800 mb-2 flex items-center gap-2">
+                  <span className="text-2xl">❓</span> Comprehension Questions
+                </h3>
+                <p className="text-purple-600 text-sm mb-5 italic">Choose the correct answer based on the story.</p>
+
+                <div className="space-y-4">
+                  {readingQuestions.map((q, qIdx) => {
+                    const selected = readingAnswers[q.id];
+                    const isChecked = readingChecked[q.id];
+                    const isCorrect = selected === q.correctIndex;
+                    return (
+                      <div
+                        key={q.id}
+                        className="bg-white/90 rounded-xl p-5 shadow-sm border border-purple-100"
+                        style={{ animation: `fadeInUp 0.5s ease-out ${0.1 + qIdx * 0.08}s both` }}
+                      >
+                        <p className="text-gray-500 text-sm mb-1">🇧🇷 {q.pt}</p>
+                        <p className="font-semibold text-purple-800 mb-3 text-lg">{q.id}. {q.question}</p>
+                        <div className="flex flex-wrap gap-2">
+                          {q.options.map((opt, idx) => {
+                            const isSelected = selected === idx;
+                            let cls = "bg-gray-100 hover:bg-purple-100 text-gray-700 hover:scale-[1.03]";
+                            if (isChecked) {
+                              if (isSelected && isCorrect) cls = "bg-green-500 text-white shadow-md";
+                              else if (isSelected && !isCorrect) cls = "bg-red-500 text-white shadow-md";
+                              else if (idx === q.correctIndex) cls = "bg-green-100 text-green-700 border-2 border-green-400";
+                              else cls = "bg-gray-100 text-gray-400";
+                            }
+                            return (
+                              <button
+                                key={idx}
+                                disabled={isChecked}
+                                onClick={() => handleReadingAnswer(q.id, idx)}
+                                className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 ${cls} ${isChecked ? "cursor-default" : "cursor-pointer active:scale-95"}`}
+                              >
+                                {opt}
+                                {isChecked && isSelected && isCorrect && <Check size={14} className="inline ml-1" />}
+                                {isChecked && isSelected && !isCorrect && <XCircle size={14} className="inline ml-1" />}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {isChecked && (
+                          <div
+                            className={`mt-3 text-sm font-medium flex items-center gap-2 ${isCorrect ? "text-green-600" : "text-red-600"}`}
+                            style={{ animation: "fadeInUp 0.3s ease-out" }}
+                          >
+                            {isCorrect ? (
+                              <>
+                                <Check size={16} /> Correct!
+                              </>
+                            ) : (
+                              <>
+                                <XCircle size={16} /> The correct answer is: <strong>{q.options[q.correctIndex]}</strong>
+                              </>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Score summary */}
+                {Object.keys(readingChecked).length > 0 && (
+                  <div className="mt-6 p-4 bg-gradient-to-r from-purple-100 to-pink-100 rounded-xl text-center">
+                    <p className="font-bold text-purple-800">
+                      📊 Score:{" "}
+                      {Object.entries(readingChecked).filter(([id]) => {
+                        const q = readingQuestions.find(q => q.id === Number(id));
+                        return q && readingAnswers[Number(id)] === q.correctIndex;
+                      }).length}{" "}
+                      / {readingQuestions.length} correct
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* Tip */}
+              <div className="mt-6 p-3 bg-purple-50 border border-purple-200 rounded-lg text-center">
+                <p className="text-purple-700 text-sm">
+                  💡 <span className="font-semibold">Tip:</span> Click a purple word to hear it, then click <strong>Listen</strong> to hear the whole paragraph in context.
+                </p>
               </div>
             </div>
           )}
@@ -562,13 +1202,36 @@ export default function Lesson58() {
               <div className="space-y-4">
                 {affirmativeExercises.map((ex) => (
                   <div key={ex.key} className="bg-white p-4 rounded-lg border-2 border-green-200">
+                    <p className="text-gray-500 text-sm mb-1">🇧🇷 {ex.ptSentence}</p>
                     <p className="font-medium mb-2">🔹 {ex.sentence}</p>
                     <div className="flex flex-col md:flex-row gap-2">
-                      <input type="text" value={writtenAnswers[ex.key] || ""} onChange={(e) => handleWrittenAnswerChange(ex.key, e.target.value)} placeholder="Write affirmative form..." className="flex-1 px-3 py-2 border border-green-300 rounded-md text-sm" />
-                      <button onClick={() => handleCheckAnswer(ex.key, writtenAnswers[ex.key] || "", ex.answer)} className="bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600 text-sm">Check</button>
-                      <button onClick={() => { handleWrittenAnswerChange(ex.key, ex.answer); handleCheckAnswer(ex.key, ex.answer, ex.answer); }} className="bg-gray-200 px-4 py-2 rounded-md text-sm">Show</button>
+                      <input
+                        type="text"
+                        value={writtenAnswers[ex.key] || ""}
+                        onChange={(e) => handleWrittenAnswerChange(ex.key, e.target.value)}
+                        placeholder="Write affirmative form..."
+                        className="flex-1 px-3 py-2 border border-green-300 rounded-md text-sm"
+                      />
+                      <button
+                        onClick={() => handleCheckAnswer(ex.key, writtenAnswers[ex.key] || "", ex.answer)}
+                        className="bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600 text-sm"
+                      >
+                        Check
+                      </button>
+                      <button
+                        onClick={() => { handleWrittenAnswerChange(ex.key, ex.answer); handleCheckAnswer(ex.key, ex.answer, ex.answer); }}
+                        className="bg-gray-200 px-4 py-2 rounded-md text-sm"
+                      >
+                        Show
+                      </button>
                     </div>
-                    {showAnswerResults[ex.key] && <AnswerResult isCorrect={answerResults[ex.key]} correctAnswer={ex.answer} />}
+                    {showAnswerResults[ex.key] && (
+                      <AnswerResult
+                        isCorrect={answerResults[ex.key]}
+                        correctAnswer={ex.answer}
+                        ptAnswer={ex.ptAnswer}
+                      />
+                    )}
                   </div>
                 ))}
               </div>
@@ -761,7 +1424,7 @@ export default function Lesson58() {
 
         {/* FOOTER */}
         <div className="mt-10 text-center text-gray-500 text-sm">
-          <p>Lesson 58 – Hobbies & Traveling | CAN / CAN'T | Present Continuous | Level A2-B1</p>
+          <p>Lesson 58 – Hobbies & Traveling | CAN / CAN'T | Past Continuous + While | Level A2-B1</p>
           <p className="mt-1">© 2025 - English Learning Platform</p>
         </div>
       </div>

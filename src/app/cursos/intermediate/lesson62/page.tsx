@@ -992,11 +992,15 @@ export default function Lesson62() {
   const tuneInAudio =
     "https://raw.githubusercontent.com/Sullivan-code/english-audios/main/Record%20(online-voice-recorder.com)%20(6).mp3";
 
+  // ============ BACKGROUND IMAGE ============
+  const backgroundImage =
+    "https://raw.githubusercontent.com/Sullivan-code/english-audios/main/batch1intermediate.png";
+
   return (
     <div
       className="min-h-screen rounded-2xl py-16 px-6 bg-fixed"
       style={{
-        backgroundImage: `url("https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1920&q=80")`,
+        backgroundImage: `url("${backgroundImage}")`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

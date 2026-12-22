@@ -710,7 +710,7 @@ export default function Lesson67MyStory() {
     <div
       className="min-h-screen rounded-2xl py-16 px-6 bg-fixed"
       style={{
-        backgroundImage: `url("https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1920&q=80")`,
+        backgroundImage: `url("https://github.com/Sullivan-code/english-audios/raw/main/batch2intermediate.png")`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
